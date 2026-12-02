@@ -1,0 +1,1773 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>IL COLPO 港島壹號中心 3/F 旗艦店商業決策與執行控制台 | XH Strategy</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter & Noto Sans TC -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            navy: '#0F172A',
+            'navy-light': '#1E293B',
+            ivory: '#F8F7F4',
+            card: '#FFFFFF',
+            hairline: '#E5E2DC',
+            gold: '#B89047',
+            'gold-light': '#F6F0E4',
+            teal: '#0E7490',
+            'teal-light': '#E6F4F8',
+            crimson: '#BE123C',
+            'crimson-light': '#FDECEF',
+            ink: '#0F172A',
+            muted: '#64748B',
+          },
+          fontFamily: {
+            sans: ['"Noto Sans TC"', '"PingFang HK"', '"Microsoft JhengHei"', 'Inter', 'sans-serif'],
+            num: ['Inter', '"Noto Sans TC"', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    body {
+      background-color: #F8F7F4;
+      color: #0F172A;
+      font-family: "Noto Sans TC", "PingFang HK", "Microsoft JhengHei", Inter, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: #F8F7F4; }
+    ::-webkit-scrollbar-thumb { background: #CBD5E1; border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #B89047; }
+
+    /* Custom Range Slider */
+    input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      height: 6px;
+      background: #E2E8F0;
+      border-radius: 9999px;
+      outline: none;
+    }
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: #B89047;
+      cursor: pointer;
+      border: 2px solid #FFFFFF;
+      box-shadow: 0 1px 4px rgba(15, 23, 42, 0.3);
+      transition: transform 0.15s ease;
+    }
+    input[type="range"]::-webkit-slider-thumb:hover {
+      transform: scale(1.12);
+    }
+    .tab-fade {
+      animation: fadeIn 0.2s ease-out;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col lg:flex-row overflow-x-hidden">
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 hidden items-center gap-2.5 bg-navy text-white px-4 py-3 rounded-xl shadow-2xl text-sm font-medium border border-gold/40">
+    <span class="text-gold font-bold">✓</span>
+    <span id="toast-msg">操作已完成</span>
+  </div>
+
+  <!-- Mobile Top Bar -->
+  <header class="lg:hidden sticky top-0 z-40 bg-navy text-white px-4 py-3 flex items-center justify-between shadow-md">
+    <div class="flex items-center gap-2.5">
+      <button id="mobile-menu-btn" class="p-2 rounded-lg bg-navy-light text-white hover:text-gold" aria-label="開啟選單">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M4 6h16M4 12h16M4 18h16"/></svg>
+      </button>
+      <div>
+        <div class="text-[10px] uppercase tracking-widest text-gold font-semibold">XH Strategy · IL COLPO</div>
+        <div class="text-sm font-bold leading-tight">One Causeway Bay 3/F 旗艦決策台</div>
+      </div>
+    </div>
+    <button onclick="exportMarkdown()" class="px-3 py-1.5 rounded-lg bg-gold text-navy text-xs font-bold hover:opacity-90 transition">
+      匯出紀要
+    </button>
+  </header>
+
+  <!-- Mobile Sidebar Overlay -->
+  <div id="sidebar-overlay" class="fixed inset-0 bg-black/50 z-40 hidden lg:hidden" onclick="toggleMobileSidebar(false)"></div>
+
+  <!-- Left Fixed Dark Sidebar (#0F172A) -->
+  <aside id="sidebar" class="fixed lg:sticky top-0 left-0 z-50 h-screen w-72 bg-navy text-white flex flex-col justify-between transform -translate-x-full lg:translate-x-0 transition-transform duration-200 shrink-0 shadow-xl">
+    <div class="p-5 overflow-y-auto">
+      <!-- Brand Header -->
+      <div class="flex items-start justify-between mb-6 pb-4 border-b border-white/10">
+        <div>
+          <div class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded bg-gold/20 text-gold text-[10px] font-bold tracking-widest uppercase mb-1.5">
+            XH Strategy Advisory
+          </div>
+          <h1 class="text-base font-bold text-white leading-snug">IL COLPO 港島壹號中心<br/><span class="text-gold">3/F Hair Salon × Cafe &amp; Bar</span></h1>
+          <p class="text-[11px] text-slate-400 mt-1">逾 6,300 呎旗艦店決策與執行控制台</p>
+        </div>
+        <button class="lg:hidden p-1 text-slate-400 hover:text-white" onclick="toggleMobileSidebar(false)">✕</button>
+      </div>
+
+      <!-- Navigation List -->
+      <nav class="space-y-1.5" id="nav-list"></nav>
+
+      <!-- Live Decision Status Card -->
+      <div class="mt-6 p-4 rounded-xl bg-navy-light/90 border border-white/10 space-y-2 text-xs">
+        <div class="font-semibold text-gold flex items-center justify-between">
+          <span>董事會即時決策鎖定</span>
+          <span class="w-2 h-2 rounded-full bg-teal animate-pulse"></span>
+        </div>
+        <div class="flex justify-between text-slate-300">
+          <span>品牌架構：</span>
+          <span id="sb-arch" class="font-semibold text-white">背書品牌</span>
+        </div>
+        <div class="flex justify-between text-slate-300">
+          <span>營業時段：</span>
+          <span id="sb-hours" class="font-semibold text-gold">方案二 09:30–20:30</span>
+        </div>
+        <div class="flex justify-between text-slate-300">
+          <span>法定紅線：</span>
+          <span id="sb-comp" class="font-num font-semibold text-teal-light">0/8</span>
+        </div>
+        <div class="flex justify-between text-slate-300">
+          <span>7天行動：</span>
+          <span id="sb-act" class="font-num font-semibold text-white">0/5 完成</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bottom Export & Reset -->
+    <div class="p-4 border-t border-white/10 bg-black/20 space-y-2">
+      <button onclick="exportMarkdown()" class="w-full py-2.5 px-4 rounded-xl bg-gold text-navy text-xs font-bold hover:brightness-110 transition flex items-center justify-center gap-2 shadow">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2"/></svg>
+        一鍵匯出 Markdown 決策紀要
+      </button>
+      <button onclick="resetAllData()" class="w-full py-1.5 text-[11px] text-slate-400 hover:text-crimson-light transition">
+        重設所有預設值與本機進度
+      </button>
+    </div>
+  </aside>
+
+  <!-- Main Workspace -->
+  <div class="flex-1 flex flex-col min-w-0">
+    <!-- Desktop Top Summary Bar -->
+    <div class="hidden lg:flex sticky top-0 z-30 bg-ivory/95 backdrop-blur border-b border-hairline px-8 py-3 items-center justify-between">
+      <div class="flex items-center gap-2.5 text-xs text-muted flex-wrap">
+        <span class="px-2.5 py-1 rounded-full bg-navy text-white font-semibold">One Causeway Bay 306–310 &amp; 312–314</span>
+        <span class="px-2.5 py-1 rounded-full bg-teal-light text-teal font-semibold">大牌＋酒牌＋獨立炸爐</span>
+        <span>Base 8 2026年12月結業升級</span>
+        <span>•</span>
+        <span>北銅鑼灣 SAM：HK$4.14億</span>
+      </div>
+      <div class="flex items-center gap-3 shrink-0">
+        <span class="text-xs text-teal font-medium">● 自動儲存至本機</span>
+        <button onclick="exportMarkdown()" class="px-4 py-2 rounded-xl bg-navy text-white text-xs font-semibold hover:bg-gold hover:text-navy transition">
+          匯出董事會決策紀要
+        </button>
+      </div>
+    </div>
+
+    <!-- Main Dynamic Content -->
+    <main class="flex-1 p-4 sm:p-6 lg:p-8 max-w-7xl w-full mx-auto">
+
+      <!-- ========================================================= -->
+      <!-- 模組 1：高管決策總覽與 Base 8 升級重塑 -->
+      <!-- ========================================================= -->
+      <section id="mod-1" class="module-section tab-fade space-y-6">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+          <div>
+            <div class="text-xs font-bold uppercase tracking-widest text-gold">Module 01 · Executive Overview &amp; Base 8 Upgrade</div>
+            <h2 class="text-2xl font-bold text-ink mt-1">高管決策總覽與 Base 8 升級重塑</h2>
+          </div>
+          <div class="text-xs text-muted">內部視角全面重構：客戶即 IL COLPO 集團</div>
+        </div>
+
+        <!-- Dynamic KPI Cards -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
+          <div class="bg-card border border-hairline rounded-2xl p-5 shadow-sm">
+            <div class="text-xs font-medium text-muted">旗艦規模（單層貫通）</div>
+            <div class="text-2xl font-bold font-num text-ink mt-1">6,300+ 呎</div>
+            <div class="text-xs text-gold font-semibold mt-1">306–310 &amp; 312–314 號舖</div>
+            <p class="text-[11px] text-muted mt-2">4,100 呎 IL COLPO 美髮沙龍 ＋ 2,200 呎持酒牌餐酒廊，徹底告別 Base 8 上下兩層割裂。</p>
+          </div>
+
+          <div class="bg-card border border-hairline rounded-2xl p-5 shadow-sm">
+            <div class="text-xs font-medium text-muted">核心牌照護城河</div>
+            <div class="text-xl font-bold text-teal mt-1.5">大牌 ＋ 酒牌 ＋ 炸爐</div>
+            <div class="text-xs text-ink font-medium mt-1">已獲普通食肆牌照及獨立廚房</div>
+            <p class="text-[11px] text-muted mt-2">遠勝同廈地下 FINEPRINT（無酒單、無熱炒炸爐），具備全天候「日啡夜酒」變現力。</p>
+          </div>
+
+          <div class="bg-card border border-gold/50 rounded-2xl p-5 shadow-sm bg-gold-light/25">
+            <div class="text-xs font-medium text-muted flex justify-between">
+              <span>餐酒部年可控邊際貢獻</span>
+              <span id="kpi-plan-tag" class="text-[10px] font-bold text-gold">方案二</span>
+            </div>
+            <div id="kpi-margin" class="text-2xl font-bold font-num text-ink mt-1">HK$3.20M</div>
+            <div id="kpi-margin-diff" class="text-xs text-teal font-semibold mt-1">較 08–18 方案多賺 +HK$1.72M/年</div>
+            <p class="text-[11px] text-muted mt-2">隨模組 2 所選營業時間方案即時聯動重算。</p>
+          </div>
+
+          <div class="bg-card border border-hairline rounded-2xl p-5 shadow-sm">
+            <div class="text-xs font-medium text-muted">額外 CAPEX（估 $1.6M）回本期</div>
+            <div id="kpi-payback" class="text-2xl font-bold font-num text-teal mt-1">11.2 個月</div>
+            <div id="kpi-alc-share" class="text-xs text-gold font-semibold mt-1">酒精營收佔比：25.4%</div>
+            <p class="text-[11px] text-muted mt-2">涵蓋酒吧吧台、酒櫃、音響燈光及隔斷等升級投資。</p>
+          </div>
+        </div>
+
+        <!-- Brand Architecture Selector (BS-03) -->
+        <div class="bg-card border border-hairline rounded-2xl p-5 shadow-sm">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
+            <div>
+              <span class="text-[11px] font-bold uppercase tracking-wider text-gold">BS-03 品牌架構決策切換器</span>
+              <h3 class="text-base font-bold text-ink">棄用「Base 8」後之新 Cafe &amp; Bar 命名架構</h3>
+            </div>
+            <span class="text-xs text-muted">點擊鎖定董事會偏好架構（將同步寫入匯出紀要）</span>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4" id="arch-cards"></div>
+        </div>
+
+        <!-- Base 8 Post-Mortem Board -->
+        <div class="bg-card border border-hairline rounded-2xl p-5 shadow-sm">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
+            <div>
+              <h3 class="text-base font-bold text-ink">Base 8（百德新街 2021–2026年12月結業）內部覆盤對照板</h3>
+              <p class="text-xs text-muted">保留成功基因，徹底根除舊店致損痛點</p>
+            </div>
+            <div class="inline-flex bg-ivory p-1 rounded-xl border border-hairline">
+              <button id="b8-btn-keep" onclick="setBase8Tab('keep')" class="px-3.5 py-1.5 rounded-lg text-xs font-bold transition">必保成功基因</button>
+              <button id="b8-btn-fix" onclick="setBase8Tab('fix')" class="px-3.5 py-1.5 rounded-lg text-xs font-bold transition">必除營運痛點</button>
+            </div>
+          </div>
+          <div id="b8-content" class="grid grid-cols-1 md:grid-cols-3 gap-4"></div>
+        </div>
+
+        <!-- Revised Internal SWOT -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div class="bg-card border-l-4 border-teal rounded-2xl p-5 shadow-sm border border-hairline">
+            <h4 class="text-sm font-bold text-teal mb-2">S · 內部優勢（Strengths）</h4>
+            <ul class="text-xs text-ink space-y-1.5 list-disc pl-4 leading-relaxed">
+              <li><strong>IL COLPO 39 年高端美髮品牌資產</strong>＋現有 VIP 客群直接平移至港島壹號中心 3/F。</li>
+              <li><strong>6,300+ 呎單層貫通空間</strong>＋<strong>大牌、酒牌、獨立炸爐廚房</strong>齊備，極高複製門檻。</li>
+              <li>無需像外來品牌從零冷啟動，美髮客自然轉化為餐酒館高毛利內循環客源。</li>
+            </ul>
+          </div>
+          <div class="bg-card border-l-4 border-crimson rounded-2xl p-5 shadow-sm border border-hairline">
+            <h4 class="text-sm font-bold text-crimson mb-2">W · 內部劣勢（Weaknesses）</h4>
+            <ul class="text-xs text-ink space-y-1.5 list-disc pl-4 leading-relaxed">
+              <li><strong>棄用 Base 8 品牌名</strong>導致既有 OpenRice／IG 搜尋流量歸零，需 90 天內完成數位遷移。</li>
+              <li><strong>現行擬定 08:00–18:00 營業時段</strong>嚴重錯配酒牌價值與傍晚黃金客流，人力佔比高達 47.1%。</li>
+              <li>原餐牌「跟餐半價飲品」及「$148 九拼自選早餐」存在顯著毛利黑洞。</li>
+            </ul>
+          </div>
+          <div class="bg-card border-l-4 border-gold rounded-2xl p-5 shadow-sm border border-hairline">
+            <h4 class="text-sm font-bold text-gold mb-2">O · 外部機會（Opportunities）</h4>
+            <ul class="text-xs text-ink space-y-1.5 list-disc pl-4 leading-relaxed">
+              <li><strong>樓上寫字樓超級客源</strong>：阿里巴巴／螞蟻香港總部（13層 30萬呎+）、渣打 18/F 全港最大財管中心、國泰世華銀行。</li>
+              <li><strong>同層 3/F 鄰居全鴨季（18:00–22:30）</strong>提供極佳餐前開胃酒（Aperitivo）與餐後微醺客流。</li>
+              <li>B/F 143 個全 EV 充電車位，善用「沙龍＋餐酒」雙電子單據輕鬆助高淨值駕駛客湊滿 2 小時免泊。</li>
+            </ul>
+          </div>
+          <div class="bg-card border-l-4 border-slate-500 rounded-2xl p-5 shadow-sm border border-hairline">
+            <h4 class="text-sm font-bold text-slate-700 mb-2">T · 外部威脅（Threats）</h4>
+            <ul class="text-xs text-ink space-y-1.5 list-disc pl-4 leading-relaxed">
+              <li><strong>地下 G/F FINEPRINT（06:00–18:00）</strong>低價搶截早市外帶黑啡，08:00–10:00 商場未開門極難引客上 3/F。</li>
+              <li>阿里時代廣場現有租約至 2028 年屆滿，樓上辦公人流屬分批爬坡期。</li>
+              <li>酒牌 1:100 紅線與《應課稅品規例》第 29 條（未滿 18 歲學徒禁入持酒牌區）屬高壓執法紅線。</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========================================================= -->
+      <!-- 模組 2：營業時間決策戰情室 -->
+      <!-- ========================================================= -->
+      <section id="mod-2" class="module-section hidden tab-fade space-y-6">
+        <div>
+          <div class="text-xs font-bold uppercase tracking-widest text-gold">Module 02 · Operating Hours War Room</div>
+          <h2 class="text-2xl font-bold text-ink mt-1">營業時間決策戰情室（08:00–18:00 vs 彈性方案）</h2>
+        </div>
+
+        <!-- 24-Hour Interactive SVG Timeline -->
+        <div class="bg-card border border-hairline rounded-2xl p-5 shadow-sm">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+            <div>
+              <h3 class="text-sm font-bold text-ink">全天 20 小時（06:00–02:00）場域生態與本案四方案時間軸對照</h3>
+              <p class="text-[11px] text-muted">灰區：08:00–10:00 商場未啟用阻力區 ｜ 淺橙區：17:30–21:30 下班 Happy Hour ＋ 沙龍傍晚 ＋ 全鴨季黃金重疊區</p>
+            </div>
+            <div class="flex items-center gap-3 text-[11px]">
+              <span class="flex items-center gap-1"><span class="w-3 h-2 bg-slate-300 inline-block rounded"></span>早市阻力區</span>
+              <span class="flex items-center gap-1"><span class="w-3 h-2 bg-amber-200 inline-block rounded"></span>傍晚黃金區</span>
+            </div>
+          </div>
+          <div class="overflow-x-auto">
+            <svg id="timeline-svg" viewBox="0 0 860 365" class="w-full min-w-[680px] h-auto select-none"></svg>
+          </div>
+        </div>
+
+        <!-- 4 Plans Selector Cards -->
+        <div>
+          <div class="flex items-center justify-between mb-3">
+            <h3 class="text-sm font-bold text-ink">四套營業時間方案互動對比（點擊一鍵套用至全站 KPI 與紀要）</h3>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-4" id="hours-plans-grid"></div>
+        </div>
+
+        <!-- P&L Visual SVG Bar Chart + Hongkong Land Checklist -->
+        <div class="grid grid-cols-1 xl:grid-cols-12 gap-6">
+          <div class="xl:col-span-7 bg-card border border-hairline rounded-2xl p-5 shadow-sm">
+            <h3 class="text-sm font-bold text-ink mb-1">四方案年度損益結構比較（單位：HK$ 百萬）</h3>
+            <p class="text-[11px] text-muted mb-4">清晰顯示方案二／三如何透過釋放傍晚酒牌營收，將人力佔比由 47.1% 壓降至 32.0%–33.8%</p>
+            <svg id="pnl-bar-svg" viewBox="0 0 580 250" class="w-full h-auto"></svg>
+          </div>
+
+          <div class="xl:col-span-5 bg-crimson-light/40 border border-crimson/25 rounded-2xl p-5 flex flex-col justify-between">
+            <div>
+              <span class="inline-block px-2 py-0.5 rounded bg-crimson text-white text-[10px] font-bold mb-2">若堅持 08:00 開門必查</span>
+              <h3 class="text-sm font-bold text-ink">08:00–10:00 向置地公司必查物業核實清單</h3>
+              <ul class="mt-3 space-y-2.5 text-xs text-ink leading-relaxed">
+                <li class="flex items-start gap-2"><span class="text-crimson font-bold">1.</span><span><strong>商場客梯與扶手電梯啟用時間：</strong>10:00 前商場基座未開門，非寫字樓客能否由 G/F 乘搭客梯直達 3/F？</span></li>
+                <li class="flex items-start gap-2"><span class="text-crimson font-bold">2.</span><span><strong>寫字樓閘機門禁限制：</strong>阿里／渣打員工拍卡入閘後，寫字樓電梯是否停靠 3/F 零售層？</span></li>
+                <li class="flex items-start gap-2"><span class="text-crimson font-bold">3.</span><span><strong>1/F 世貿中心（wwwtc）連通天橋：</strong>早段 08:00–10:00 天橋大門是否上鎖？</span></li>
+                <li class="flex items-start gap-2"><span class="text-crimson font-bold">4.</span><span><strong>冷氣與額外物業管理費：</strong>非商場標準營業時間（10:00–22:00）開門，置地會否加收額外空調費？</span></li>
+              </ul>
+            </div>
+            <div class="mt-4 p-3 rounded-xl bg-white border border-crimson/20 text-[11px] text-muted">
+              <strong class="text-crimson">顧問結論：</strong>在 08:00–10:00 物理動線受阻且樓下 FINEPRINT 06:00 已搶客的前提下，強烈建議採用<strong>方案二（09:30–20:30）</strong>作開業基準，並於第 60 天視酒水銷量決定是否升級至<strong>方案三</strong>。
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========================================================= -->
+      <!-- 模組 3：外部競品雷達與賣酒 Cafe 深度對比 -->
+      <!-- ========================================================= -->
+      <section id="mod-3" class="module-section hidden tab-fade space-y-6">
+        <div>
+          <div class="text-xs font-bold uppercase tracking-widest text-gold">Module 03 · External Competitors &amp; Licensed Cafe Radar</div>
+          <h2 class="text-2xl font-bold text-ink mt-1">外部競品雷達與賣酒 Cafe 深度對比</h2>
+        </div>
+
+        <!-- Perceptual Map + 4-Tier Alcohol Price Anchor -->
+        <div class="grid grid-cols-1 xl:grid-cols-12 gap-6">
+          <div class="xl:col-span-7 bg-card border border-hairline rounded-2xl p-5 shadow-sm">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+              <div>
+                <h3 class="text-sm font-bold text-ink">純外部競品雙軸感知地圖（已移除內部誤判）</h3>
+                <p class="text-[11px] text-muted">虛線箭頭標示由「舊 Base 8」躍升至右上空白定位帶「IL COLPO 3/F 新旗艦店」</p>
+              </div>
+              <div class="flex items-center gap-3 text-[10px]">
+                <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-teal inline-block"></span>持酒牌 Cafe/Bar</span>
+                <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-slate-500 inline-block"></span>外部髮廊/餐飲</span>
+                <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-gold inline-block"></span>本案躍升目標</span>
+              </div>
+            </div>
+            <div class="relative bg-ivory rounded-xl border border-hairline p-2">
+              <svg id="perceptual-svg" viewBox="0 0 600 380" class="w-full h-auto select-none"></svg>
+              <div id="map-tooltip" class="hidden absolute pointer-events-none z-20 bg-navy text-white text-xs rounded-xl px-3.5 py-2.5 shadow-xl max-w-[230px] border border-gold/40">
+                <div id="tt-name" class="font-bold text-gold"></div>
+                <div id="tt-price" class="text-[11px] text-slate-300 mt-0.5"></div>
+                <div id="tt-desc" class="text-[11px] text-white mt-1 leading-snug"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 4-Tier Alcohol Price Anchor -->
+          <div class="xl:col-span-5 bg-card border border-hairline rounded-2xl p-5 shadow-sm flex flex-col justify-between">
+            <div>
+              <h3 class="text-sm font-bold text-ink mb-1">銅鑼灣四層酒水價格帶視覺錨點</h3>
+              <p class="text-[11px] text-muted mb-4">對標 Casa Cucina、Elephant Grounds、Mercury Recalls 與 UCR 實證酒單</p>
+              <div class="space-y-3">
+                <div class="p-3.5 rounded-xl bg-teal-light/60 border border-teal/25">
+                  <div class="flex justify-between items-center text-xs font-bold text-teal">
+                    <span>Tier 1 · Happy Hour 引流價</span>
+                    <span class="font-num">$48 – $68</span>
+                  </div>
+                  <p class="text-[11px] text-ink mt-1">對標 Casa Cucina（15:00–18:00 Spritz $55）。鎖定下班首杯微醺，毛利率仍維持 72%+。</p>
+                </div>
+                <div class="p-3.5 rounded-xl bg-gold-light/60 border border-gold/30">
+                  <div class="flex justify-between items-center text-xs font-bold text-gold">
+                    <span>Tier 2 · 日間氣泡與餐酒</span>
+                    <span class="font-num">$70 – $98</span>
+                  </div>
+                  <p class="text-[11px] text-ink mt-1">Prosecco $88、House Red/White $88、手工啤 $78。完美承接 Brunch 加配升級（+$58）與美髮伴飲。</p>
+                </div>
+                <div class="p-3.5 rounded-xl bg-ivory border border-hairline">
+                  <div class="flex justify-between items-center text-xs font-bold text-ink">
+                    <span>Tier 3 · 咖啡與茶香調酒</span>
+                    <span class="font-num">$88 – $138</span>
+                  </div>
+                  <p class="text-[11px] text-ink mt-1">Espresso Martini $118、焙茶／Duke's Blues 伯爵茶 Gin Tonic $118。對標 Mercury Recalls（$108–$148）。</p>
+                </div>
+                <div class="p-3.5 rounded-xl bg-navy text-white">
+                  <div class="flex justify-between items-center text-xs font-bold text-gold">
+                    <span>Tier 4 · 香檳高定（VIP 儀式感）</span>
+                    <span class="font-num">$148 – $158</span>
+                  </div>
+                  <p class="text-[11px] text-slate-300 mt-1">Champagne NV 單杯 $158。專為渣打 18/F 財管 VIP、電染大單客及全鴨季餐前開胃客而設。</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 17 External Competitors Table -->
+        <div class="bg-card border border-hairline rounded-2xl p-5 shadow-sm">
+          <div class="flex flex-col md:flex-row md:items-center justify-between gap-3 pb-4 border-b border-hairline">
+            <div class="flex flex-wrap gap-2">
+              <button onclick="setCompFilter('all')" id="cf-all" class="px-3.5 py-1.5 rounded-xl text-xs font-semibold transition">全部 (17)</button>
+              <button onclick="setCompFilter('bar')" id="cf-bar" class="px-3.5 py-1.5 rounded-xl text-xs font-semibold transition">持酒牌 Cafe &amp; Bar (10)</button>
+              <button onclick="setCompFilter('salon')" id="cf-salon" class="px-3.5 py-1.5 rounded-xl text-xs font-semibold transition">外部中高端髮廊 &amp; 跨界 (7)</button>
+            </div>
+            <input id="comp-search" type="text" placeholder="搜尋競品名稱、酒價或營業時間..." oninput="renderCompetitors()" class="px-3.5 py-1.5 rounded-xl border border-hairline bg-ivory text-xs focus:outline-none focus:border-gold w-full md:w-64" />
+          </div>
+          <div id="comp-table-wrap" class="mt-4 overflow-x-auto"></div>
+        </div>
+      </section>
+
+      <!-- ========================================================= -->
+      <!-- 模組 4：大牌 × 炸爐 × 酒牌 餐牌利潤模擬器 -->
+      <!-- ========================================================= -->
+      <section id="mod-4" class="module-section hidden tab-fade space-y-6">
+        <div>
+          <div class="text-xs font-bold uppercase tracking-widest text-gold">Module 04 · Menu Engineering &amp; Liquor Margin Simulator</div>
+          <h2 class="text-2xl font-bold text-ink mt-1">大牌 × 炸爐 × 酒牌 餐牌利潤模擬器</h2>
+        </div>
+
+        <!-- 4 Sub-tabs -->
+        <div class="flex flex-wrap gap-2 border-b border-hairline pb-3">
+          <button onclick="setMenuTab('A')" id="mt-A" class="px-4 py-2 rounded-xl text-xs font-semibold transition">A. 跟餐飲品與酒牌升級</button>
+          <button onclick="setMenuTab('B')" id="mt-B" class="px-4 py-2 rounded-xl text-xs font-semibold transition">B. $148 自選早餐壓力測試</button>
+          <button onclick="setMenuTab('C')" id="mt-C" class="px-4 py-2 rounded-xl text-xs font-semibold transition">C. 炸爐主食、佐酒小食與分層酒單</button>
+          <button onclick="setMenuTab('D')" id="mt-D" class="px-4 py-2 rounded-xl text-xs font-semibold transition">D. 7 處文案錯別字檢核</button>
+        </div>
+
+        <!-- Sub-tab A -->
+        <div id="ms-A" class="menu-sub space-y-5">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+            <div class="lg:col-span-5 bg-card border border-hairline rounded-2xl p-5 space-y-5">
+              <div>
+                <h3 class="text-sm font-bold text-ink">跟餐飲品定價重構參數</h3>
+                <p class="text-[11px] text-muted mt-0.5">比較「原擬半價 50%」vs「建議三階固定加配：+$25 / +$35 / +$58 酒牌升級」</p>
+              </div>
+              <div>
+                <div class="flex justify-between text-xs mb-1"><span>每日 Brunch Set 銷量</span><span class="font-num font-bold text-ink"><span id="val-brunch-vol">100</span> 份／日</span></div>
+                <input id="sl-brunch-vol" type="range" min="40" max="200" step="5" value="100" oninput="renderMenuA()" class="w-full" />
+              </div>
+              <div>
+                <div class="flex justify-between text-xs mb-1"><span>客人升級酒牌（Prosecco/Spritz +$58）轉化率</span><span class="font-num font-bold text-teal"><span id="val-alc-conv">20</span>%</span></div>
+                <input id="sl-alc-conv" type="range" min="5" max="45" step="5" value="20" oninput="renderMenuA()" class="w-full" />
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
+                <div class="p-3.5 rounded-xl bg-teal-light/60 border border-teal/25">
+                  <div class="text-[11px] text-teal font-semibold">非酒精年度挽回毛利</div>
+                  <div id="out-nonalc-gain" class="text-xl font-bold font-num text-teal mt-1">+HK$198,000</div>
+                </div>
+                <div class="p-3.5 rounded-xl bg-gold-light/70 border border-gold/35">
+                  <div class="text-[11px] text-gold font-semibold">酒牌升級年度增量毛利</div>
+                  <div id="out-alc-gain" class="text-xl font-bold font-num text-ink mt-1">+HK$216,000</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="lg:col-span-7 bg-card border border-hairline rounded-2xl p-5">
+              <h3 class="text-sm font-bold text-ink mb-3">單杯毛利率對照（原半價制紅燈 vs 建議三階固定加配）</h3>
+              <div class="overflow-x-auto">
+                <table class="w-full text-xs text-left border-collapse">
+                  <thead>
+                    <tr class="border-b border-hairline text-muted bg-ivory">
+                      <th class="py-2 px-3">代表飲品</th>
+                      <th class="py-2 px-3 text-right">成本</th>
+                      <th class="py-2 px-3 text-right">原半價毛利率</th>
+                      <th class="py-2 px-3 text-right">三階加配價</th>
+                      <th class="py-2 px-3 text-right">優化後毛利率</th>
+                    </tr>
+                  </thead>
+                  <tbody class="divide-y divide-hairline font-num">
+                    <tr><td class="py-2.5 px-3 font-sans font-medium">熱美式咖啡 ($40)</td><td class="py-2.5 px-3 text-right">$5.0</td><td class="py-2.5 px-3 text-right text-muted">75.0% ($20)</td><td class="py-2.5 px-3 text-right font-bold">+$25</td><td class="py-2.5 px-3 text-right text-teal font-bold">80.0%</td></tr>
+                    <tr><td class="py-2.5 px-3 font-sans font-medium">熱鮮奶咖啡 ($42)</td><td class="py-2.5 px-3 text-right">$8.5</td><td class="py-2.5 px-3 text-right text-muted">59.5% ($21)</td><td class="py-2.5 px-3 text-right font-bold">+$25</td><td class="py-2.5 px-3 text-right text-teal font-bold">66.0%</td></tr>
+                    <tr class="bg-crimson-light/30"><td class="py-2.5 px-3 font-sans font-bold">凍日本鮮奶抹茶 ($57)</td><td class="py-2.5 px-3 text-right">$14.5</td><td class="py-2.5 px-3 text-right text-crimson font-bold">49.1% ⚠</td><td class="py-2.5 px-3 text-right font-bold">+$35</td><td class="py-2.5 px-3 text-right text-teal font-bold">58.6%</td></tr>
+                    <tr class="bg-crimson-light/30"><td class="py-2.5 px-3 font-sans font-bold">髒髒抹茶 Dirty Matcha ($58)</td><td class="py-2.5 px-3 text-right">$15.5</td><td class="py-2.5 px-3 text-right text-crimson font-bold">46.6% ⚠</td><td class="py-2.5 px-3 text-right font-bold">+$35</td><td class="py-2.5 px-3 text-right text-teal font-bold">55.7%</td></tr>
+                    <tr class="bg-gold-light/40"><td class="py-2.5 px-3 font-sans font-bold text-gold">★ Prosecco / 柚子 Spritz（酒牌升級）</td><td class="py-2.5 px-3 text-right">$18.0</td><td class="py-2.5 px-3 text-right text-muted">無酒牌</td><td class="py-2.5 px-3 text-right font-bold text-gold">+$58</td><td class="py-2.5 px-3 text-right text-teal font-bold">69.0% (+$40)</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Sub-tab B: $148 All-Day Breakfast -->
+        <div id="ms-B" class="menu-sub hidden space-y-5">
+          <div class="bg-card border border-hairline rounded-2xl p-5">
+            <div class="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-hairline">
+              <div class="flex flex-wrap gap-2">
+                <button id="bf-btn-orig" onclick="setBfMode('orig')" class="px-4 py-2 rounded-xl text-xs font-bold border transition">原案：9 拼任選 (3+3+2+1)</button>
+                <button id="bf-btn-opt" onclick="setBfMode('opt')" class="px-4 py-2 rounded-xl text-xs font-bold border transition">建議：精選 5 拼制 (1+2+1+1)</button>
+              </div>
+              <div class="flex flex-wrap gap-2">
+                <button onclick="applyExtremeBf()" class="px-3.5 py-2 rounded-xl bg-crimson-light text-crimson border border-crimson/30 text-xs font-bold hover:bg-crimson hover:text-white transition">一鍵填入原 9 拼極端虧損組合</button>
+                <button onclick="applySmart5Bf()" class="px-3.5 py-2 rounded-xl bg-teal-light text-teal border border-teal/30 text-xs font-bold hover:bg-teal hover:text-white transition">一鍵切換精選 5 拼健康組合</button>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 my-4">
+              <div class="p-3.5 rounded-xl bg-ivory border border-hairline">
+                <div class="text-[11px] text-muted">實收售價（含加價）</div>
+                <div id="bf-price" class="text-xl font-bold font-num text-ink">$148.0</div>
+              </div>
+              <div class="p-3.5 rounded-xl bg-ivory border border-hairline">
+                <div class="text-[11px] text-muted">總食材成本 (COGS)</div>
+                <div id="bf-cogs" class="text-xl font-bold font-num text-ink">$0.0</div>
+              </div>
+              <div class="p-3.5 rounded-xl bg-ivory border border-hairline">
+                <div class="text-[11px] text-muted">食材成本率（警戒線 28%）</div>
+                <div id="bf-ratio" class="text-xl font-bold font-num">0.0%</div>
+              </div>
+              <div class="p-3.5 rounded-xl bg-ivory border border-hairline">
+                <div class="text-[11px] text-muted">單碟毛利（較原案多賺 $21.4–$29.4）</div>
+                <div id="bf-gp" class="text-xl font-bold font-num text-teal">$148.0</div>
+              </div>
+            </div>
+
+            <div id="bf-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mt-4"></div>
+          </div>
+        </div>
+
+        <!-- Sub-tab C: Fryer Mains, Bar Snacks & Tiered Liquor Menu -->
+        <div id="ms-C" class="menu-sub hidden space-y-5">
+          <!-- 3 Unpriced Fryer/Don Mains -->
+          <div class="grid grid-cols-1 lg:grid-cols-3 gap-4" id="mains-grid"></div>
+
+          <div class="p-3.5 rounded-xl bg-gold-light/60 border border-gold/30 text-xs text-ink">
+            <strong class="text-gold">既有主食定價修正：</strong>「厚切豬腩肉炒蛋多士」原擬 $158 高於自選早餐（$148），建議微調至 <strong>$148</strong> 以免價目錨點倒掛；並善用獨立炸爐保留「韓式脆皮炸雞配脆薯寶」及「炸鱈魚＆蕃薯條」現炸優勢。
+          </div>
+
+          <!-- Bar Snacks + Tiered Liquor Menu -->
+          <div class="grid grid-cols-1 xl:grid-cols-12 gap-5">
+            <!-- 4 High-Margin Bar Snacks -->
+            <div class="xl:col-span-5 bg-card border border-hairline rounded-2xl p-5">
+              <h3 class="text-sm font-bold text-ink mb-1">4 款高毛利炸爐／冷盤佐酒小食</h3>
+              <p class="text-[11px] text-muted mb-3">毛利率高達 72.6%–81.8%，承襲 Base 8 招牌口碑</p>
+              <div class="space-y-2.5 text-xs">
+                <div class="p-3 rounded-xl bg-gold-light/40 border border-gold/30 flex justify-between items-center">
+                  <div><div class="font-bold text-ink">★ 黑松露巴馬臣芝士蕃薯條（Base 8 招牌）</div><div class="text-[11px] text-muted">炸爐現炸 · COGS $16</div></div>
+                  <div class="text-right font-num"><div class="font-bold text-ink">$88</div><div class="text-[11px] text-teal font-bold">毛利 81.8%</div></div>
+                </div>
+                <div class="p-3 rounded-xl bg-ivory border border-hairline flex justify-between items-center">
+                  <div><div class="font-bold text-ink">韓式脆皮炸雞配柚子蛋黃醬</div><div class="text-[11px] text-muted">炸爐現炸 · COGS $24</div></div>
+                  <div class="text-right font-num"><div class="font-bold text-ink">$108</div><div class="text-[11px] text-teal font-bold">毛利 77.8%</div></div>
+                </div>
+                <div class="p-3 rounded-xl bg-ivory border border-hairline flex justify-between items-center">
+                  <div><div class="font-bold text-ink">香脆魚柳條配自家製他他醬</div><div class="text-[11px] text-muted">炸爐現炸 · COGS $26</div></div>
+                  <div class="text-right font-num"><div class="font-bold text-ink">$98</div><div class="text-[11px] text-teal font-bold">毛利 73.5%</div></div>
+                </div>
+                <div class="p-3 rounded-xl bg-ivory border border-hairline flex justify-between items-center">
+                  <div><div class="font-bold text-ink">煙三文魚酸種多士小食拼盤（冷盤）</div><div class="text-[11px] text-muted">零油煙 · COGS $35</div></div>
+                  <div class="text-right font-num"><div class="font-bold text-ink">$128</div><div class="text-[11px] text-teal font-bold">毛利 72.6%</div></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- 8-Item Tiered Liquor Menu with Regular / HH Toggle -->
+            <div class="xl:col-span-7 bg-card border border-hairline rounded-2xl p-5">
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                <div>
+                  <h3 class="text-sm font-bold text-ink">8 款分層酒單毛利檢視</h3>
+                  <p class="text-[11px] text-muted">正價平均毛利 78.7% ｜ Happy Hour（16:30–19:30）平均毛利 72.8%</p>
+                </div>
+                <div class="inline-flex bg-ivory p-1 rounded-xl border border-hairline">
+                  <button id="liq-reg" onclick="setLiqMode('reg')" class="px-3 py-1 rounded-lg text-xs font-bold transition">正價酒單</button>
+                  <button id="liq-hh" onclick="setLiqMode('hh')" class="px-3 py-1 rounded-lg text-xs font-bold transition">Happy Hour</button>
+                </div>
+              </div>
+              <div class="overflow-x-auto">
+                <table class="w-full text-xs text-left border-collapse">
+                  <thead>
+                    <tr class="border-b border-hairline text-muted bg-ivory">
+                      <th class="py-2 px-2.5">酒水名稱</th>
+                      <th class="py-2 px-2.5 text-right">成本</th>
+                      <th class="py-2 px-2.5 text-right">售價</th>
+                      <th class="py-2 px-2.5 text-right">毛利額</th>
+                      <th class="py-2 px-2.5 text-right">毛利率</th>
+                    </tr>
+                  </thead>
+                  <tbody id="liquor-tbody" class="divide-y divide-hairline font-num"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Sub-tab D: 7 Proofing Items -->
+        <div id="ms-D" class="menu-sub hidden bg-card border border-hairline rounded-2xl p-5">
+          <div class="flex items-center justify-between mb-3">
+            <h3 class="text-sm font-bold text-ink">7 處餐牌錯別字與文案正名檢核清單</h3>
+            <span id="proof-pct" class="text-xs font-num font-bold text-teal">0 / 7 已確認</span>
+          </div>
+          <div id="proof-list" class="space-y-2.5"></div>
+        </div>
+      </section>
+
+      <!-- ========================================================= -->
+      <!-- 模組 5：6,300 呎旗艦店 SOM 坪效計算器與 EV 泊車湊單引擎 -->
+      <!-- ========================================================= -->
+      <section id="mod-5" class="module-section hidden tab-fade space-y-6">
+        <div>
+          <div class="text-xs font-bold uppercase tracking-widest text-gold">Module 05 · 6,300 sq ft SOM &amp; EV Parking Engine</div>
+          <h2 class="text-2xl font-bold text-ink mt-1">6,300 呎旗艦店 SOM 坪效計算器與「Sip &amp; Style × EV 泊車」湊單</h2>
+        </div>
+
+        <!-- SOM Simulator -->
+        <div class="bg-card border border-hairline rounded-2xl p-5 shadow-sm">
+          <div class="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-hairline">
+            <div>
+              <h3 class="text-sm font-bold text-ink">旗艦店合併營收與整店月坪效模擬器（4,100 呎沙龍＋2,200 呎餐酒館）</h3>
+              <p class="text-[11px] text-muted">北銅鑼灣微商圈 TAM HK$20.06億 ｜ 5 分鐘 SAM HK$4.14億（按 360 營業日計算）</p>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <button onclick="applySomPreset('cons')" class="px-3 py-1.5 rounded-xl bg-ivory border border-hairline text-xs font-semibold hover:border-gold transition">保守 ($15.96M)</button>
+              <button onclick="applySomPreset('base')" class="px-3 py-1.5 rounded-xl bg-navy text-white text-xs font-semibold hover:bg-gold hover:text-navy transition">基準推薦 ($22.94M)</button>
+              <button onclick="applySomPreset('aggr')" class="px-3 py-1.5 rounded-xl bg-ivory border border-hairline text-xs font-semibold hover:border-gold transition">進取 ($29.44M)</button>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 mt-5">
+            <!-- 6 Sliders -->
+            <div class="lg:col-span-6 space-y-3.5 text-xs">
+              <div>
+                <div class="flex justify-between mb-1"><span>IL COLPO 沙龍日均客數</span><span class="font-num font-bold"><span id="s-svol">30</span> 人/日</span></div>
+                <input id="sl-svol" type="range" min="15" max="55" value="30" oninput="updateSom()" class="w-full" />
+              </div>
+              <div>
+                <div class="flex justify-between mb-1"><span>沙龍平均客單價</span><span class="font-num font-bold">HK$<span id="s-savg">1395</span></span></div>
+                <input id="sl-savg" type="range" min="900" max="2000" step="15" value="1395" oninput="updateSom()" class="w-full" />
+              </div>
+              <div>
+                <div class="flex justify-between mb-1"><span>餐酒館日間日均客數</span><span class="font-num font-bold"><span id="s-cvol">115</span> 人/日</span></div>
+                <input id="sl-cvol" type="range" min="50" max="200" value="115" oninput="updateSom()" class="w-full" />
+              </div>
+              <div>
+                <div class="flex justify-between mb-1"><span>日間餐飲平均單價</span><span class="font-num font-bold">HK$<span id="s-cavg">142</span></span></div>
+                <input id="sl-cavg" type="range" min="95" max="200" value="142" oninput="updateSom()" class="w-full" />
+              </div>
+              <div>
+                <div class="flex justify-between mb-1"><span>傍晚酒水日均客數（16:30 後）</span><span class="font-num font-bold"><span id="s-bvol">32</span> 人/日</span></div>
+                <input id="sl-bvol" type="range" min="5" max="80" value="32" oninput="updateSom()" class="w-full" />
+              </div>
+              <div>
+                <div class="flex justify-between mb-1"><span>傍晚酒水客單價</span><span class="font-num font-bold">HK$<span id="s-bavg">175</span></span></div>
+                <input id="sl-bavg" type="range" min="100" max="300" step="5" value="175" oninput="updateSom()" class="w-full" />
+              </div>
+            </div>
+
+            <!-- Live Outputs + Pure SVG Donut -->
+            <div class="lg:col-span-6 flex flex-col justify-between gap-4">
+              <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+                <div class="p-3 rounded-xl bg-ivory border border-hairline">
+                  <div class="text-[10px] text-muted">合併年營收</div>
+                  <div id="som-annual" class="text-base font-bold font-num text-ink mt-0.5">$22.94M</div>
+                </div>
+                <div class="p-3 rounded-xl bg-ivory border border-hairline">
+                  <div class="text-[10px] text-muted">月均營收</div>
+                  <div id="som-monthly" class="text-base font-bold font-num text-gold mt-0.5">$1.91M</div>
+                </div>
+                <div class="p-3 rounded-xl bg-ivory border border-hairline">
+                  <div class="text-[10px] text-muted">整店月坪效</div>
+                  <div id="som-sqft" class="text-base font-bold font-num text-teal mt-0.5">$303/呎</div>
+                </div>
+                <div class="p-3 rounded-xl bg-ivory border border-hairline">
+                  <div class="text-[10px] text-muted">SAM 市佔率</div>
+                  <div id="som-sam" class="text-base font-bold font-num text-ink mt-0.5">5.54%</div>
+                </div>
+              </div>
+
+              <div class="flex flex-col sm:flex-row items-center gap-5 bg-ivory/70 p-4 rounded-xl border border-hairline">
+                <svg id="som-donut-svg" viewBox="0 0 160 160" class="w-36 h-36 shrink-0"></svg>
+                <div class="text-xs space-y-2 flex-1 w-full">
+                  <div class="flex justify-between"><span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-navy inline-block"></span>IL COLPO 沙龍：</span><span id="som-leg-salon" class="font-num font-bold"></span></div>
+                  <div class="flex justify-between"><span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-gold inline-block"></span>餐酒館日間：</span><span id="som-leg-cafe" class="font-num font-bold"></span></div>
+                  <div class="flex justify-between"><span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-teal inline-block"></span>傍晚酒水增量：</span><span id="som-leg-bar" class="font-num font-bold"></span></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Sip & Style + EV Parking Engine -->
+        <div class="bg-card border border-hairline rounded-2xl p-5 shadow-sm">
+          <div class="pb-3 border-b border-hairline mb-4">
+            <h3 class="text-sm font-bold text-ink">「Sip &amp; Style」即時核銷 ＋ B/F 143 個全 EV 車位雙單據湊單引擎</h3>
+            <p class="text-[11px] text-muted">10:00–22:00 於 1/F 禮賓部換領；最多 2 張各滿 $100 同日電子單據（平日 $400 1h / $600 2h；週末 $500 1h / $800 2h）</p>
+          </div>
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+            <div class="lg:col-span-5 space-y-3.5 text-xs">
+              <div class="grid grid-cols-2 gap-2">
+                <button id="pk-wkday" onclick="setParkDay('wkday')" class="py-2 rounded-xl border font-bold transition">平日 ($400 / $600)</button>
+                <button id="pk-wkend" onclick="setParkDay('wkend')" class="py-2 rounded-xl border font-bold transition">週末 ($500 / $800)</button>
+              </div>
+              <div>
+                <label class="block text-muted mb-1">IL COLPO 沙龍消費額 (HK$)</label>
+                <input id="pk-salon" type="number" min="0" step="50" value="0" oninput="updateParking()" class="w-full px-3 py-2 rounded-xl border border-hairline bg-ivory font-num font-bold text-sm focus:outline-none focus:border-gold" />
+              </div>
+              <div>
+                <label class="block text-muted mb-1">餐酒館消費額 (HK$)</label>
+                <input id="pk-cafe" type="number" min="0" step="20" value="360" oninput="updateParking()" class="w-full px-3 py-2 rounded-xl border border-hairline bg-ivory font-num font-bold text-sm focus:outline-none focus:border-gold" />
+              </div>
+            </div>
+            <div class="lg:col-span-7 bg-ivory rounded-xl border border-hairline p-4 space-y-3" id="pk-output"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========================================================= -->
+      <!-- 模組 6：合規紅線、三級氣壓藍圖與 XH Strategy 90 天看板 -->
+      <!-- ========================================================= -->
+      <section id="mod-6" class="module-section hidden tab-fade space-y-6">
+        <div>
+          <div class="text-xs font-bold uppercase tracking-widest text-gold">Module 06 · Compliance, 3-Zone Air Pressure &amp; 90-Day Execution</div>
+          <h2 class="text-2xl font-bold text-ink mt-1">合規紅線、三級氣壓藍圖與 XH Strategy 90 天項目執行看板</h2>
+        </div>
+
+        <!-- 3-Zone Air Pressure Interactive SVG Floorplan -->
+        <div class="bg-card border border-hairline rounded-2xl p-5 shadow-sm">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+            <div>
+              <h3 class="text-sm font-bold text-ink">6,300+ 呎「三級氣壓防味＋持酒牌紅線」互動平面示意圖</h3>
+              <p class="text-[11px] text-muted">點擊各功能分區查看建築機電、氣流壓差與食環署／酒牌局合規細則</p>
+            </div>
+          </div>
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-center">
+            <div class="lg:col-span-7">
+              <svg viewBox="0 0 600 210" class="w-full h-auto select-none">
+                <!-- Zone 1: Kitchen -->
+                <g class="cursor-pointer" onclick="selectZone('kitchen')">
+                  <rect id="z-kitchen" x="10" y="20" width="155" height="170" rx="12" fill="#FDECEF" stroke="#BE123C" stroke-width="2.5" />
+                  <text x="87" y="65" text-anchor="middle" font-size="12" font-weight="700" fill="#BE123C">強負壓封閉式</text>
+                  <text x="87" y="85" text-anchor="middle" font-size="13" font-weight="700" fill="#0F172A">獨立炸爐廚房</text>
+                  <text x="87" y="110" text-anchor="middle" font-size="10" fill="#64748B">100mm 實牆 + ANSUL</text>
+                  <text x="87" y="126" text-anchor="middle" font-size="10" fill="#64748B">+ ESP 靜電除油煙</text>
+                  <text x="87" y="165" text-anchor="middle" font-size="11" font-weight="700" fill="#BE123C">氣壓：- - (抽風鎖味)</text>
+                </g>
+                <!-- Arrow 1 -->
+                <text x="178" y="110" text-anchor="middle" font-size="16" font-weight="700" fill="#0E7490">◀</text>
+                <!-- Zone 2: Licensed Cafe & Bar -->
+                <g class="cursor-pointer" onclick="selectZone('bar')">
+                  <rect id="z-bar" x="192" y="20" width="190" height="170" rx="12" fill="#E6F4F8" stroke="#0E7490" stroke-width="2.5" stroke-dasharray="6 3" />
+                  <text x="287" y="55" text-anchor="middle" font-size="11" font-weight="700" fill="#BE123C">━━ 1:100 酒牌紅線區 ━━</text>
+                  <text x="287" y="80" text-anchor="middle" font-size="13" font-weight="700" fill="#0F172A">微正壓持酒牌餐酒廊</text>
+                  <text x="287" y="104" text-anchor="middle" font-size="10" fill="#64748B">2,200 呎 · 獨立走廊入口</text>
+                  <text x="287" y="120" text-anchor="middle" font-size="10" fill="#64748B">≥17 m³/人/hr 鮮風 + 日夜調光</text>
+                  <text x="287" y="165" text-anchor="middle" font-size="11" font-weight="700" fill="#0E7490">氣壓：+ (鮮風屏障)</text>
+                </g>
+                <!-- Arrow 2 -->
+                <text x="395" y="110" text-anchor="middle" font-size="16" font-weight="700" fill="#0E7490">▶</text>
+                <!-- Zone 3: Salon -->
+                <g class="cursor-pointer" onclick="selectZone('salon')">
+                  <rect id="z-salon" x="408" y="20" width="182" height="170" rx="12" fill="#F6F0E4" stroke="#B89047" stroke-width="2.5" />
+                  <text x="499" y="65" text-anchor="middle" font-size="12" font-weight="700" fill="#B89047">微負壓隔音玻璃</text>
+                  <text x="499" y="85" text-anchor="middle" font-size="13" font-weight="700" fill="#0F172A">IL COLPO 沙龍 VIP 區</text>
+                  <text x="499" y="110" text-anchor="middle" font-size="10" fill="#64748B">4,100 呎 · 夾層隔音玻璃</text>
+                  <text x="499" y="126" text-anchor="middle" font-size="10" fill="#64748B">鎖住染燙阿摩尼亞氣味</text>
+                  <text x="499" y="165" text-anchor="middle" font-size="11" font-weight="700" fill="#B89047">氣壓：- (嚴禁越界售酒)</text>
+                </g>
+              </svg>
+            </div>
+            <div id="zone-detail" class="lg:col-span-5 p-4 rounded-xl bg-ivory border border-hairline text-xs leading-relaxed"></div>
+          </div>
+        </div>
+
+        <!-- 8 Statutory Redlines Checklist -->
+        <div class="bg-card border border-hairline rounded-2xl p-5 shadow-sm">
+          <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+            <div>
+              <h3 class="text-sm font-bold text-ink">「大牌＋炸爐＋酒牌」8 項法定紅線檢核表</h3>
+              <p class="text-[11px] text-muted">特別標示刑事罰則紅線，請於開業前逐項落實</p>
+            </div>
+            <div class="flex items-center gap-3">
+              <div class="w-32 h-2.5 bg-ivory rounded-full overflow-hidden border border-hairline">
+                <div id="comp-bar" class="h-full bg-teal transition-all duration-300" style="width:0%"></div>
+              </div>
+              <span id="comp-pct" class="text-xs font-num font-bold text-teal">0/8</span>
+            </div>
+          </div>
+          <div id="comp-list" class="space-y-2.5"></div>
+        </div>
+
+        <!-- Naming Workshop (NA-01 / NA-03) -->
+        <div class="bg-card border border-hairline rounded-2xl p-5 shadow-sm">
+          <h3 class="text-sm font-bold text-ink mb-1">新 Cafe &amp; Bar 命名工作坊（NA-01 / NA-03 四庫連查）</h3>
+          <p class="text-[11px] text-muted mb-4">三大命名方向參考：1) 維港潮汐光影（如 Maris / Lueur） 2) 意式開胃微醺（如 Salotto / Aperitivo） 3) 都會感官綠洲</p>
+          <div class="grid grid-cols-1 md:grid-cols-12 gap-4 items-center">
+            <div class="md:col-span-5">
+              <label class="block text-xs font-semibold text-ink mb-1">輸入候選品牌名稱</label>
+              <input id="naming-input" type="text" placeholder="例如：Salotto by IL COLPO" oninput="saveNaming()" class="w-full px-3.5 py-2 rounded-xl border border-hairline bg-ivory text-sm font-bold text-ink focus:outline-none focus:border-gold" />
+            </div>
+            <div class="md:col-span-7 grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs" id="naming-checks"></div>
+          </div>
+        </div>
+
+        <!-- 90-Day Roadmap -->
+        <div class="space-y-3">
+          <div class="flex items-center justify-between">
+            <h3 class="text-sm font-bold text-ink">XH Strategy 交付物總目錄 v5「點餐三律」90 天三階段路線圖</h3>
+            <span class="text-[11px] text-muted">點擊狀態標籤可循環切換</span>
+          </div>
+          <div id="roadmap-grid" class="grid grid-cols-1 lg:grid-cols-3 gap-4"></div>
+        </div>
+
+        <!-- 7-Day Action Board -->
+        <div class="bg-card border border-hairline rounded-2xl p-5 shadow-sm">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+            <div>
+              <h3 class="text-sm font-bold text-ink">未來 7 天最高優先級行動看板</h3>
+              <p class="text-[11px] text-muted">點擊狀態按鈕切換「待辦 → 進行中 → 已完成」，即時同步至董事會 Markdown 紀要</p>
+            </div>
+            <button onclick="exportMarkdown()" class="px-3.5 py-1.5 rounded-xl bg-navy text-white text-xs font-bold hover:bg-gold hover:text-navy transition">匯出 Markdown 紀要</button>
+          </div>
+          <div id="action-list" class="space-y-2.5"></div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- JAVASCRIPT APPLICATION ENGINE -->
+  <!-- ========================================================= -->
+  <script>
+    const STORAGE_KEY = 'xh_ilcolpo_ocb_v2';
+
+    const defaultState = {
+      activeModule: 'mod-1',
+      brandArch: 'endorsed', // endorsed | independent | extension
+      base8Tab: 'keep',
+      hoursPlan: 'p2', // p1 | p2 | p3 | p4
+      compFilter: 'all',
+      menuTab: 'A',
+      brunchVol: 100,
+      alcConv: 20,
+      bfMode: 'orig',
+      bfSelected: { main: ['酸種包多士'], veg: ['西蘭花'], egg: ['炒滑蛋'], protein: ['雞胸'] },
+      mainsPrice: { salmon: 128, beef: 158, chicken: 118 },
+      liqMode: 'reg',
+      proofChecked: {},
+      som: { svol: 30, savg: 1395, cvol: 115, cavg: 142, bvol: 32, bavg: 175 },
+      parkDay: 'wkday',
+      parkSalon: 0,
+      parkCafe: 360,
+      activeZone: 'bar',
+      compChecked: {},
+      namingCandidate: 'Salotto by IL COLPO',
+      namingChecks: { tm: false, dom: false, soc: false, ai: false },
+      roadmap: { w1: '進行中', w4: '未開始', w9: '未開始' },
+      actions: [
+        { id: 'a1', text: '召開董事會鎖定營業時間方案（強烈建議方案二 09:30–20:30），並向置地書面核實 08:00–10:00 升降機門禁。', status: '進行中', note: '' },
+        { id: 'a2', text: '啟動新 Cafe 命名工作坊（NA-01/03），鎖定「背書品牌 [新名] by IL COLPO」並完成四庫連查。', status: '待辦', note: '' },
+        { id: 'a3', text: '確認 1:100 酒牌紅線圖則與 18 歲以下沙龍學徒分流指引，委任後備持牌人（FEHB 106/266B）。', status: '待辦', note: '' },
+        { id: 'a4', text: '落實餐牌利潤重構：跟餐改「+$25/+$35/+$58 三階加配制」、$148 自選早餐改「精選 5 拼制」、修正 7 處錯別字。', status: '待辦', note: '' },
+        { id: 'a5', text: '啟動舊 Base 8 會員與數位資產（OpenRice/IG/VIP名單）90 天無縫遷移計劃及 SM-09 數據基建。', status: '待辦', note: '' }
+      ]
+    };
+
+    let state = loadState();
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        return raw ? { ...JSON.parse(JSON.stringify(defaultState)), ...JSON.parse(raw) } : JSON.parse(JSON.stringify(defaultState));
+      } catch (e) { return JSON.parse(JSON.stringify(defaultState)); }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        updateSidebarAndKPIs();
+      } catch (e) {}
+    }
+
+    function resetAllData() {
+      state = JSON.parse(JSON.stringify(defaultState));
+      localStorage.removeItem(STORAGE_KEY);
+      initApp();
+      showToast('已重設所有預設值與本機進度');
+    }
+
+    // ---------------- MASTER DATA ----------------
+    const navItems = [
+      { id: 'mod-1', num: '01', title: '高管總覽與 Base 8 升級', sub: '品牌架構、覆盤與 SWOT' },
+      { id: 'mod-2', num: '02', title: '營業時間決策戰情室', sub: '08–18 vs 彈性四方案損益' },
+      { id: 'mod-3', num: '03', title: '外部競品與賣酒 Cafe', sub: '感知圖、17 競品與酒價帶' },
+      { id: 'mod-4', num: '04', title: '大牌×炸爐×酒牌餐牌', sub: '飲品、自選早餐與酒單模擬' },
+      { id: 'mod-5', num: '05', title: 'SOM 坪效與 EV 泊車', sub: '6,300 呎模型與湊單引擎' },
+      { id: 'mod-6', num: '06', title: '合規紅線與 90 天看板', sub: '三級氣壓、命名與 7 天行動' }
+    ];
+
+    const hoursPlans = {
+      p1: { id: 'p1', name: '方案一：現行擬定', hours: '08:00–18:00', badge: '不建議', badgeCls: 'bg-crimson-light text-crimson', staff: '9 FT＋PT（月薪 $21.0萬）', labor: 2.52, laborPct: '47.1%', rev: 5.35, alc: 0.49, alcPct: '9.1%', margin: 1.48, diff: '基準對照組', payback: '難以回收', early: 0.65, day: 4.21, eve: 0.49 },
+      p2: { id: 'p2', name: '方案二：首選穩健基準', hours: '09:30–20:30', badge: '強烈推薦 ★', badgeCls: 'bg-teal text-white', staff: '9 FT 錯峰兩班（月薪 $22.1萬）', labor: 2.65, laborPct: '33.8%', rev: 7.85, alc: 1.99, alcPct: '25.4%', margin: 3.20, diff: '+HK$1.72M/年', payback: '11.2 個月', early: 0.35, day: 5.51, eve: 1.99 },
+      p3: { id: 'p3', name: '方案三：收益最大化', hours: '一至三 09–20:30 / 四至六至 22:00 / 日 10–20', badge: '高收益', badgeCls: 'bg-gold text-navy', staff: '10 FT＋PT（月薪 $24.8萬）', labor: 2.98, laborPct: '32.0%', rev: 9.31, alc: 2.93, alcPct: '31.5%', margin: 3.94, diff: '+HK$2.46M/年', payback: '7.8 個月', early: 0.45, day: 5.93, eve: 2.93 },
+      p4: { id: 'p4', name: '方案四：全天候折衷', hours: '08:00–20:30', badge: '效率遜方案二', badgeCls: 'bg-slate-200 text-slate-700', staff: '10 FT＋PT（月薪 $24.4萬）', labor: 2.93, laborPct: '35.8%', rev: 8.17, alc: 1.99, alcPct: '24.4%', margin: 3.14, diff: '+HK$1.66M/年', payback: '11.6 個月', early: 0.65, day: 5.53, eve: 1.99 }
+    };
+
+    const archOptions = [
+      { id: 'endorsed', title: '背書品牌（強烈推薦 ★★★★★）', ex: '[新 Cafe 品牌名] by IL COLPO / An IL COLPO Lounge', desc: '兼得獨立精品餐酒館的吸客力（不讓寫字樓非剪髮客卻步）與 IL COLPO 39 年高端權威背書，最適合 6,300 呎單層貫通旗艦店。' },
+      { id: 'independent', title: '完全獨立品牌（★★★☆☆）', ex: '純獨立全新品牌名（隱藏 IL COLPO）', desc: '徹底隔絕髮廊刻板印象，但放棄原有 VIP 信任資產，冷啟動推廣成本與時間大增。' },
+      { id: 'extension', title: '母品牌直接延伸（★★☆☆☆）', ex: 'IL COLPO Cafe & Bar', desc: '省卻命名成本，但易令樓上阿里／渣打純用餐或 Happy Hour 客誤以為只服務剪髮客而卻步。' }
+    ];
+
+    const competitors17 = [
+      { name: 'FINEPRINT', cat: 'bar', loc: '本廈 G/F G02', hours: '06:00–18:00', price: '美式$35 / Latte$40 / 無酒單', rating: '4.5★', note: '早市截流極強，但無酒牌、無熱炒炸爐、18:00 收舖。' },
+      { name: 'Urban Coffee Roaster', cat: 'bar', loc: '銅鑼灣京士頓街', hours: '08:00–22:00', price: 'HH 16:00起 / 雞尾酒 $158', rating: '4.2★', note: '咖啡與酒精兼備，但座位偏擠缺乏輕奢感。' },
+      { name: 'Elephant Grounds', cat: 'bar', loc: 'Fashion Walk', hours: '09:00–20:00', price: 'Espressotini $75 / Brunch $158', rating: '4.1★', note: '20:00 關門，假日排隊嘈雜，無私密微醺感。' },
+      { name: 'Preface Coffee & Wine', cat: 'bar', loc: '銅鑼灣霎東街', hours: '08:30–00:00', price: 'Wine $88+ / 咖啡 $45+', rating: '4.3★', note: '日啡夜酒標杆，營業至午夜 00:00。' },
+      { name: 'Mercury Recalls by Lost Stars', cat: 'bar', loc: '銅鑼灣百德新街', hours: '12:00–23:00', price: '茶調酒 $108–$148', rating: '4.5★', note: '黑膠音樂＋高顏值茶調酒，本案茶香 Gin Tonic 直接對標。' },
+      { name: 'Casa Cucina & Bar', cat: 'bar', loc: '銅鑼灣 Fashion Walk', hours: '12:00–22:30', price: 'Prosecco $80 / HH Spritz $55', rating: '4.3★', note: 'HH 15:00–18:00 Spritz $55 是極強價格錨點。' },
+      { name: 'HOW to live well', cat: 'bar', loc: '希慎廣場 4/F', hours: '11:30–22:00', price: 'ADB $148 / 輕食 $138+', rating: '4.2★', note: '日系選物＋餐飲，與本案 $148 自選早餐同價帶。' },
+      { name: 'Layback Cafe & Bar', cat: 'bar', loc: '銅鑼灣 17/F', hours: '12:00–23:00', price: '雞尾酒 $88–$108', rating: '4.1★', note: '樓上酒吧餐廳，主打晚市聚會。' },
+      { name: 'Cafe Zense', cat: 'bar', loc: '銅鑼灣樓上舖', hours: '11:30–21:30', price: '人均 $140 / 少量酒水', rating: '4.0★', note: '靜謐系樓上店，但品牌曝光較弱。' },
+      { name: '元祖博多屋台 & 全鴨季', cat: 'bar', loc: '本廈 2/F & 3/F 鄰居', hours: '11:30–22:30', price: '元祖 500+酒款 / 全鴨季晚市 18:00起', rating: '鄰居', note: '同層全鴨季 18:00–22:30 是本案絕佳餐前開胃酒與餐後微醺客源！' },
+      { name: 'PRIVATE i SALON', cat: 'salon', loc: '銅鑼灣利園／周邊', hours: '10:00–20:00', price: '洗剪吹 $460+', rating: '4.2★', note: '傳統高端美髮直接外部競品，無持酒牌餐酒廊配套。' },
+      { name: 'Hair Corner', cat: 'salon', loc: '銅鑼灣世貿／周邊', hours: '10:30–20:30', price: '洗剪吹 $480+', rating: '4.0★', note: '前車之鑑：大圍圍方跨界野田珈琲因坪效割裂已結業。' },
+      { name: 'Assort Hair', cat: 'salon', loc: '銅鑼灣登龍街', hours: '10:00–20:00', price: '洗剪吹 $550 / $750', rating: '4.7★', note: '日系透明價與 GEO 搜尋極強，但無餐飲體驗。' },
+      { name: 'Beijing Hair Culture', cat: 'salon', loc: '銅鑼灣', hours: '10:30–21:30', price: '洗剪吹 $450+', rating: '3.9★', note: '營業至 21:30 承接下班客，印證傍晚美髮剛需。' },
+      { name: 'LaB Salon', cat: 'salon', loc: '銅鑼灣樓上舖', hours: '11:00–21:30', price: '洗剪吹 $450 / 染 $980', rating: '4.4★', note: '營業至 21:30，主打年輕白領。' },
+      { name: 'AUBE / Canvas Blend', cat: 'salon', loc: '銅鑼灣', hours: '10:00–20:30', price: '洗剪吹 $380–$520', rating: '4.5★', note: '日系性價比路線，缺乏甲級商廈與 EV 泊車優勢。' },
+      { name: 'Tomacado 花廚', cat: 'salon', loc: '世貿中心 wwwtc 2/F', hours: '11:30–22:30', price: '人均 $320 / 特色花酒', rating: '4.6★', note: '跨界花藝＋餐酒網紅標杆，驗證女性高顏值微醺消費力。' }
+    ];
+
+    const bfCatalog = {
+      main: [
+        { name: '焗南瓜', cost: 4.5, upO: 0, upN: 0 }, { name: '焗薯', cost: 5.0, upO: 0, upN: 0 },
+        { name: '藜麥飯', cost: 6.5, upO: 0, upN: 0 }, { name: '粟米', cost: 3.5, upO: 0, upN: 0 },
+        { name: '酸種包多士', cost: 7.5, upO: 0, upN: 0 }
+      ],
+      veg: [
+        { name: '西蘭花', cost: 4.0, upO: 0, upN: 0 }, { name: '車厘茄', cost: 5.5, upO: 0, upN: 0 },
+        { name: '泡菜', cost: 4.5, upO: 0, upN: 0 }, { name: '沙律菜', cost: 4.0, upO: 0, upN: 0 },
+        { name: '紅菜頭', cost: 4.5, upO: 0, upN: 0 }, { name: '牛油果', cost: 12.0, upO: 0, upN: 12, tag: '5拼+$12' },
+        { name: '青瓜花', cost: 11.0, upO: 0, upN: 0, tag: '建議剔除' }
+      ],
+      egg: [
+        { name: '炒滑蛋', cost: 6.0, upO: 0, upN: 0 }, { name: '大啡菇', cost: 10.0, upO: 0, upN: 12, tag: '5拼+$12' },
+        { name: '水波蛋', cost: 6.0, upO: 0, upN: 0 }
+      ],
+      protein: [
+        { name: '雞胸', cost: 10.0, upO: 0, upN: 0 }, { name: '手撕豬肉', cost: 12.5, upO: 0, upN: 0 },
+        { name: '豬腩肉', cost: 16.0, upO: 20, upN: 20, tag: '+$20' }, { name: '煙三文魚', cost: 15.0, upO: 10, upN: 10, tag: '+$10' },
+        { name: '牛腹肉', cost: 21.0, upO: 20, upN: 20, tag: '+$20' }, { name: 'Yogurt', cost: 8.0, upO: 0, upN: 0 }
+      ]
+    };
+
+    const liquorList = [
+      { name: 'Prosecco 氣泡酒 (單杯)', cost: 18, reg: 88, hh: 62 },
+      { name: 'Champagne NV 香檳 (單杯)', cost: 38, reg: 158, hh: 128 },
+      { name: '柚子 Spritz (Yuzu Spritz)', cost: 18, reg: 88, hh: 58 },
+      { name: 'House Red / White Wine', cost: 19, reg: 88, hh: 62 },
+      { name: 'Espresso Martini', cost: 24, reg: 118, hh: 88 },
+      { name: "焙茶 / Duke's Blues 伯爵茶 Gin Tonic", cost: 22, reg: 118, hh: 88 },
+      { name: '本地手工啤酒 (Craft Beer)', cost: 20, reg: 78, hh: 58 },
+      { name: '無酒精花果氣泡 Mocktail', cost: 12, reg: 68, hh: 52 }
+    ];
+
+    const proofItems = [
+      { id: 'p1', wrong: "Buke's Blue 藍調公爵茶", right: "Duke's Blues 藍調公爵茶（Or Tea? 原廠正確名稱）" },
+      { id: 'p2', wrong: 'African Affairs 熱果南非茶', right: 'African Affairs 可可果香南非國寶茶（標註無咖啡因）' },
+      { id: 'p3', wrong: '炸雪魚 & 蕃薯條', right: '炸鱈魚 & 蕃薯條（修正「鱈」字，保留獨立炸爐現炸賣點）' },
+      { id: 'p4', wrong: '黎麥飯', right: '藜麥飯（修正錯別字）' },
+      { id: 'p5', wrong: '韓式炸雞 配 薯堡', right: '韓式脆皮炸雞配脆薯寶（修正「薯寶」提升食慾感）' },
+      { id: 'p6', wrong: 'Piccolo latte短笛咖啡', right: 'Piccolo Latte 短笛咖啡（統一英文大小寫與中英空格）' },
+      { id: 'p7', wrong: '「半價飲品」vs「咖啡 50%」衝突', right: '統一為「跟餐加配：標準咖啡 +$25／特調 +$35／Prosecco 或 Spritz +$58」' }
+    ];
+
+    const compRedlines = [
+      { id: 'r1', text: '【1:100 酒牌紅線確認】嚴禁任何越界售酒或將酒精帶入非持酒牌美髮區（最高罰款 HK$100 萬＋監禁 2 年）', level: '極高風險' },
+      { id: 'r2', text: '【未滿 18 歲員工紅線】嚴禁未滿 18 歲美髮洗頭學徒進入持酒牌餐酒區工作或傳菜（《應課稅品規例》第 29 條）', level: '極高風險' },
+      { id: 'r3', text: '【後備持牌人委任】填報 FEHB 106/266B 委任後備持牌人，確保店經理休假期間酒牌運作合法無縫', level: '法定必辦' },
+      { id: 'r4', text: '【法定中英禁售告示】於酒吧收銀處及入口當眼位置張貼法定尺寸中英文「禁止向 18 歲以下人士售賣酒類」告示', level: '法定必辦' },
+      { id: 'r5', text: '【炸爐消防與除油煙年檢】簽妥 ANSUL 自動滅火系統、FS251 消防證書、ESP 靜電除油煙機及隔油池月保合約', level: '大牌必備' },
+      { id: 'r6', text: '【三級氣壓平衡驗收】實測廚房強負壓、餐酒廊微正壓（≥17 m³/人/hr 鮮風）、沙龍微負壓，杜絕油煙與染髮味互竄', level: '體驗核心' },
+      { id: 'r7', text: '【洗頭區豁免《按摩院條例》】保持洗頭及 Head Spa 區開放或半透明可見，免申領 HK$12,900 按摩院牌照', level: '合規慳費' },
+      { id: 'r8', text: '【置地物業門禁與音樂牌照】辦妥 CASH/PPSEAL 音樂播放牌照，並書面確認早段／晚段客梯及空調安排', level: '營運必備' }
+    ];
+
+    // ---------------- NAVIGATION ----------------
+    function renderNav() {
+      document.getElementById('nav-list').innerHTML = navItems.map(n => {
+        const active = state.activeModule === n.id;
+        return `
+          <button onclick="switchModule('${n.id}')" class="w-full text-left px-3 py-2.5 rounded-xl transition flex items-center gap-3 ${active ? 'bg-gold text-navy font-bold shadow' : 'text-slate-300 hover:bg-navy-light hover:text-white'}">
+            <span class="font-num text-[11px] font-bold px-1.5 py-0.5 rounded ${active ? 'bg-navy text-gold' : 'bg-white/10 text-slate-400'}">${n.num}</span>
+            <div class="min-w-0">
+              <div class="text-xs font-bold truncate">${n.title}</div>
+              <div class="text-[10px] truncate ${active ? 'text-navy/80' : 'text-slate-400'}">${n.sub}</div>
+            </div>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function switchModule(id) {
+      state.activeModule = id;
+      document.querySelectorAll('.module-section').forEach(s => s.classList.add('hidden'));
+      document.getElementById(id).classList.remove('hidden');
+      renderNav();
+      toggleMobileSidebar(false);
+      saveState();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function toggleMobileSidebar(show) {
+      document.getElementById('sidebar').classList.toggle('-translate-x-full', !show);
+      document.getElementById('sidebar-overlay').classList.toggle('hidden', !show);
+    }
+    document.getElementById('mobile-menu-btn').addEventListener('click', () => toggleMobileSidebar(true));
+
+    // ---------------- MODULE 1 ----------------
+    function renderArchCards() {
+      document.getElementById('arch-cards').innerHTML = archOptions.map(o => {
+        const active = state.brandArch === o.id;
+        return `
+          <button onclick="setBrandArch('${o.id}')" class="text-left p-4 rounded-2xl border-2 transition ${active ? 'border-gold bg-gold-light/40 shadow-sm' : 'border-hairline bg-ivory/40 hover:border-gold/50'}">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-xs font-bold ${active ? 'text-gold' : 'text-ink'}">${o.title}</span>
+              <span class="w-4 h-4 rounded-full border-2 flex items-center justify-center ${active ? 'border-gold bg-gold text-white text-[10px]' : 'border-slate-300'}">${active ? '✓' : ''}</span>
+            </div>
+            <div class="text-xs font-bold text-ink mt-1.5">${o.ex}</div>
+            <p class="text-[11px] text-muted mt-1.5 leading-relaxed">${o.desc}</p>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function setBrandArch(id) {
+      state.brandArch = id;
+      renderArchCards();
+      saveState();
+      showToast('已更新品牌命名架構鎖定');
+    }
+
+    function setBase8Tab(tab) {
+      state.base8Tab = tab;
+      const isKeep = tab === 'keep';
+      document.getElementById('b8-btn-keep').className = isKeep ? 'px-3.5 py-1.5 rounded-lg text-xs font-bold bg-teal text-white' : 'px-3.5 py-1.5 rounded-lg text-xs font-bold text-muted';
+      document.getElementById('b8-btn-fix').className = !isKeep ? 'px-3.5 py-1.5 rounded-lg text-xs font-bold bg-crimson text-white' : 'px-3.5 py-1.5 rounded-lg text-xs font-bold text-muted';
+
+      const items = isKeep ? [
+        { t: '玻璃磚與都會輕奢美學', d: '延續 Base 8 最受小紅書與 IG 歡迎的透光玻璃磚視覺語言，升級為日夜雙氛圍調光空間。' },
+        { t: '黑松露薯條招牌口碑', d: '保留並強化「黑松露巴馬臣芝士蕃薯條（$88 / 81.8% 毛利）」，作為佐酒頭牌小食。' },
+        { t: '單品咖啡與拉花水準', d: '維持精品咖啡出品穩定度，並加入樓下 FINEPRINT 缺位之抹茶、焙茶與茶香調酒。' }
+      ] : [
+        { t: '根除「入座 5 分鐘無人理」', d: '單層貫通前枱統一接待，導入桌邊 QR 輔助點單與明確服務響應 SOP。' },
+        { t: '打通會員折扣即場兌換', d: 'POS 與 IL COLPO 會員系統全面互通，沙龍滿 $1,000 即場自動核銷免費 Prosecco 或 $88 禮遇。' },
+        { t: '消除上下兩層割裂＋補齊酒牌', d: '告別百德新街上下層分離與點評分散痛點，以持酒牌餐酒廊直接拉升傍晚高毛利營收。' }
+      ];
+
+      document.getElementById('b8-content').innerHTML = items.map(i => `
+        <div class="p-4 rounded-xl border ${isKeep ? 'bg-teal-light/40 border-teal/25' : 'bg-crimson-light/40 border-crimson/25'}">
+          <div class="text-xs font-bold ${isKeep ? 'text-teal' : 'text-crimson'}">${i.t}</div>
+          <p class="text-xs text-ink mt-1.5 leading-relaxed">${i.d}</p>
+        </div>
+      `).join('');
+      saveState();
+    }
+
+    // ---------------- MODULE 2: OPERATING HOURS ----------------
+    function renderTimelineSVG() {
+      const svg = document.getElementById('timeline-svg');
+      // 06:00 to 26:00 (02:00 next day) => 20 hours total
+      const leftPad = 175, width = 665;
+      const hrToX = hr => leftPad + ((hr - 6) / 20) * width;
+
+      const tracks = [
+        { label: '商場基座 & 1/F 泊車換領', start: 10, end: 22, color: '#64748B' },
+        { label: 'FINEPRINT (本廈 G/F)', start: 6, end: 18, color: '#94A3B8' },
+        { label: '全鴨季 (同層 3/F 鄰居)', start: 18, end: 22.5, color: '#B89047' },
+        { label: '元祖博多屋台 (本廈 2/F)', start: 11.5, end: 22.5, color: '#CBD5E1' },
+        { label: 'Urban Coffee Roaster', start: 8, end: 22, color: '#94A3B8' },
+        { label: 'Casa Cucina (HH 15–18)', start: 12, end: 22.5, color: '#94A3B8' },
+        { label: 'Mercury Recalls (茶調酒)', start: 12, end: 23, color: '#94A3B8' },
+        { label: 'Preface Coffee & Wine', start: 8.5, end: 24, color: '#94A3B8' },
+        { label: 'IL COLPO 沙龍 (本案)', start: 10, end: 20, color: '#0F172A' },
+        { label: '外部同業髮廊 (至 21:30)', start: 10.5, end: 21.5, color: '#CBD5E1' },
+        { label: '【方案一】擬定 08:00–18:00', start: 8, end: 18, color: '#BE123C' },
+        { label: '【方案二】推薦 09:30–20:30', start: 9.5, end: 20.5, color: '#0E7490' },
+        { label: '【方案三】四至六至 22:00', start: 9, end: 22, color: '#B89047' }
+      ];
+
+      let html = '';
+      // Highlight Zones
+      html += `<rect x="${hrToX(8)}" y="24" width="${hrToX(10)-hrToX(8)}" height="325" fill="#E2E8F0" fill-opacity="0.7" />`;
+      html += `<text x="${(hrToX(8)+hrToX(10))/2}" y="18" text-anchor="middle" font-size="9.5" font-weight="700" fill="#64748B">08–10 阻力區</text>`;
+
+      html += `<rect x="${hrToX(17.5)}" y="24" width="${hrToX(21.5)-hrToX(17.5)}" height="325" fill="#FDE68A" fill-opacity="0.45" />`;
+      html += `<text x="${(hrToX(17.5)+hrToX(21.5))/2}" y="18" text-anchor="middle" font-size="9.5" font-weight="700" fill="#B89047">17:30–21:30 傍晚黃金重疊區</text>`;
+
+      // Vertical Hour Grid
+      for (let h = 6; h <= 26; h += 2) {
+        const x = hrToX(h);
+        const lbl = h >= 24 ? `0${h-24}:00` : `${h < 10 ? '0'+h : h}:00`;
+        html += `<line x1="${x}" y1="24" x2="${x}" y2="348" stroke="#E5E2DC" stroke-width="1" />`;
+        html += `<text x="${x}" y="361" text-anchor="middle" font-size="9.5" fill="#64748B">${lbl}</text>`;
+      }
+
+      // Tracks
+      tracks.forEach((t, i) => {
+        const y = 32 + i * 24;
+        html += `<text x="${leftPad - 8}" y="${y + 12}" text-anchor="end" font-size="10.5" font-weight="${i >= 10 ? '700' : '500'}" fill="${i === 10 ? '#BE123C' : i === 11 ? '#0E7490' : '#0F172A'}">${t.label}</text>`;
+        html += `<rect x="${hrToX(t.start)}" y="${y + 2}" width="${hrToX(t.end) - hrToX(t.start)}" height="13" rx="4" fill="${t.color}" />`;
+      });
+
+      svg.innerHTML = html;
+    }
+
+    function renderHoursPlans() {
+      document.getElementById('hours-plans-grid').innerHTML = Object.values(hoursPlans).map(p => {
+        const active = state.hoursPlan === p.id;
+        return `
+          <button onclick="selectHoursPlan('${p.id}')" class="text-left p-4 rounded-2xl border-2 transition flex flex-col justify-between ${active ? 'border-gold bg-gold-light/35 shadow-md' : 'border-hairline bg-card hover:border-gold/50'}">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-1.5">
+                <span class="text-xs font-bold text-ink">${p.name}</span>
+                <span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${p.badgeCls}">${p.badge}</span>
+              </div>
+              <div class="text-xs font-num font-bold text-teal mb-2">${p.hours}</div>
+              <div class="space-y-1 text-[11px] text-muted">
+                <div>編制：${p.staff}</div>
+                <div>年營收：<strong class="font-num text-ink">$${p.rev.toFixed(2)}M</strong>（酒精 ${p.alcPct}）</div>
+                <div>年人力：<strong class="font-num text-ink">$${p.labor.toFixed(2)}M</strong>（佔 ${p.laborPct}）</div>
+              </div>
+            </div>
+            <div class="mt-3 pt-2.5 border-t border-hairline flex items-end justify-between">
+              <div>
+                <div class="text-[10px] text-muted">年可控邊際貢獻</div>
+                <div class="text-lg font-bold font-num ${p.id === 'p1' ? 'text-crimson' : 'text-teal'}">$${p.margin.toFixed(2)}M</div>
+              </div>
+              <div class="text-right">
+                <div class="text-[10px] text-muted">回本期</div>
+                <div class="text-xs font-bold font-num text-ink">${p.payback}</div>
+              </div>
+            </div>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function selectHoursPlan(id) {
+      state.hoursPlan = id;
+      renderHoursPlans();
+      renderPnlBarSVG();
+      saveState();
+      showToast(`已套用「${hoursPlans[id].name}」並同步更新高管 KPI`);
+    }
+
+    function renderPnlBarSVG() {
+      const svg = document.getElementById('pnl-bar-svg');
+      const plans = Object.values(hoursPlans);
+      const maxVal = 10;
+      const chartH = 180, baseY = 205;
+      let html = '';
+
+      // Grid lines
+      [0, 2, 4, 6, 8, 10].forEach(v => {
+        const y = baseY - (v / maxVal) * chartH;
+        html += `<line x1="45" y1="${y}" x2="565" y2="${y}" stroke="#E5E2DC" stroke-width="1" />`;
+        html += `<text x="38" y="${y + 4}" text-anchor="end" font-size="10" fill="#64748B">$${v}M</text>`;
+      });
+
+      plans.forEach((p, idx) => {
+        const gx = 75 + idx * 125;
+        const hRev = (p.rev / maxVal) * chartH;
+        const hLab = (p.labor / maxVal) * chartH;
+        const hMar = (p.margin / maxVal) * chartH;
+        const isSel = state.hoursPlan === p.id;
+
+        if (isSel) {
+          html += `<rect x="${gx - 12}" y="18" width="102" height="222" rx="8" fill="#F6F0E4" fill-opacity="0.6" stroke="#B89047" stroke-width="1.5" />`;
+        }
+        // Bars: Rev, Labor, Margin
+        html += `<rect x="${gx}" y="${baseY - hRev}" width="22" height="${hRev}" rx="3" fill="#0F172A" />`;
+        html += `<text x="${gx + 11}" y="${baseY - hRev - 4}" text-anchor="middle" font-size="9" font-weight="700" fill="#0F172A">${p.rev}</text>`;
+
+        html += `<rect x="${gx + 26}" y="${baseY - hLab}" width="22" height="${hLab}" rx="3" fill="#BE123C" />`;
+        html += `<text x="${gx + 37}" y="${baseY - hLab - 4}" text-anchor="middle" font-size="9" font-weight="700" fill="#BE123C">${p.labor}</text>`;
+
+        html += `<rect x="${gx + 52}" y="${baseY - hMar}" width="22" height="${hMar}" rx="3" fill="#0E7490" />`;
+        html += `<text x="${gx + 63}" y="${baseY - hMar - 4}" text-anchor="middle" font-size="9" font-weight="700" fill="#0E7490">${p.margin}</text>`;
+
+        html += `<text x="${gx + 37}" y="225" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0F172A">方案 ${idx + 1}</text>`;
+      });
+
+      // Legend
+      html += `
+        <rect x="160" y="236" width="10" height="10" rx="2" fill="#0F172A" /><text x="175" y="245" font-size="10" fill="#64748B">年總營收</text>
+        <rect x="245" y="236" width="10" height="10" rx="2" fill="#BE123C" /><text x="260" y="245" font-size="10" fill="#64748B">年人力成本</text>
+        <rect x="340" y="236" width="10" height="10" rx="2" fill="#0E7490" /><text x="355" y="245" font-size="10" fill="#64748B">年可控邊際貢獻</text>
+      `;
+      svg.innerHTML = html;
+    }
+
+    // ---------------- MODULE 3: PERCEPTUAL MAP & COMPETITORS ----------------
+    const mapPts = [
+      { name: 'FINEPRINT (G/F)', x: 16, y: 36, type: 'other', price: '美式$35 / 無酒單', desc: '06:00–18:00 機能快取，早市截流。' },
+      { name: 'Elephant Grounds', x: 46, y: 55, type: 'bar', price: 'Espressotini $75', desc: '20:00 關門，偏嘈雜早午餐。' },
+      { name: 'Urban Coffee Roaster', x: 38, y: 58, type: 'bar', price: 'HH 16:00 / 調酒 $158', desc: '精品烘焙＋酒水，空間偏擠。' },
+      { name: 'Casa Cucina & Bar', x: 64, y: 66, type: 'bar', price: 'HH Spritz $55 / Prosecco $80', desc: '強勁 HH 價格錨點。' },
+      { name: 'Mercury Recalls', x: 74, y: 74, type: 'bar', price: '茶調酒 $108–$148', desc: '黑膠＋高顏值茶調酒 4.5★。' },
+      { name: 'Preface Coffee & Wine', x: 68, y: 60, type: 'bar', price: '營業至 00:00', desc: '日啡夜酒標杆。' },
+      { name: 'Tomacado 花廚', x: 84, y: 80, type: 'other', price: '人均 $320', desc: '世貿 2/F 網紅花藝餐廳 4.6★。' },
+      { name: 'PRIVATE i / Assort', x: 42, y: 82, type: 'other', price: '洗剪吹 $460–$750', desc: '外部高端髮廊，無持酒牌餐酒體驗。' },
+      { name: '舊 Base 8 (2026.12結業)', x: 56, y: 62, type: 'old', price: '無酒牌 / 兩層割裂', desc: '百德新街舊店，即將升級遷移至本案。' },
+      { name: 'IL COLPO 3/F 新旗艦店', x: 86, y: 88, type: 'target', price: '大牌＋酒牌＋炸爐 6,300呎', desc: '右上空白定位帶：都會輕奢美髮×日啡夜酒旗艦。' }
+    ];
+
+    function renderPerceptualMap() {
+      const svg = document.getElementById('perceptual-svg');
+      const px = x => 55 + (x / 100) * 510;
+      const py = y => 340 - (y / 100) * 305;
+
+      let html = `
+        <line x1="55" y1="187" x2="565" y2="187" stroke="#CBD5E1" stroke-dasharray="4 4" />
+        <line x1="310" y1="35" x2="310" y2="340" stroke="#CBD5E1" stroke-dasharray="4 4" />
+        <rect x="55" y="35" width="510" height="305" fill="none" stroke="#E5E2DC" />
+        <text x="310" y="22" text-anchor="middle" font-size="11" font-weight="700" fill="#64748B">▲ 精品輕奢（高客單 / 質感體驗）</text>
+        <text x="310" y="362" text-anchor="middle" font-size="11" font-weight="700" fill="#64748B">▼ 大眾親民（日常剛需）</text>
+        <text x="62" y="180" text-anchor="start" font-size="10" font-weight="600" fill="#64748B">◀ 效率機能快取</text>
+        <text x="558" y="180" text-anchor="end" font-size="10" font-weight="600" fill="#64748B">生活風格慢享與微醺體驗 ▶</text>
+        <!-- Dashed Arrow from Old Base 8 to New Flagship -->
+        <defs><marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#B89047" /></marker></defs>
+        <line x1="${px(56)}" y1="${py(62)}" x2="${px(84)}" y2="${py(86)}" stroke="#B89047" stroke-width="2.5" stroke-dasharray="5 4" marker-end="url(#arrow)" />
+      `;
+
+      const colors = { bar: '#0E7490', other: '#64748B', old: '#94A3B8', target: '#B89047' };
+      mapPts.forEach((p, i) => {
+        const cx = px(p.x), cy = py(p.y);
+        html += `
+          <g class="cursor-pointer" onmouseenter="showMapTip(event,${i})" onmouseleave="hideMapTip()" onclick="showMapTip(event,${i})">
+            <circle cx="${cx}" cy="${cy}" r="${p.type === 'target' ? 10 : 6.5}" fill="${colors[p.type]}" stroke="#FFFFFF" stroke-width="2" />
+            <text x="${cx}" y="${cy - 11}" text-anchor="middle" font-size="${p.type === 'target' ? '10.5' : '9'}" font-weight="${p.type === 'target' ? '700' : '600'}" fill="${p.type === 'target' ? '#B89047' : '#0F172A'}">${p.name}</text>
+          </g>
+        `;
+      });
+      svg.innerHTML = html;
+    }
+
+    function showMapTip(e, idx) {
+      const p = mapPts[idx];
+      const tip = document.getElementById('map-tooltip');
+      document.getElementById('tt-name').textContent = p.name;
+      document.getElementById('tt-price').textContent = p.price;
+      document.getElementById('tt-desc').textContent = p.desc;
+      tip.classList.remove('hidden');
+      const rect = e.currentTarget.closest('div').getBoundingClientRect();
+      tip.style.left = Math.min(Math.max(e.clientX - rect.left + 12, 10), rect.width - 240) + 'px';
+      tip.style.top = Math.min(Math.max(e.clientY - rect.top - 15, 10), rect.height - 90) + 'px';
+    }
+    function hideMapTip() { document.getElementById('map-tooltip').classList.add('hidden'); }
+
+    function setCompFilter(f) {
+      state.compFilter = f;
+      ['all', 'bar', 'salon'].forEach(k => {
+        document.getElementById('cf-' + k).className = k === f
+          ? 'px-3.5 py-1.5 rounded-xl text-xs font-bold bg-navy text-white'
+          : 'px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-ivory text-muted hover:text-ink';
+      });
+      renderCompetitors();
+      saveState();
+    }
+
+    function renderCompetitors() {
+      const q = (document.getElementById('comp-search').value || '').toLowerCase();
+      const list = competitors17.filter(c => {
+        const mCat = state.compFilter === 'all' || c.cat === state.compFilter;
+        const mQ = !q || c.name.toLowerCase().includes(q) || c.price.toLowerCase().includes(q) || c.note.toLowerCase().includes(q);
+        return mCat && mQ;
+      });
+      document.getElementById('comp-table-wrap').innerHTML = `
+        <table class="w-full text-xs text-left border-collapse">
+          <thead>
+            <tr class="border-b border-hairline text-muted bg-ivory">
+              <th class="py-2.5 px-3">競品／鄰居</th>
+              <th class="py-2.5 px-3">位置</th>
+              <th class="py-2.5 px-3">營業時間</th>
+              <th class="py-2.5 px-3">主力價目／酒單</th>
+              <th class="py-2.5 px-3 text-center">評分</th>
+              <th class="py-2.5 px-3">策略對標備註</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-hairline">
+            ${list.map(c => `
+              <tr class="hover:bg-ivory/50">
+                <td class="py-2.5 px-3 font-bold text-ink whitespace-nowrap">${c.name}</td>
+                <td class="py-2.5 px-3 text-muted whitespace-nowrap">${c.loc}</td>
+                <td class="py-2.5 px-3 font-num whitespace-nowrap">${c.hours}</td>
+                <td class="py-2.5 px-3 font-num">${c.price}</td>
+                <td class="py-2.5 px-3 font-num text-center font-semibold text-gold">${c.rating}</td>
+                <td class="py-2.5 px-3 text-muted min-w-[200px]">${c.note}</td>
+              </tr>
+            `).join('')}
+          </tbody>
+        </table>
+      `;
+    }
+
+    // ---------------- MODULE 4: MENU SIMULATOR ----------------
+    function setMenuTab(t) {
+      state.menuTab = t;
+      ['A', 'B', 'C', 'D'].forEach(k => {
+        document.getElementById('mt-' + k).className = k === t
+          ? 'px-4 py-2 rounded-xl text-xs font-bold bg-navy text-white'
+          : 'px-4 py-2 rounded-xl text-xs font-semibold bg-white border border-hairline text-muted hover:text-ink';
+        document.getElementById('ms-' + k).classList.toggle('hidden', k !== t);
+      });
+      saveState();
+    }
+
+    function renderMenuA() {
+      const vol = parseInt(document.getElementById('sl-brunch-vol').value, 10) || 100;
+      const conv = parseInt(document.getElementById('sl-alc-conv').value, 10) || 20;
+      state.brunchVol = vol; state.alcConv = conv;
+      document.getElementById('val-brunch-vol').textContent = vol;
+      document.getElementById('val-alc-conv').textContent = conv;
+
+      // Baseline: 100/day -> +HK$198,000/yr non-alc recovery ($5.5/cup avg * 100 * 360)
+      const nonAlcGain = Math.round(vol * 5.5 * 360);
+      // Alcohol upgrade: +$58 vs avg $28 add-on => +$30 incremental net GP/cup
+      const alcGain = Math.round(vol * (conv / 100) * 30 * 360);
+
+      document.getElementById('out-nonalc-gain').textContent = '+HK$' + nonAlcGain.toLocaleString();
+      document.getElementById('out-alc-gain').textContent = '+HK$' + alcGain.toLocaleString();
+      saveState();
+    }
+
+    function setBfMode(m) {
+      state.bfMode = m;
+      const lim = m === 'orig' ? { main: 3, veg: 3, egg: 2, protein: 1 } : { main: 1, veg: 2, egg: 1, protein: 1 };
+      Object.keys(lim).forEach(k => { if (state.bfSelected[k].length > lim[k]) state.bfSelected[k] = state.bfSelected[k].slice(0, lim[k]); });
+      renderBreakfast();
+      saveState();
+    }
+
+    function applyExtremeBf() {
+      state.bfMode = 'orig';
+      state.bfSelected = { main: ['酸種包多士', '藜麥飯', '焗薯'], veg: ['牛油果', '青瓜花', '車厘茄'], egg: ['大啡菇', '炒滑蛋'], protein: ['手撕豬肉'] };
+      renderBreakfast(); saveState();
+      showToast('已填入原 9 拼極端虧損組合（食材成本率飆破 43%！）');
+    }
+
+    function applySmart5Bf() {
+      state.bfMode = 'opt';
+      state.bfSelected = { main: ['酸種包多士'], veg: ['西蘭花', '車厘茄'], egg: ['炒滑蛋'], protein: ['雞胸'] };
+      renderBreakfast(); saveState();
+      showToast('已切換建議精選 5 拼制健康組合（成本率壓降至 23%）');
+    }
+
+    function toggleBf(cat, name) {
+      const lim = state.bfMode === 'orig' ? { main: 3, veg: 3, egg: 2, protein: 1 } : { main: 1, veg: 2, egg: 1, protein: 1 };
+      const arr = state.bfSelected[cat];
+      const idx = arr.indexOf(name);
+      if (idx > -1) arr.splice(idx, 1);
+      else { if (arr.length >= lim[cat]) arr.shift(); arr.push(name); }
+      renderBreakfast(); saveState();
+    }
+
+    function renderBreakfast() {
+      const isO = state.bfMode === 'orig';
+      const lim = isO ? { main: 3, veg: 3, egg: 2, protein: 1 } : { main: 1, veg: 2, egg: 1, protein: 1 };
+      document.getElementById('bf-btn-orig').className = isO ? 'px-4 py-2 rounded-xl text-xs font-bold border border-crimson bg-crimson text-white' : 'px-4 py-2 rounded-xl text-xs font-bold border border-hairline bg-ivory text-muted';
+      document.getElementById('bf-btn-opt').className = !isO ? 'px-4 py-2 rounded-xl text-xs font-bold border border-teal bg-teal text-white' : 'px-4 py-2 rounded-xl text-xs font-bold border border-hairline bg-ivory text-muted';
+
+      let cost = 0, up = 0;
+      const labels = { main: '主食', veg: '蔬果', egg: '蛋／菇', protein: '蛋白' };
+      document.getElementById('bf-grid').innerHTML = Object.keys(bfCatalog).map(cat => {
+        const sel = state.bfSelected[cat];
+        return `
+          <div class="space-y-1.5">
+            <div class="flex justify-between text-xs font-bold pb-1 border-b border-hairline">
+              <span>${labels[cat]}</span><span class="font-num text-gold">${sel.length} / 限 ${lim[cat]}</span>
+            </div>
+            ${bfCatalog[cat].map(it => {
+              const on = sel.includes(it.name);
+              if (on) { cost += it.cost; up += (isO ? it.upO : it.upN); }
+              return `
+                <button onclick="toggleBf('${cat}','${it.name}')" class="w-full text-left px-3 py-1.5 rounded-lg border text-xs flex justify-between items-center transition ${on ? 'bg-navy text-white border-navy' : 'bg-ivory border-hairline hover:border-gold'}">
+                  <span>${it.name} ${it.tag ? `<span class="text-[10px] ${on ? 'text-gold' : 'text-crimson'}">(${it.tag})</span>` : ''}</span>
+                  <span class="font-num text-[11px] opacity-80">$${it.cost}</span>
+                </button>
+              `;
+            }).join('')}
+          </div>
+        `;
+      }).join('');
+
+      const price = 148 + up;
+      const ratio = (cost / price) * 100;
+      document.getElementById('bf-price').textContent = '$' + price.toFixed(1);
+      document.getElementById('bf-cogs').textContent = '$' + cost.toFixed(1);
+      const rEl = document.getElementById('bf-ratio');
+      rEl.textContent = ratio.toFixed(1) + '%';
+      rEl.className = 'text-xl font-bold font-num ' + (ratio > 28 ? 'text-crimson' : 'text-teal');
+      document.getElementById('bf-gp').textContent = '$' + (price - cost).toFixed(1);
+    }
+
+    function renderMains() {
+      const list = [
+        { k: 'salmon', name: '泡菜煙三文魚溫泉蛋丼飯', cogs: 32, min: 98, max: 168 },
+        { k: 'beef', name: '阿根廷安格斯牛腹扒溫泉蛋丼', cogs: 45, min: 128, max: 198 },
+        { k: 'chicken', name: '韓式脆皮炸雞配脆薯寶（炸爐現炸）', cogs: 29, min: 88, max: 158 }
+      ];
+      document.getElementById('mains-grid').innerHTML = list.map(m => {
+        const p = state.mainsPrice[m.k];
+        const r = (m.cogs / p) * 100;
+        return `
+          <div class="bg-card border border-hairline rounded-2xl p-4 space-y-2.5">
+            <div class="text-xs font-bold text-ink">${m.name}</div>
+            <div class="flex justify-between text-xs"><span class="text-muted">模擬售價（COGS $${m.cogs}）</span><span class="font-num font-bold text-gold">HK$${p}</span></div>
+            <input type="range" min="${m.min}" max="${m.max}" step="2" value="${p}" oninput="state.mainsPrice['${m.k}']=parseInt(this.value,10);renderMains();saveState()" class="w-full" />
+            <div class="flex justify-between text-xs pt-1 border-t border-hairline">
+              <span>成本率：<strong class="font-num ${r > 29 ? 'text-crimson' : 'text-teal'}">${r.toFixed(1)}%</strong></span>
+              <span>毛利：<strong class="font-num">$${p - m.cogs}</strong></span>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function setLiqMode(m) {
+      state.liqMode = m;
+      document.getElementById('liq-reg').className = m === 'reg' ? 'px-3 py-1 rounded-lg text-xs font-bold bg-navy text-white' : 'px-3 py-1 rounded-lg text-xs font-bold text-muted';
+      document.getElementById('liq-hh').className = m === 'hh' ? 'px-3 py-1 rounded-lg text-xs font-bold bg-gold text-navy' : 'px-3 py-1 rounded-lg text-xs font-bold text-muted';
+      document.getElementById('liquor-tbody').innerHTML = liquorList.map(l => {
+        const price = m === 'reg' ? l.reg : l.hh;
+        const gp = price - l.cost;
+        const pct = (gp / price) * 100;
+        return `
+          <tr class="hover:bg-ivory/50">
+            <td class="py-2 px-2.5 font-sans font-medium text-ink">${l.name}</td>
+            <td class="py-2 px-2.5 text-right text-muted">$${l.cost}</td>
+            <td class="py-2 px-2.5 text-right font-bold text-ink">$${price}</td>
+            <td class="py-2 px-2.5 text-right text-teal font-semibold">$${gp}</td>
+            <td class="py-2 px-2.5 text-right font-bold ${pct >= 70 ? 'text-teal' : 'text-gold'}">${pct.toFixed(1)}%</td>
+          </tr>
+        `;
+      }).join('');
+      saveState();
+    }
+
+    function renderProofing() {
+      let done = 0;
+      document.getElementById('proof-list').innerHTML = proofItems.map(p => {
+        const on = !!state.proofChecked[p.id];
+        if (on) done++;
+        return `
+          <label class="flex items-start gap-3 p-3 rounded-xl border cursor-pointer ${on ? 'bg-teal-light/40 border-teal/30' : 'bg-ivory border-hairline'}">
+            <input type="checkbox" ${on ? 'checked' : ''} onchange="state.proofChecked['${p.id}']=!state.proofChecked['${p.id}'];renderProofing();saveState()" class="mt-0.5 accent-teal w-4 h-4" />
+            <div class="text-xs"><span class="line-through text-crimson">${p.wrong}</span><div class="font-bold text-ink mt-0.5">→ ${p.right}</div></div>
+          </label>
+        `;
+      }).join('');
+      document.getElementById('proof-pct').textContent = `${done} / ${proofItems.length} 已確認`;
+    }
+
+    // ---------------- MODULE 5: SOM & EV PARKING ----------------
+    function applySomPreset(type) {
+      const presets = {
+        cons: { svol: 24, savg: 1230, cvol: 95, cavg: 140, bvol: 10, bavg: 150 }, // ~$15.96M
+        base: { svol: 30, savg: 1395, cvol: 115, cavg: 142, bvol: 32, bavg: 175 }, // ~$22.94M
+        aggr: { svol: 36, savg: 1550, cvol: 135, cavg: 148, bvol: 48, bavg: 190 }  // ~$29.44M
+      };
+      const p = presets[type];
+      Object.keys(p).forEach(k => document.getElementById('sl-' + k).value = p[k]);
+      updateSom();
+    }
+
+    function updateSom() {
+      const svol = +document.getElementById('sl-svol').value;
+      const savg = +document.getElementById('sl-savg').value;
+      const cvol = +document.getElementById('sl-cvol').value;
+      const cavg = +document.getElementById('sl-cavg').value;
+      const bvol = +document.getElementById('sl-bvol').value;
+      const bavg = +document.getElementById('sl-bavg').value;
+      state.som = { svol, savg, cvol, cavg, bvol, bavg };
+
+      ['svol','savg','cvol','cavg','bvol','bavg'].forEach(k => document.getElementById('s-' + k).textContent = state.som[k]);
+
+      const salonY = svol * savg * 360;
+      const cafeY = cvol * cavg * 360;
+      const barY = bvol * bavg * 360;
+      const totalY = salonY + cafeY + barY;
+      const monthly = totalY / 12;
+      const sqft = monthly / 6300;
+      const samPct = (totalY / 414000000) * 100;
+
+      document.getElementById('som-annual').textContent = '$' + (totalY / 1e6).toFixed(2) + 'M';
+      document.getElementById('som-monthly').textContent = '$' + (monthly / 1e6).toFixed(2) + 'M';
+      document.getElementById('som-sqft').textContent = '$' + Math.round(sqft) + '/呎';
+      document.getElementById('som-sam').textContent = samPct.toFixed(2) + '%';
+
+      document.getElementById('som-leg-salon').textContent = `$${(salonY/1e6).toFixed(2)}M (${((salonY/totalY)*100).toFixed(0)}%)`;
+      document.getElementById('som-leg-cafe').textContent = `$${(cafeY/1e6).toFixed(2)}M (${((cafeY/totalY)*100).toFixed(0)}%)`;
+      document.getElementById('som-leg-bar').textContent = `$${(barY/1e6).toFixed(2)}M (${((barY/totalY)*100).toFixed(0)}%)`;
+
+      // Pure SVG Donut
+      const C = 2 * Math.PI * 56;
+      const p1 = (salonY / totalY) * C;
+      const p2 = (cafeY / totalY) * C;
+      const p3 = (barY / totalY) * C;
+      document.getElementById('som-donut-svg').innerHTML = `
+        <g transform="rotate(-90 80 80)">
+          <circle cx="80" cy="80" r="56" fill="none" stroke="#0F172A" stroke-width="22" stroke-dasharray="${p1} ${C}" stroke-dashoffset="0" />
+          <circle cx="80" cy="80" r="56" fill="none" stroke="#B89047" stroke-width="22" stroke-dasharray="${p2} ${C}" stroke-dashoffset="${-p1}" />
+          <circle cx="80" cy="80" r="56" fill="none" stroke="#0E7490" stroke-width="22" stroke-dasharray="${p3} ${C}" stroke-dashoffset="${-(p1+p2)}" />
+        </g>
+        <text x="80" y="77" text-anchor="middle" font-size="11" fill="#64748B">年總營收</text>
+        <text x="80" y="94" text-anchor="middle" font-size="14" font-weight="700" fill="#0F172A">$${(totalY/1e6).toFixed(1)}M</text>
+      `;
+      saveState();
+    }
+
+    function setParkDay(d) { state.parkDay = d; updateParking(); saveState(); }
+
+    function updateParking() {
+      const isW = state.parkDay === 'wkday';
+      document.getElementById('pk-wkday').className = isW ? 'py-2 rounded-xl border border-navy bg-navy text-white font-bold' : 'py-2 rounded-xl border border-hairline bg-ivory text-muted font-bold';
+      document.getElementById('pk-wkend').className = !isW ? 'py-2 rounded-xl border border-navy bg-navy text-white font-bold' : 'py-2 rounded-xl border border-hairline bg-ivory text-muted font-bold';
+
+      const s = parseFloat(document.getElementById('pk-salon').value) || 0;
+      const c = parseFloat(document.getElementById('pk-cafe').value) || 0;
+      state.parkSalon = s; state.parkCafe = c;
+      const total = s + c;
+      const t1 = isW ? 400 : 500, t2 = isW ? 600 : 800;
+      const g1 = Math.max(0, t1 - total), g2 = Math.max(0, t2 - total);
+
+      const sipMsg = s >= 1000
+        ? `<div class="p-3 rounded-xl bg-teal-light border border-teal/30 text-xs text-teal font-bold">✓ 已觸發「Sip &amp; Style」VIP 禮遇：可即場免費享用 Prosecco / 柚子 Spritz 一杯或折抵餐酒費 $88！</div>`
+        : `<div class="p-3 rounded-xl bg-white border border-hairline text-xs text-muted">沙龍消費滿 HK$1,000 即場觸發「Sip &amp; Style」免費氣泡酒／折抵 $88 禮遇（目前尚欠 $${Math.max(0, 1000 - s)}）。</div>`;
+
+      const upsell = g2 === 0
+        ? `<div class="p-3 rounded-xl bg-gold-light border border-gold/40 text-xs text-ink font-semibold">✓ 已達 2 小時免費 EV 泊車門檻！請提醒客人憑最多 2 張各滿 $100 電子單據，於 10:00–22:00 到 1/F 禮賓部換領。</div>`
+        : `<div class="p-3 rounded-xl bg-gold-light/60 border border-gold/30 text-xs text-ink leading-relaxed">
+            <strong class="text-gold">💡 前枱最佳湊單話術：</strong>距離 1 小時免泊差 <strong>$${g1}</strong>、2 小時免泊差 <strong>$${g2}</strong>。<br/>
+            建議加購 <strong>$88 黑松露巴馬臣芝士蕃薯條 ＋ $88 Prosecco</strong>，或加購 <strong>$200 護髮體驗券</strong>開立第二張獨立電子單據，即刻輕鬆換領免費泊車！
+          </div>`;
+
+      document.getElementById('pk-output').innerHTML = `
+        <div class="grid grid-cols-3 gap-2.5 text-xs">
+          <div class="p-2.5 rounded-xl bg-white border border-hairline"><div class="text-muted text-[10px]">合併電子單據</div><div class="font-num font-bold text-base text-ink">$${total}</div></div>
+          <div class="p-2.5 rounded-xl bg-white border border-hairline"><div class="text-muted text-[10px]">1 小時免泊 ($${t1})</div><div class="font-num font-bold text-base ${g1===0?'text-teal':'text-crimson'}">${g1===0?'已達標':'欠 $'+g1}</div></div>
+          <div class="p-2.5 rounded-xl bg-white border border-hairline"><div class="text-muted text-[10px]">2 小時免泊 ($${t2})</div><div class="font-num font-bold text-base ${g2===0?'text-teal':'text-gold'}">${g2===0?'已達標':'欠 $'+g2}</div></div>
+        </div>
+        ${sipMsg}${upsell}
+      `;
+      saveState();
+    }
+
+    // ---------------- MODULE 6: COMPLIANCE, NAMING & ROADMAP ----------------
+    function selectZone(z) {
+      state.activeZone = z;
+      const info = {
+        kitchen: { t: '左端：強負壓封閉式獨立炸爐廚房', d: '採用 100mm 耐火實牆全封閉分隔，配備商用炸爐、ANSUL 自動滅火系統、ESP 靜電除油煙機及獨立隔油池。強負壓抽風確保油煙只進不出，完全不影響美髮區。' },
+        bar: { t: '中央：微正壓持酒牌餐酒廊（2,200 呎）', d: '嚴格按 1:100 批准圖則劃定酒牌紅線，配備獨立走廊入口（方便非剪髮客及全鴨季客進出）、≥17 m³/人/小時鮮風及日夜調光系統。微正壓形成氣幕屏障，阻隔兩側氣味。' },
+        salon: { t: '右端：微負壓 IL COLPO 美髮美甲 VIP 區（4,100 呎）', d: '採用夾層隔音玻璃分隔吹風機噪音，微負壓鎖住染燙阿摩尼亞氣味。注意：此區屬非持酒牌區，嚴禁越界售酒；未滿 18 歲洗頭學徒亦不得進入中央持酒牌區工作。' }
+      }[z];
+      document.getElementById('zone-detail').innerHTML = `<div class="font-bold text-ink text-sm mb-1.5">${info.t}</div><p class="text-muted leading-relaxed">${info.d}</p>`;
+      saveState();
+    }
+
+    function renderCompliance() {
+      let done = 0;
+      document.getElementById('comp-list').innerHTML = compRedlines.map(r => {
+        const on = !!state.compChecked[r.id];
+        if (on) done++;
+        return `
+          <label class="flex items-start gap-3 p-3 rounded-xl border cursor-pointer transition ${on ? 'bg-teal-light/40 border-teal/30' : 'bg-ivory border-hairline hover:border-gold'}">
+            <input type="checkbox" ${on ? 'checked' : ''} onchange="state.compChecked['${r.id}']=!state.compChecked['${r.id}'];renderCompliance();saveState()" class="mt-0.5 accent-teal w-4 h-4" />
+            <div class="flex-1 flex flex-col sm:flex-row sm:items-center justify-between gap-1">
+              <span class="text-xs font-medium ${on ? 'line-through text-muted' : 'text-ink'}">${r.text}</span>
+              <span class="shrink-0 self-start px-2 py-0.5 rounded text-[10px] font-bold ${r.level==='極高風險'?'bg-crimson text-white':'bg-white border border-hairline text-muted'}">${r.level}</span>
+            </div>
+          </label>
+        `;
+      }).join('');
+      const pct = Math.round((done / compRedlines.length) * 100);
+      document.getElementById('comp-bar').style.width = pct + '%';
+      document.getElementById('comp-pct').textContent = `${done}/${compRedlines.length} (${pct}%)`;
+    }
+
+    function renderNaming() {
+      document.getElementById('naming-input').value = state.namingCandidate;
+      const items = [
+        { k: 'tm', l: '香港商標 43/30/44 類' },
+        { k: 'dom', l: '域名 (.com / .hk)' },
+        { k: 'soc', l: 'IG / 小紅書重名' },
+        { k: 'ai', l: 'AI 實體混淆測試' }
+      ];
+      document.getElementById('naming-checks').innerHTML = items.map(i => `
+        <label class="flex items-center gap-2 p-2.5 rounded-xl border cursor-pointer ${state.namingChecks[i.k] ? 'bg-teal-light/50 border-teal/30 font-bold text-teal' : 'bg-ivory border-hairline text-muted'}">
+          <input type="checkbox" ${state.namingChecks[i.k] ? 'checked' : ''} onchange="state.namingChecks['${i.k}']=!state.namingChecks['${i.k}'];renderNaming();saveState()" class="accent-teal" />
+          <span>${i.l}</span>
+        </label>
+      `).join('');
+    }
+    function saveNaming() { state.namingCandidate = document.getElementById('naming-input').value; saveState(); }
+
+    const rmData = [
+      { k: 'w1', t: '第一階段（W1–W3｜品牌重塑與定錨）', items: ['BS-02/03 背書品牌定位與命名定案', 'BS-04 大牌×炸爐×酒牌餐牌重構', 'NA-01/03 新名四庫連查與註冊啟動'], meta: 'AI 輔助 28–36h ｜ 市場參考 HK$85K–$130K' },
+      { k: 'w4', t: '第二階段（W4–W8｜視覺導視與數據基建）', items: ['SM-09 數據基建先行（GA4/Pixel/POS互通）', 'BI-01/06 品牌識別與 3/F 空間導視', '舊 Base 8 數位資產與 VIP 名單遷移'], meta: 'AI 輔助 65–85h ｜ 市場參考 HK$180K–$260K' },
+      { k: 'w9', t: '第三階段（W9–W13｜開業引爆與延時實測）', items: ['WD-07 開業套票落地頁＋側翼詞 SEM', '香港三平台（GBP/OpenRice/小紅書）種草', '60 天彈性延時實測（驗證升級方案三）'], meta: 'Keep Going 月費參考 HK$18K–$45K/月' }
+    ];
+
+    function renderRoadmap() {
+      const cyc = ['未開始', '進行中', '已定案'];
+      document.getElementById('roadmap-grid').innerHTML = rmData.map(r => {
+        const st = state.roadmap[r.k];
+        const cls = st === '已定案' ? 'bg-teal text-white' : st === '進行中' ? 'bg-gold text-navy' : 'bg-ivory text-muted border border-hairline';
+        return `
+          <div class="bg-card border border-hairline rounded-2xl p-4 flex flex-col justify-between gap-3">
+            <div>
+              <div class="flex items-start justify-between gap-2 mb-2.5">
+                <h4 class="text-xs font-bold text-ink">${r.t}</h4>
+                <button onclick="state.roadmap['${r.k}']='${cyc[(cyc.indexOf(st)+1)%3]}';renderRoadmap();saveState()" class="shrink-0 px-2.5 py-0.5 rounded-full text-[10px] font-bold ${cls}">${st}</button>
+              </div>
+              <ul class="space-y-1 text-xs text-ink">${r.items.map(i => `<li>• ${i}</li>`).join('')}</ul>
+            </div>
+            <div class="pt-2 border-t border-hairline text-[11px] text-muted">${r.meta}</div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderActions() {
+      const cyc = ['待辦', '進行中', '已完成'];
+      document.getElementById('action-list').innerHTML = state.actions.map((a, idx) => {
+        const cls = a.status === '已完成' ? 'bg-teal text-white' : a.status === '進行中' ? 'bg-gold text-navy' : 'bg-slate-200 text-slate-700';
+        return `
+          <div class="p-3.5 rounded-xl border border-hairline bg-ivory/60 space-y-2">
+            <div class="flex items-start justify-between gap-3">
+              <span class="text-xs font-semibold ${a.status==='已完成'?'line-through text-muted':'text-ink'}">${idx+1}. ${a.text}</span>
+              <button onclick="state.actions[${idx}].status='${cyc[(cyc.indexOf(a.status)+1)%3]}';renderActions();saveState()" class="shrink-0 px-2.5 py-1 rounded-lg text-[10px] font-bold ${cls}">${a.status}</button>
+            </div>
+            <input type="text" value="${(a.note||'').replace(/"/g,'&quot;')}" oninput="state.actions[${idx}].note=this.value;saveState()" placeholder="輸入負責人、截止日或會議備註..." class="w-full px-3 py-1.5 rounded-lg border border-hairline bg-white text-xs focus:outline-none focus:border-gold" />
+          </div>
+        `;
+      }).join('');
+    }
+
+    // ---------------- SYNC KPIs & MARKDOWN EXPORT ----------------
+    function updateSidebarAndKPIs() {
+      const p = hoursPlans[state.hoursPlan];
+      document.getElementById('kpi-plan-tag').textContent = p.name.split('：')[0];
+      document.getElementById('kpi-margin').textContent = `HK$${p.margin.toFixed(2)}M`;
+      document.getElementById('kpi-margin-diff').textContent = p.id === 'p1' ? '現行擬定基準（酒牌價值未釋放）' : `較 08–18 方案多賺 ${p.diff}`;
+      document.getElementById('kpi-payback').textContent = p.payback;
+      document.getElementById('kpi-alc-share').textContent = `酒精營收佔比：${p.alcPct}`;
+
+      const archMap = { endorsed: '背書品牌', independent: '完全獨立', extension: '母品牌延伸' };
+      document.getElementById('sb-arch').textContent = archMap[state.brandArch];
+      document.getElementById('sb-hours').textContent = `${p.name.split('：')[0]} ${p.hours.slice(0,11)}`;
+
+      const cDone = compRedlines.filter(r => state.compChecked[r.id]).length;
+      document.getElementById('sb-comp').textContent = `${cDone}/${compRedlines.length}`;
+      const aDone = state.actions.filter(a => a.status === '已完成').length;
+      document.getElementById('sb-act').textContent = `${aDone}/${state.actions.length} 完成`;
+    }
+
+    function exportMarkdown() {
+      const p = hoursPlans[state.hoursPlan];
+      const archName = archOptions.find(o => o.id === state.brandArch).title;
+      const openComp = compRedlines.filter(r => !state.compChecked[r.id]).map(r => `- [ ] ${r.text}`).join('\n');
+      const actText = state.actions.map(a => `- [${a.status === '已完成' ? 'x' : ' '}] (${a.status}) ${a.text}${a.note ? ` — 備註：${a.note}` : ''}`).join('\n');
+
+      const md = `# IL COLPO 港島壹號中心 3/F 旗艦店董事會決策紀要
+> 策略顧問：XH Strategy ｜ 匯出日期：${new Date().toLocaleDateString('zh-HK')}
+> 項目規模：306–310 & 312–314 號舖（逾 6,300 呎｜大牌＋酒牌＋獨立炸爐）
+
+## 1. 核心戰略鎖定
+- **品牌命名架構（棄用 Base 8）**：${archName}
+- **候選新品牌名稱**：${state.namingCandidate || '待定'}
+- **鎖定營業時間方案**：${p.name}（${p.hours}）
+  - 預估餐酒部年營收：HK$${p.rev.toFixed(2)}M（酒精佔比 ${p.alcPct}）
+  - 年可控邊際貢獻：HK$${p.margin.toFixed(2)}M（${p.diff}）｜額外 CAPEX 回本期：${p.payback}
+
+## 2. 餐牌與定價重構
+- 跟餐飲品：三階固定加配制（+$25 / +$35 / +$58 酒牌升級），日銷 ${state.brunchVol} 份、酒牌轉化 ${state.alcConv}%
+- $148 自選早餐：${state.bfMode === 'opt' ? '建議精選 5 拼制' : '原 9 拼制'}
+
+## 3. 尚未完成之法定合規紅線
+${openComp || '- 全部 8 項法定紅線已核查完成'}
+
+## 4. 未來 7 天最高優先級行動
+${actText}
+`;
+      const ta = document.createElement('textarea');
+      ta.value = md; ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.select();
+      try {
+        document.execCommand('copy');
+        showToast('已複製完整 Markdown 董事會決策紀要至剪貼簿！');
+      } catch (e) { showToast('複製失敗，請手動選取'); }
+      document.body.removeChild(ta);
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      document.getElementById('toast-msg').textContent = msg;
+      t.classList.remove('hidden'); t.classList.add('flex');
+      clearTimeout(window._t);
+      window._t = setTimeout(() => { t.classList.add('hidden'); t.classList.remove('flex'); }, 2600);
+    }
+
+    // ---------------- INIT ----------------
+    function initApp() {
+      document.getElementById('sl-brunch-vol').value = state.brunchVol;
+      document.getElementById('sl-alc-conv').value = state.alcConv;
+      Object.keys(state.som).forEach(k => document.getElementById('sl-' + k).value = state.som[k]);
+      document.getElementById('pk-salon').value = state.parkSalon;
+      document.getElementById('pk-cafe').value = state.parkCafe;
+
+      renderArchCards();
+      setBase8Tab(state.base8Tab);
+      renderTimelineSVG();
+      renderHoursPlans();
+      renderPnlBarSVG();
+      renderPerceptualMap();
+      setCompFilter(state.compFilter);
+      setMenuTab(state.menuTab);
+      renderMenuA();
+      renderBreakfast();
+      renderMains();
+      setLiqMode(state.liqMode);
+      renderProofing();
+      updateSom();
+      updateParking();
+      selectZone(state.activeZone);
+      renderCompliance();
+      renderNaming();
+      renderRoadmap();
+      renderActions();
+      switchModule(state.activeModule);
+      updateSidebarAndKPIs();
+    }
+
+    window.addEventListener('DOMContentLoaded', initApp);
+  </script>
+</body>
+</html>
