@@ -1,0 +1,2388 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>中國品牌全球出海中心｜五大亞洲市場報價系統與即時 Proposal 工作台</title>
+<style>
+  :root {
+    --navy: #0F1E36;
+    --navy-light: #1B3154;
+    --slate: #334155;
+    --muted: #64748B;
+    --border: #E2E8F0;
+    --bg: #F8FAFC;
+    --card: #FFFFFF;
+    --gold: #B8860B;
+    --gold-light: #FDF6E3;
+    --gold-border: #E8D5A3;
+    --accent: #1D4ED8;
+    --accent-soft: #EFF6FF;
+    --success: #0F766E;
+    --success-bg: #F0FDFA;
+    --warn: #B45309;
+    --warn-bg: #FFFBEB;
+    --danger: #B91C1C;
+    --danger-bg: #FEF2F2;
+    --radius: 12px;
+    --shadow: 0 4px 16px rgba(15, 30, 54, 0.06);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'PingFang TC', 'Noto Sans TC', 'Microsoft JhengHei', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    background: var(--bg);
+    color: #1E293B;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+  /* Header */
+  .topbar {
+    background: linear-gradient(135deg, var(--navy) 0%, #162B4D 60%, #1F3A60 100%);
+    color: #FFF;
+    padding: 20px 28px 0;
+    border-bottom: 3px solid var(--gold);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 4px 20px rgba(15,30,54,0.18);
+  }
+  .topbar-inner {
+    max-width: 1380px;
+    margin: 0 auto;
+  }
+  .brand-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding-bottom: 14px;
+  }
+  .brand-title h1 {
+    font-size: 1.35rem;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .brand-badge {
+    font-size: 0.72rem;
+    background: rgba(184, 134, 11, 0.25);
+    border: 1px solid #D4A93B;
+    color: #FDE68A;
+    padding: 2px 8px;
+    border-radius: 99px;
+    font-weight: 600;
+  }
+  .brand-sub {
+    font-size: 0.82rem;
+    color: #CBD5E1;
+    margin-top: 3px;
+  }
+  .global-controls {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .currency-switch {
+    display: inline-flex;
+    background: rgba(255,255,255,0.1);
+    border-radius: 8px;
+    padding: 3px;
+    border: 1px solid rgba(255,255,255,0.18);
+  }
+  .currency-switch button {
+    background: transparent;
+    border: none;
+    color: #CBD5E1;
+    padding: 5px 12px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .currency-switch button.active {
+    background: var(--gold);
+    color: #FFF;
+  }
+  .live-quote-pill {
+    background: rgba(255,255,255,0.12);
+    border: 1px solid rgba(255,255,255,0.22);
+    border-radius: 8px;
+    padding: 6px 14px;
+    font-size: 0.84rem;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    transition: 0.2s;
+  }
+  .live-quote-pill:hover { background: rgba(255,255,255,0.2); }
+  .live-quote-pill strong { color: #FDE68A; font-size: 0.96rem; }
+
+  /* Tabs */
+  .nav-tabs {
+    display: flex;
+    gap: 4px;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .nav-tabs::-webkit-scrollbar { display: none; }
+  .nav-tab {
+    background: transparent;
+    border: none;
+    color: #CBD5E1;
+    padding: 11px 16px;
+    font-size: 0.88rem;
+    font-weight: 600;
+    cursor: pointer;
+    border-bottom: 3px solid transparent;
+    white-space: nowrap;
+    transition: all 0.2s;
+  }
+  .nav-tab:hover { color: #FFF; background: rgba(255,255,255,0.06); }
+  .nav-tab.active {
+    color: #FFF;
+    border-bottom-color: #FDE68A;
+    background: rgba(255,255,255,0.09);
+    border-radius: 8px 8px 0 0;
+  }
+
+  /* Main container */
+  .container {
+    max-width: 1380px;
+    margin: 24px auto 60px;
+    padding: 0 24px;
+  }
+  .tab-panel { display: none; animation: fadeIn 0.25s ease; }
+  .tab-panel.active { display: block; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+
+  /* Cards & Grid */
+  .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+  .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+  .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+  .calc-layout { display: grid; grid-template-columns: 1fr 400px; gap: 22px; align-items: start; }
+  @media (max-width: 1100px) {
+    .calc-layout { grid-template-columns: 1fr; }
+    .grid-4 { grid-template-columns: repeat(2, 1fr); }
+    .grid-3 { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 720px) {
+    .grid-4, .grid-2 { grid-template-columns: 1fr; }
+    .container { padding: 0 14px; }
+  }
+
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 20px 22px;
+    box-shadow: var(--shadow);
+    margin-bottom: 20px;
+  }
+  .card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 14px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--border);
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .card-title {
+    font-size: 1.06rem;
+    font-weight: 700;
+    color: var(--navy);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .kpi-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 18px 20px;
+    box-shadow: var(--shadow);
+    border-top: 3px solid var(--navy);
+  }
+  .kpi-card.gold { border-top-color: var(--gold); }
+  .kpi-card.teal { border-top-color: var(--success); }
+  .kpi-card.blue { border-top-color: var(--accent); }
+  .kpi-label { font-size: 0.78rem; color: var(--muted); font-weight: 600; text-transform: uppercase; letter-spacing: 0.04em; }
+  .kpi-value { font-size: 1.65rem; font-weight: 800; color: var(--navy); margin: 4px 0; }
+  .kpi-note { font-size: 0.78rem; color: var(--slate); }
+
+  /* Buttons & Badges */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 9px 16px;
+    border-radius: 8px;
+    font-size: 0.86rem;
+    font-weight: 600;
+    cursor: pointer;
+    border: 1px solid transparent;
+    transition: all 0.18s;
+  }
+  .btn-primary { background: var(--navy); color: #FFF; }
+  .btn-primary:hover { background: var(--navy-light); }
+  .btn-gold { background: var(--gold); color: #FFF; }
+  .btn-gold:hover { background: #9A6F07; }
+  .btn-outline { background: #FFF; color: var(--navy); border-color: #CBD5E1; }
+  .btn-outline:hover { background: #F1F5F9; border-color: var(--navy); }
+  .btn-sm { padding: 5px 11px; font-size: 0.78rem; }
+  .tag {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 6px;
+    font-size: 0.74rem;
+    font-weight: 600;
+  }
+  .tag-navy { background: #E2E8F0; color: var(--navy); }
+  .tag-gold { background: var(--gold-light); color: #855D05; border: 1px solid var(--gold-border); }
+  .tag-teal { background: var(--success-bg); color: var(--success); border: 1px solid #99F6E4; }
+  .tag-blue { background: var(--accent-soft); color: var(--accent); border: 1px solid #BFDBFE; }
+  .tag-warn { background: var(--warn-bg); color: var(--warn); border: 1px solid #FDE68A; }
+  .tag-danger { background: var(--danger-bg); color: var(--danger); border: 1px solid #FECACA; }
+
+  /* Alert boxes */
+  .callout {
+    padding: 13px 16px;
+    border-radius: 10px;
+    font-size: 0.86rem;
+    margin-bottom: 14px;
+    border-left: 4px solid var(--navy);
+    background: #F1F5F9;
+  }
+  .callout.gold { background: var(--gold-light); border-left-color: var(--gold); color: #5B4004; }
+  .callout.teal { background: var(--success-bg); border-left-color: var(--success); color: #115E59; }
+  .callout.warn { background: var(--warn-bg); border-left-color: #D97706; color: #78350F; }
+  .callout.danger { background: var(--danger-bg); border-left-color: var(--danger); color: #7F1D1D; }
+
+  /* Form Inputs */
+  input[type="text"], input[type="number"], input[type="date"], select, textarea {
+    width: 100%;
+    padding: 8px 11px;
+    border: 1px solid #CBD5E1;
+    border-radius: 8px;
+    font-size: 0.86rem;
+    font-family: inherit;
+    background: #FFF;
+    color: #0F172A;
+  }
+  input:focus, select:focus, textarea:focus {
+    outline: none;
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.12);
+  }
+  label.field-label {
+    display: block;
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--slate);
+    margin-bottom: 4px;
+  }
+
+  /* Market Pills */
+  .market-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 10px;
+  }
+  @media (max-width: 820px) { .market-grid { grid-template-columns: repeat(2, 1fr); } }
+  .market-pill {
+    border: 2px solid var(--border);
+    border-radius: 10px;
+    padding: 10px 12px;
+    cursor: pointer;
+    background: #FFF;
+    transition: all 0.18s;
+    text-align: left;
+  }
+  .market-pill:hover { border-color: #94A3B8; }
+  .market-pill.selected {
+    border-color: var(--navy);
+    background: #F0F5FF;
+    box-shadow: 0 2px 8px rgba(15,30,54,0.1);
+  }
+  .market-pill .m-name { font-weight: 700; font-size: 0.92rem; color: var(--navy); display: flex; justify-content: space-between; }
+  .market-pill .m-meta { font-size: 0.74rem; color: var(--muted); margin-top: 3px; }
+
+  /* Package cards */
+  .pkg-card {
+    border: 2px solid var(--border);
+    border-radius: 12px;
+    padding: 16px;
+    background: #FFF;
+    cursor: pointer;
+    transition: all 0.2s;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  .pkg-card:hover { border-color: var(--gold); transform: translateY(-2px); box-shadow: 0 6px 18px rgba(15,30,54,0.08); }
+  .pkg-card.active { border-color: var(--gold); background: #FFFDF7; }
+  .pkg-price { font-size: 1.3rem; font-weight: 800; color: var(--navy); margin: 6px 0 2px; }
+  .pkg-orig { font-size: 0.78rem; color: var(--muted); text-decoration: line-through; }
+
+  /* Service rows in calculator */
+  .module-block { margin-bottom: 18px; }
+  .module-header {
+    background: var(--navy);
+    color: #FFF;
+    padding: 10px 16px;
+    border-radius: 10px 10px 0 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-weight: 700;
+    font-size: 0.92rem;
+  }
+  .service-list {
+    border: 1px solid var(--border);
+    border-top: none;
+    border-radius: 0 0 10px 10px;
+    background: #FFF;
+    overflow: hidden;
+  }
+  .service-row {
+    display: grid;
+    grid-template-columns: 30px 1fr 165px 95px 125px;
+    gap: 10px;
+    align-items: center;
+    padding: 11px 14px;
+    border-bottom: 1px solid #F1F5F9;
+    transition: background 0.15s;
+  }
+  .service-row:last-child { border-bottom: none; }
+  .service-row:hover { background: #F8FAFC; }
+  .service-row.checked { background: #F0F7FF; }
+  @media (max-width: 780px) {
+    .service-row { grid-template-columns: 28px 1fr; gap: 6px; }
+  }
+  .svc-name { font-weight: 600; font-size: 0.88rem; color: var(--navy); }
+  .svc-sub { font-size: 0.75rem; color: var(--muted); }
+  .tier-btns { display: inline-flex; border: 1px solid #CBD5E1; border-radius: 6px; overflow: hidden; }
+  .tier-btns button {
+    border: none;
+    background: #FFF;
+    padding: 4px 8px;
+    font-size: 0.74rem;
+    font-weight: 600;
+    color: var(--slate);
+    cursor: pointer;
+  }
+  .tier-btns button.active { background: var(--navy); color: #FFF; }
+  .price-cell { text-align: right; font-weight: 700; font-size: 0.9rem; color: var(--navy); }
+
+  /* Sticky Quote Summary */
+  .summary-sticky {
+    position: sticky;
+    top: 128px;
+  }
+  .summary-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 7px 0;
+    font-size: 0.86rem;
+    border-bottom: 1px dashed #E2E8F0;
+  }
+  .summary-row.total {
+    border-top: 2px solid var(--navy);
+    border-bottom: none;
+    margin-top: 8px;
+    padding-top: 12px;
+    font-size: 1.08rem;
+    font-weight: 800;
+    color: var(--navy);
+  }
+  .summary-sub { font-size: 0.76rem; color: var(--muted); text-align: right; }
+
+  /* Tables */
+  .table-wrap { overflow-x: auto; }
+  table.data-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.84rem;
+  }
+  table.data-table th {
+    background: #F1F5F9;
+    color: var(--navy);
+    font-weight: 700;
+    text-align: left;
+    padding: 10px 12px;
+    border-bottom: 2px solid #CBD5E1;
+    white-space: nowrap;
+  }
+  table.data-table td {
+    padding: 10px 12px;
+    border-bottom: 1px solid var(--border);
+    vertical-align: top;
+  }
+  table.data-table tr:hover td { background: #F8FAFC; }
+
+  /* Charts (pure CSS/SVG bars) */
+  .bar-group { margin-bottom: 12px; }
+  .bar-label { display: flex; justify-content: space-between; font-size: 0.8rem; font-weight: 600; margin-bottom: 4px; color: var(--slate); }
+  .bar-track { height: 14px; background: #E2E8F0; border-radius: 99px; overflow: hidden; }
+  .bar-fill { height: 100%; border-radius: 99px; transition: width 0.4s ease; }
+
+  .stack-bar {
+    display: flex;
+    height: 36px;
+    border-radius: 8px;
+    overflow: hidden;
+    margin: 12px 0;
+    box-shadow: inset 0 1px 3px rgba(0,0,0,0.1);
+  }
+  .stack-seg {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #FFF;
+    font-size: 0.72rem;
+    font-weight: 700;
+    transition: width 0.35s ease;
+    overflow: hidden;
+    white-space: nowrap;
+  }
+  .legend-row { display: flex; flex-wrap: wrap; gap: 12px; font-size: 0.78rem; margin-top: 8px; }
+  .legend-item { display: flex; align-items: center; gap: 5px; }
+  .legend-dot { width: 10px; height: 10px; border-radius: 3px; }
+
+  /* Diagnostic quiz */
+  .diag-item {
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 12px 14px;
+    background: #FAFCFF;
+  }
+  .diag-q { font-weight: 700; font-size: 0.86rem; color: var(--navy); margin-bottom: 6px; }
+
+  /* Accordion */
+  .accordion-item {
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    margin-bottom: 10px;
+    background: #FFF;
+    overflow: hidden;
+  }
+  .accordion-head {
+    padding: 13px 16px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    cursor: pointer;
+    font-weight: 700;
+    color: var(--navy);
+    gap: 10px;
+  }
+  .accordion-head:hover { background: #F8FAFC; }
+  .accordion-body {
+    display: none;
+    padding: 0 16px 16px;
+    border-top: 1px solid #F1F5F9;
+    font-size: 0.85rem;
+  }
+  .accordion-item.open .accordion-body { display: block; padding-top: 14px; }
+
+  /* Proposal Document Preview */
+  .proposal-paper {
+    background: #FFF;
+    border: 1px solid #CBD5E1;
+    border-radius: 12px;
+    padding: 36px 42px;
+    box-shadow: 0 8px 30px rgba(15,30,54,0.08);
+    max-width: 960px;
+    margin: 0 auto;
+  }
+  .proposal-banner {
+    background: linear-gradient(135deg, var(--navy) 0%, #1E3A5F 100%);
+    color: #FFF;
+    padding: 26px 30px;
+    border-radius: 10px;
+    border-bottom: 4px solid var(--gold);
+    margin-bottom: 24px;
+  }
+  .proposal-section { margin-bottom: 24px; }
+  .proposal-section h3 {
+    font-size: 1.05rem;
+    color: var(--navy);
+    border-left: 4px solid var(--gold);
+    padding-left: 10px;
+    margin-bottom: 10px;
+  }
+  .toast {
+    position: fixed;
+    bottom: 24px;
+    right: 24px;
+    background: var(--navy);
+    color: #FFF;
+    padding: 12px 18px;
+    border-radius: 10px;
+    font-size: 0.86rem;
+    font-weight: 600;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.22);
+    opacity: 0;
+    transform: translateY(10px);
+    transition: all 0.25s;
+    pointer-events: none;
+    z-index: 999;
+  }
+  .toast.show { opacity: 1; transform: translateY(0); }
+
+  /* Print CSS */
+  @media print {
+    .topbar, .no-print, .nav-tabs { display: none !important; }
+    body { background: #FFF; }
+    .container { margin: 0; padding: 0; max-width: 100%; }
+    .tab-panel { display: none !important; }
+    #tab-proposal { display: block !important; }
+    .proposal-paper { box-shadow: none; border: none; padding: 0; max-width: 100%; }
+  }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand-row">
+      <div class="brand-title">
+        <h1>
+          <span>🌏 中國品牌全球出海中心</span>
+          <span class="brand-badge">五地報價與 Proposal 工作台 v2026.12</span>
+        </h1>
+        <div class="brand-sub">好設計工作室（香港）× 浩外藝創（深圳）× 火炬科創香港分院｜港・新・馬・泰・菲 全案即時應用系統</div>
+      </div>
+      <div class="global-controls">
+        <div class="currency-switch" title="切換顯示幣種">
+          <button class="active" data-cur="HKD" onclick="setCurrency('HKD')">HKD 港幣</button>
+          <button data-cur="USD" onclick="setCurrency('USD')">USD 美元</button>
+          <button data-cur="CNY" onclick="setCurrency('CNY')">CNY 人民幣</button>
+        </div>
+        <div class="live-quote-pill" onclick="switchTab('calculator')" title="點擊前往報價計算器">
+          <span>已選 <span id="top-count">0</span> 項</span>
+          <strong id="top-total">HK$0</strong>
+        </div>
+      </div>
+    </div>
+    <nav class="nav-tabs" id="main-tabs">
+      <button class="nav-tab active" data-tab="overview" onclick="switchTab('overview')">1. 總覽與售前診斷</button>
+      <button class="nav-tab" data-tab="calculator" onclick="switchTab('calculator')">2. 動態報價計算器</button>
+      <button class="nav-tab" data-tab="markets" onclick="switchTab('markets')">3. 五地市場與毛利倒推</button>
+      <button class="nav-tab" data-tab="catalog" onclick="switchTab('catalog')">4. 20項執行藍圖</button>
+      <button class="nav-tab" data-tab="governance" onclick="switchTab('governance')">5. 商務風控與SOP</button>
+      <button class="nav-tab" data-tab="proposal" onclick="switchTab('proposal')">6. 即時Proposal生成器</button>
+    </nav>
+  </div>
+</header>
+
+<main class="container">
+
+  <!-- ==================== TAB 1: OVERVIEW & DIAGNOSTIC ==================== -->
+  <section id="tab-overview" class="tab-panel active">
+    <div class="grid-4" style="margin-bottom:20px;">
+      <div class="kpi-card">
+        <div class="kpi-label">四大核心板塊</div>
+        <div class="kpi-value">20 項</div>
+        <div class="kpi-note">調研戰略・品牌設計・線下渠道・線上增長</div>
+      </div>
+      <div class="kpi-card gold">
+        <div class="kpi-label">目標亞洲市場</div>
+        <div class="kpi-value">5 大地區</div>
+        <div class="kpi-note">香港・新加坡・馬來西亞・泰國・菲律賓</div>
+      </div>
+      <div class="kpi-card teal">
+        <div class="kpi-label">基準目標毛利率</div>
+        <div class="kpi-value">50%–60%</div>
+        <div class="kpi-note">港深雙引擎套利 × 服務費與實支分離</div>
+      </div>
+      <div class="kpi-card blue">
+        <div class="kpi-label">基準匯率（2026-12-05）</div>
+        <div class="kpi-value">7.8352</div>
+        <div class="kpi-note">1 USD = 7.8352 HKD = 6.6707 CNY</div>
+      </div>
+    </div>
+
+    <!-- 內部待拍板4項商業口徑 -->
+    <div class="card">
+      <div class="card-header">
+        <div class="card-title">📌 正式鎖價前：內部管理層 4 項核心參數設定（變更將即時同步至報價單與 Proposal）</div>
+        <span class="tag tag-gold">可互動調整</span>
+      </div>
+      <div class="grid-4">
+        <div class="diag-item">
+          <label class="field-label">1. 簽約主體與稅務口徑</label>
+          <select id="cfg-entity" onchange="renderAll()">
+            <option value="hk">好設計工作室（香港）｜HKD/USD 無VAT・可配BUD</option>
+            <option value="sz">浩外藝創（深圳）｜CNY 結算・另加 6% 增值稅專票</option>
+            <option value="dual">港深聯名簽約｜策略歸香港・設計落地歸深圳</option>
+          </select>
+          <div class="svc-sub" style="margin-top:6px;">註：若收 HKD 付深圳 CNY 薪資，建議預留 3%–5% 匯兌緩衝。</div>
+        </div>
+        <div class="diag-item">
+          <label class="field-label">2. 生態分成與分包加成策略</label>
+          <select id="cfg-margin" onchange="renderAll()">
+            <option value="55">標準總包模式（目標毛利 55%｜外採加成 20%）</option>
+            <option value="50">平台導流聯營（目標毛利 50%｜含火炬背書分成）</option>
+            <option value="60">高端定制策略（目標毛利 60%｜外採加成 25%）</option>
+          </select>
+          <div class="svc-sub" style="margin-top:6px;">委任外部專家或當地代理，一律由中心總控並加收管理費。</div>
+        </div>
+        <div class="diag-item">
+          <label class="field-label">3. 東南亞四國本地執行模式</label>
+          <select id="cfg-local" onchange="renderAll()">
+            <option value="partner">當地簽約合作機構（按實支 + 15%–20% 統籌費）</option>
+            <option value="hybrid">香港/深圳主導策略 + 當地逐案外採執行</option>
+            <option value="inhouse">自有本地團隊駐點（標準固定月費交付）</option>
+          </select>
+          <div class="svc-sub" style="margin-top:6px;">線下展會、商超上架、泰馬菲社媒與紅人採買強依賴本地資源。</div>
+        </div>
+        <div class="diag-item">
+          <label class="field-label">4. 客戶所屬核心品類賽道</label>
+          <select id="cfg-vertical" onchange="renderAll()">
+            <option value="fmcg">食品飲料 / 快消品（涉 1+7 / Halal / FDA CPR）</option>
+            <option value="beauty">美妝個護 / 保健品（涉 NPRA / Thai FDA PIF+CPSR）</option>
+            <option value="tech">消費電子 / 硬科技（涉 SAFETY Mark / SIRIM / TISI）</option>
+            <option value="industrial">工業製造 / B2B 設備（涉經銷商 / 展會 / 建廠）</option>
+          </select>
+          <div class="svc-sub" style="margin-top:6px;">切換品類將自動在 Proposal 提示對應的當地合規紅線。</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 10題售前診斷推薦引擎 -->
+    <div class="card">
+      <div class="card-header">
+        <div class="card-title">🩺 客戶售前需求診斷引擎（10 題訪談檢核 → 自動推薦方案與報價檔位）</div>
+        <button class="btn btn-gold btn-sm" onclick="applyDiagnosticRecommendation()">一鍵套用推薦方案至計算器 →</button>
+      </div>
+      <div class="callout gold">
+        <strong>核心風控原則：</strong>先診斷，再推薦服務；先明確交付，再確定價格。切忌在未釐清客戶合規準備度與毛利結構前承諾不可控銷量或粉絲數。
+      </div>
+      <div class="grid-2" id="diagnostic-form">
+        <div class="diag-item">
+          <div class="diag-q">Q1. 企業類型與當前出海階段</div>
+          <select id="d-stage" onchange="updateDiagnosticResult()">
+            <option value="factory">OEM / ODM 製造工廠（出海 1.0/2.0 轉 3.0 品牌化）</option>
+            <option value="brand">國內成熟消費 / 硬科技品牌（衝刺海外全渠道）</option>
+            <option value="mvp">首次試水海外的中小企業（需低成本驗證市場）</option>
+            <option value="plant">具備海外建廠 / 產能本地化需求（出海 4.0）</option>
+          </select>
+        </div>
+        <div class="diag-item">
+          <div class="diag-q">Q2. 首波重點目標市場</div>
+          <select id="d-market" onchange="updateDiagnosticResult()">
+            <option value="HK">香港（高端試點 / 可配合 BUD 基金）</option>
+            <option value="SG">新加坡（國際品牌背書跳板）</option>
+            <option value="MY">馬來西亞（華語+馬來三語・清真與柔新特區）</option>
+            <option value="TH">泰國（高審美社媒 + 7-11 便利店 / EEC）</option>
+            <option value="PH">菲律賓（人口紅利・FB/TikTok 主導）</option>
+            <option value="HK_SG">港新雙高端市場聯動</option>
+            <option value="MY_TH">馬泰東南亞雙核心市場聯動</option>
+          </select>
+        </div>
+        <div class="diag-item">
+          <div class="diag-q">Q3. 首波出海 SKU 數量</div>
+          <select id="d-sku" onchange="updateDiagnosticResult()">
+            <option value="basic">1–3 個核心 SKU（基礎版適用）</option>
+            <option value="standard" selected>4–8 個主力 SKU（標準版適用）</option>
+            <option value="custom">9–15+ 個全系列 SKU（定制版適用）</option>
+          </select>
+        </div>
+        <div class="diag-item">
+          <div class="diag-q">Q4. 出廠價（FOB）佔預期終端零售價（RRP）比例</div>
+          <select id="d-margin" onchange="updateDiagnosticResult()">
+            <option value="healthy">低於 35%（毛利充足，可承受商超或平台高抽佣）</option>
+            <option value="tight">35%–45%（僅建議香港商超或自建獨立站＋經銷）</option>
+            <option value="danger">高於 45%（高危！切忌盲目進馬泰菲現代商超）</option>
+          </select>
+        </div>
+        <div class="diag-item">
+          <div class="diag-q">Q5. 現有海外品牌與視覺資產基礎</div>
+          <select id="d-brand" onchange="updateDiagnosticResult()">
+            <option value="none">從零起步（無英文名 / 無國際化 VI 與合規包裝）</option>
+            <option value="partial">已有國內成熟 VI，僅需海外本土化與合規貼標</option>
+          </select>
+        </div>
+        <div class="diag-item">
+          <div class="diag-q">Q6. 首年核心業務與渠道重心</div>
+          <select id="d-channel" onchange="updateDiagnosticResult()">
+            <option value="b2b">B2B 經銷商開發 ＋ 國際展會獲客</option>
+            <option value="omni">DTC 獨立站 ＋ 社媒/KOL ＋ 現代商超全渠道</option>
+            <option value="online">純線上冷啟動測款（社媒＋投放＋Shopee 90天免佣）</option>
+          </select>
+        </div>
+        <div class="diag-item">
+          <div class="diag-q">Q7. 現有海外獨立站月均訪客基數</div>
+          <select id="d-traffic" onchange="updateDiagnosticResult()">
+            <option value="low">尚無獨立站或月訪客 &lt; 10,000（不建議買 A/B CRO 月費）</option>
+            <option value="mid">已有站點，月訪客 10,000–40,000（適合 UX 診斷 + CRM）</option>
+            <option value="high">成熟站點，月訪客 ≥ 40,000（適合統計顯著性 A/B 實驗）</option>
+          </select>
+        </div>
+        <div class="diag-item">
+          <div class="diag-q">Q8. 6–12 個月專業服務費預算與資助資格</div>
+          <select id="d-budget" onchange="updateDiagnosticResult()">
+            <option value="low">HK$15 萬 – 25 萬（輕量化 MVP 驗證）</option>
+            <option value="mid" selected>HK$50 萬 – 75 萬（全案組合包主力區間）</option>
+            <option value="high">HK$80 萬以上（多國聯動 / 建廠 / 旗艦定制）</option>
+          </select>
+        </div>
+        <div class="diag-item">
+          <div class="diag-q">Q9. 是否具香港實質營運主體（BUD 基金資格）</div>
+          <select id="d-bud" onchange="updateDiagnosticResult()">
+            <option value="yes">有香港公司主體（可規劃申請 BUD 25% 配對資助）</option>
+            <option value="no">純內地主體（暫無香港公司，按一般商務報價）</option>
+          </select>
+        </div>
+        <div class="diag-item">
+          <div class="diag-q">Q10. 關鍵時間節點壓力</div>
+          <select id="d-rush" onchange="updateDiagnosticResult()">
+            <option value="normal">正常排期（提前 3–6 個月啟動，無加急費）</option>
+            <option value="rush">趕展會 / 大促節點（壓縮工期逾 30%，觸發 +20% 加急費）</option>
+          </select>
+        </div>
+      </div>
+
+      <div id="diag-output" class="callout teal" style="margin-top:16px; margin-bottom:0;"></div>
+    </div>
+  </section>
+
+  <!-- ==================== TAB 2: INTERACTIVE CALCULATOR ==================== -->
+  <section id="tab-calculator" class="tab-panel">
+    <!-- Quick Packages -->
+    <div class="card">
+      <div class="card-header">
+        <div class="card-title">⚡ 一鍵載入三大旗艦組合包（香港單市場基準，已含透明組合折讓）</div>
+        <button class="btn btn-outline btn-sm" onclick="clearAllServices()">清空自選項目</button>
+      </div>
+      <div class="grid-3">
+        <div class="pkg-card" id="pkg-A" onclick="loadPackage('A')">
+          <div>
+            <div style="display:flex;justify-content:space-between;align-items:center;">
+              <span class="tag tag-navy">方案 A・6 個月</span>
+              <span class="tag tag-gold">85 折・省 HK$106K</span>
+            </div>
+            <h3 style="margin:8px 0 4px;font-size:1rem;color:var(--navy);">製造工廠品牌化轉型 3.0 旗艦包</h3>
+            <p class="svc-sub">擺脫 OEM 低價內卷：市調(標)＋定位(基)＋VI(標)＋包裝合規(標)＋經銷商3月(標)＋展會(基)＋B2B獨立站(基)</p>
+          </div>
+          <div>
+            <div class="pkg-price" data-pkg-price="600000">HK$600,000</div>
+            <div class="pkg-orig">分項原價 HK$706,000（另加渠道淨回款階梯佣金）</div>
+          </div>
+        </div>
+        <div class="pkg-card" id="pkg-B" onclick="loadPackage('B')">
+          <div>
+            <div style="display:flex;justify-content:space-between;align-items:center;">
+              <span class="tag tag-blue">方案 B・6 個月</span>
+              <span class="tag tag-gold">85 折・省 HK$112K</span>
+            </div>
+            <h3 style="margin:8px 0 4px;font-size:1rem;color:var(--navy);">消費／硬科技品牌全渠道出海包</h3>
+            <p class="svc-sub">建立獨立品牌與動銷：市調(基)＋故事定價(標)＋本土設計(標)＋UI/UX(標)＋Shopify(標)＋社媒3月＋投放3月＋KOL＋商超輔導(基)</p>
+          </div>
+          <div>
+            <div class="pkg-price" data-pkg-price="632000">HK$632,000</div>
+            <div class="pkg-orig">分項原價 HK$744,000（不含媒體、KOL及商超進場實支）</div>
+          </div>
+        </div>
+        <div class="pkg-card" id="pkg-C" onclick="loadPackage('C')">
+          <div>
+            <div style="display:flex;justify-content:space-between;align-items:center;">
+              <span class="tag tag-teal">方案 C・60–90 天</span>
+              <span class="tag tag-gold">88 折・省 HK$24K</span>
+            </div>
+            <h3 style="margin:8px 0 4px;font-size:1rem;color:var(--navy);">輕量化出海市場驗證 MVP 包</h3>
+            <p class="svc-sub">最小成本驗證單國轉化：市調(基)＋故事定價(基)＋SKU合規貼標(基)＋社媒2月(基)＋測試投放2月(基)</p>
+          </div>
+          <div>
+            <div class="pkg-price" data-pkg-price="177000">HK$177,000</div>
+            <div class="pkg-orig">分項原價 HK$201,000（可同步用 Shopee 90 天 0% 佣金）</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Market Selector -->
+    <div class="card">
+      <div class="card-header">
+        <div class="card-title">🗺️ 步驟 1：選擇目標市場（支援多國聯動，自動套用分區與遞減疊加係數）</div>
+        <span class="svc-sub" id="multi-market-note">單一市場基準計算</span>
+      </div>
+      <div class="market-grid" id="market-selector"></div>
+    </div>
+
+    <div class="calc-layout">
+      <!-- Left: 20 Services Selector -->
+      <div>
+        <div id="overlap-alert" class="callout warn" style="display:none;">
+          <strong>⚠️ 偵測到跨模組重疊項（M1-3 與 M2-1）：</strong> 兩者同時採購時，系統已自動套用 M2-1 <strong>15% 重複訪談折讓</strong>，避免客戶質疑重複收費。
+        </div>
+        <div id="services-container"></div>
+
+        <!-- Pass-through Estimator -->
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">💼 步驟 3：第三方代採實支估算（嚴格與專業服務費分列）</div>
+            <span class="tag tag-navy">ASC 606 分帳原則</span>
+          </div>
+          <p class="svc-sub" style="margin-bottom:12px;">輸入客戶預估第三方實支金額（以 HKD 計，自動換算），系統按管理規則自動核算代採管理費，並要求客戶 100% 預付第三方款項。</p>
+          <div class="grid-2">
+            <div>
+              <label class="field-label">廣告媒體費預估 (HKD) — 代採管理費 15%</label>
+              <input type="number" id="pt-ads" value="0" min="0" step="5000" oninput="recalc()">
+            </div>
+            <div>
+              <label class="field-label">KOL/KOC 紅人創作費 (HKD) — 代採管理費 15%</label>
+              <input type="number" id="pt-kol" value="0" min="0" step="5000" oninput="recalc()">
+            </div>
+            <div>
+              <label class="field-label">展位租金與特裝搭建 (HKD) — 代採管理費 15%</label>
+              <input type="number" id="pt-expo" value="0" min="0" step="5000" oninput="recalc()">
+            </div>
+            <div>
+              <label class="field-label">認證檢測 / 打樣印刷 / 上架實支 (HKD) — 管理費 18%</label>
+              <input type="number" id="pt-cert" value="0" min="0" step="5000" oninput="recalc()">
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right: Sticky Live Summary -->
+      <aside class="summary-sticky">
+        <div class="card" style="border-top:4px solid var(--gold);">
+          <div class="card-header">
+            <div class="card-title">📊 即時報價試算看板</div>
+            <span class="tag tag-gold" id="sum-cur-badge">HKD</span>
+          </div>
+
+          <div id="sum-markets-tags" style="margin-bottom:10px;display:flex;flex-wrap:wrap;gap:5px;"></div>
+
+          <div class="summary-row">
+            <span>已選專業服務分項原價</span>
+            <strong id="sum-raw">HK$0</strong>
+          </div>
+          <div class="summary-row" id="row-overlap" style="display:none;color:var(--success);">
+            <span>M1-3/M2-1 重疊協同扣減 (-15%)</span>
+            <strong id="sum-overlap">-HK$0</strong>
+          </div>
+          <div class="summary-row">
+            <span style="display:flex;align-items:center;gap:6px;">
+              組合包／商務折讓
+              <input type="number" id="cfg-discount" value="0" min="0" max="25" step="1" style="width:56px;padding:3px 6px;" oninput="recalc()"> %
+            </span>
+            <strong id="sum-discount" style="color:var(--success);">-HK$0</strong>
+          </div>
+          <div class="summary-row">
+            <label style="display:flex;align-items:center;gap:6px;cursor:pointer;">
+              <input type="checkbox" id="cfg-rush" onchange="recalc()">
+              <span>急件加急費（壓縮工期 &gt;30% +20%）</span>
+            </label>
+            <strong id="sum-rush" style="color:var(--warn);">+HK$0</strong>
+          </div>
+          <div class="summary-row" id="row-vat" style="display:none;">
+            <span>深圳主體 6% 增值稅專票</span>
+            <strong id="sum-vat">+HK$0</strong>
+          </div>
+          <div class="summary-row total">
+            <span>專業服務費淨總額</span>
+            <span id="sum-net">HK$0</span>
+          </div>
+          <div class="summary-sub" id="sum-fx-equiv">折合 USD 0 / CNY 0</div>
+
+          <!-- Payment Milestones -->
+          <div style="background:#F8FAFC;border-radius:8px;padding:10px 12px;margin:12px 0;font-size:0.8rem;">
+            <div style="font-weight:700;color:var(--navy);margin-bottom:4px;">建議分期收款節點（40% / 40% / 20%）</div>
+            <div style="display:flex;justify-content:space-between;"><span>首期簽約款 (40%)</span><strong id="pay-1">HK$0</strong></div>
+            <div style="display:flex;justify-content:space-between;"><span>中期里程碑 (40%)</span><strong id="pay-2">HK$0</strong></div>
+            <div style="display:flex;justify-content:space-between;"><span>終稿驗收前 (20%)</span><strong id="pay-3">HK$0</strong></div>
+          </div>
+
+          <!-- Pass-through summary -->
+          <div id="sum-pt-box" style="display:none;border-top:1px solid var(--border);padding-top:10px;margin-top:10px;">
+            <div class="summary-row"><span>第三方實支預估（客戶直付/預付）</span><strong id="sum-pt-base">HK$0</strong></div>
+            <div class="summary-row"><span>第三方代採統籌管理費</span><strong id="sum-pt-fee">HK$0</strong></div>
+            <div class="summary-row" style="font-weight:700;color:var(--navy);"><span>專案總現金流預估（含第三方）</span><strong id="sum-grand">HK$0</strong></div>
+          </div>
+
+          <!-- BUD Simulator -->
+          <div style="background:var(--success-bg);border:1px solid #99F6E4;border-radius:8px;padding:11px 12px;margin-top:12px;">
+            <label style="display:flex;align-items:center;gap:7px;font-weight:700;font-size:0.84rem;color:var(--success);cursor:pointer;">
+              <input type="checkbox" id="cfg-bud" onchange="recalc()">
+              <span>啟用香港 BUD 專項基金試算（25% 配對）</span>
+            </label>
+            <div id="bud-detail" style="display:none;margin-top:8px;font-size:0.79rem;color:#115E59;">
+              <div style="display:flex;justify-content:space-between;"><span>政府預估資助 (25%，上限HK$80萬)</span><strong id="bud-grant">HK$0</strong></div>
+              <div style="display:flex;justify-content:space-between;"><span>・獲批首期撥款 (20%)</span><span id="bud-init">HK$0</span></div>
+              <div style="display:flex;justify-content:space-between;"><span>・結案審計尾款 (80%)</span><span id="bud-final">HK$0</span></div>
+              <div style="display:flex;justify-content:space-between;margin-top:4px;padding-top:4px;border-top:1px dashed #5EEAD4;font-weight:700;">
+                <span>客戶預估實際淨投入</span><strong id="bud-net">HK$0</strong>
+              </div>
+              <div id="bud-procurement-rule" style="margin-top:6px;background:#FFF;padding:6px 8px;border-radius:6px;color:var(--warn);font-size:0.74rem;"></div>
+            </div>
+          </div>
+
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px;">
+            <button class="btn btn-gold" onclick="switchTab('proposal')">生成 Proposal →</button>
+            <button class="btn btn-outline" onclick="exportQuoteJSON()">匯出 JSON 檔</button>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- ==================== TAB 3: 5 MARKETS & MARGIN SIMULATOR ==================== -->
+  <section id="tab-markets" class="tab-panel">
+    <!-- Market Comparison Cards -->
+    <div class="card">
+      <div class="card-header">
+        <div class="card-title">🌏 五大目標市場宏觀、社媒生態與強制合規速查（2026 最新校準）</div>
+        <span class="tag tag-navy">點擊切換焦點市場</span>
+      </div>
+      <div class="market-grid" id="intel-market-tabs" style="margin-bottom:16px;"></div>
+      <div id="intel-market-detail"></div>
+    </div>
+
+    <div class="grid-2">
+      <!-- Cost Gradient Chart -->
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">📈 五地商業執行成本梯度比較（USD，2026 對標）</div>
+          <select id="chart-metric" style="width:auto;" onchange="renderCostChart()">
+            <option value="smm">社媒代運營月費中位數 (USD/月)</option>
+            <option value="cpm">Meta 廣告千次曝光 CPM (USD)</option>
+            <option value="kol">Micro KOL 單篇中位報價 (USD)</option>
+            <option value="fitout">商業辦公裝修造價 (USD/sqft)</option>
+          </select>
+        </div>
+        <div id="cost-chart-container"></div>
+        <div class="svc-sub" style="margin-top:10px;">核心啟示：港新與馬泰菲呈顯著斷層；策略設計錨定港深人力，本土執行與投放必須按國分帳。</div>
+      </div>
+
+      <!-- E-commerce Take Rate -->
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">🛒 2026 電商平台綜合基礎抽佣區間（未計廣告與物流）</div>
+          <span class="tag tag-danger">抽佣高企倒逼獨立站</span>
+        </div>
+        <div id="take-rate-chart"></div>
+        <div class="callout gold" style="margin-top:12px;margin-bottom:0;">
+          <strong>雙軌破局建議：</strong>善用 Shopee 2026 新開首店前 3 個月 0% 佣金（上限 500 單／月）作低成本測款，同步搭建獨立站與本地私域（WhatsApp / LINE OA / Messenger）鎖住復購毛利。
+        </div>
+      </div>
+    </div>
+
+    <!-- Interactive Retail Margin Back-Calculator -->
+    <div class="card">
+      <div class="card-header">
+        <div class="card-title">🧮 五地現代商超（Modern Trade）渠道毛利倒推模擬器（壓力測試工具）</div>
+        <span class="tag tag-gold">示範測算模型</span>
+      </div>
+      <div class="grid-4" style="margin-bottom:14px;">
+        <div>
+          <label class="field-label">目標商超市場</label>
+          <select id="sim-market" onchange="renderMarginSim()">
+            <option value="HK">香港（百佳／惠康｜0% 稅）</option>
+            <option value="SG">新加坡（FairPrice｜9% GST）</option>
+            <option value="MY">馬來西亞（連鎖商超｜8% SST）</option>
+            <option value="TH">泰國（7-Eleven／商超｜7% VAT）</option>
+            <option value="PH">菲律賓（SM／Robinsons｜12% VAT）</option>
+          </select>
+        </div>
+        <div>
+          <label class="field-label">預期終端貨架售價 RRP（USD）</label>
+          <input type="number" id="sim-rrp" value="10" min="1" step="0.5" oninput="renderMarginSim()">
+        </div>
+        <div>
+          <label class="field-label">中國工廠實際 FOB 出廠價（USD）</label>
+          <input type="number" id="sim-fob" value="3.5" min="0.1" step="0.1" oninput="renderMarginSim()">
+        </div>
+        <div>
+          <label class="field-label">壓力測試結果</label>
+          <div id="sim-verdict" style="padding:7px 10px;border-radius:8px;font-weight:700;font-size:0.86rem;"></div>
+        </div>
+      </div>
+      <div class="stack-bar" id="sim-stack-bar"></div>
+      <div class="legend-row" id="sim-legend"></div>
+      <div id="sim-breakdown-text" class="svc-sub" style="margin-top:10px;"></div>
+    </div>
+  </section>
+
+  <!-- ==================== TAB 4: 20 SERVICES CATALOG ==================== -->
+  <section id="tab-catalog" class="tab-panel">
+    <div class="card">
+      <div class="card-header">
+        <div class="card-title">📚 四大核心模組 20 項細分服務執行藍圖（Proposal 即時調用庫）</div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <input type="text" id="cat-search" placeholder="搜尋服務名稱、交付物或關鍵詞（如 GEO、Halal、展會）..." style="width:280px;" oninput="renderCatalog()">
+          <select id="cat-filter" style="width:180px;" onchange="renderCatalog()">
+            <option value="ALL">全部四大模組</option>
+            <option value="M1">M1 市場調研與出海戰略</option>
+            <option value="M2">M2 品牌體系建設與設計</option>
+            <option value="M3">M3 海外線下渠道與拓展</option>
+            <option value="M4">M4 海外線上營銷與增長</option>
+          </select>
+        </div>
+      </div>
+      <div id="catalog-list"></div>
+    </div>
+
+    <!-- Overlap & Boundaries Table -->
+    <div class="card">
+      <div class="card-header">
+        <div class="card-title">✂️ 跨模組重疊項釐清與服務邊界切割標準</div>
+      </div>
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>潛在重疊／介面項目</th>
+              <th>歸屬模組對比</th>
+              <th>明確的專業分工與交付邊界</th>
+              <th>計價與合約處理原則</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>品牌定位與戰略類</strong></td>
+              <td>M1-3 vs. M2-1</td>
+              <td>M1-3 屬商業與市場戰略層（進入次序、客群、盈利模式）；M2-1 屬創意轉譯與形象策略層（品牌原型、情緒板、Tone of Voice、主視覺方向）。</td>
+              <td>單購 M2 必配 M2-1；聯購 M1-3 + M2-1 時自動扣減 M2-1 重複訪談成本 15%–20%。</td>
+            </tr>
+            <tr>
+              <td><strong>商業空間與展示類</strong></td>
+              <td>M2-6 vs. M3-5</td>
+              <td>M2-6 屬標準化 SI 體系與展陳道具規範（可跨區複製）；M3-5 屬海外具體物業深化施工圖、MEP 協同、報批對接與工程監理。</td>
+              <td>M2-6 固定設計費；M3-5 按面積或總造價 8%–15% 計費，嚴格不含硬裝工程款。</td>
+            </tr>
+            <tr>
+              <td><strong>合規與主體設立介面</strong></td>
+              <td>四大模組 vs. 跨境合規經營</td>
+              <td>M1 僅評估准入門檻，M2 僅做合規標籤排版，M3-3 僅涵蓋選址對接。正式公司註冊、開戶、FDA/Halal/SIRIM/TISI 持證申請屬獨立項。</td>
+              <td>Proposal 排除項明列；若客戶需統包，啟動第三方代採（當地持牌機構報價＋代採管理費）。</td>
+            </tr>
+            <tr>
+              <td><strong>物流與倉儲介面</strong></td>
+              <td>四大模組 vs. 分區倉儲物流</td>
+              <td>M3-4 展會與 M4-4 紅人寄樣僅含進度統籌；頭程運費、ATA 單證冊／臨時進口 100% 保證金、關稅與海外倉費均屬實支。</td>
+              <td>一律單列第三方實支，嚴禁打包入固定服務費以免滯港費與關稅吞噬毛利。</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== TAB 5: GOVERNANCE & SOP ==================== -->
+  <section id="tab-governance" class="tab-panel">
+    <div class="grid-2">
+      <!-- 4 Charging Models -->
+      <div class="card">
+        <div class="card-header"><div class="card-title">💳 四種收費模式適配與合約防線</div></div>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead><tr><th>收費模式</th><th>適用服務</th><th>關鍵合約護欄</th></tr></thead>
+            <tbody>
+              <tr><td><strong>單次／項目制</strong></td><td>M1、M2、M3-3/4/5、M4-1建站</td><td>列明交付清單、2 輪修改上限、7 日驗收默認、40/40/20 收款、尾款結清移交原檔。</td></tr>
+              <tr><td><strong>固定週期月費</strong></td><td>M4-2社媒、M4-3保底、SEO/GEO、CRO</td><td>設 3–6 個月最低合約期、月度工作量上限、未使用額度不跨季結轉。</td></tr>
+              <tr><td><strong>月費／年費＋佣金</strong></td><td>M3-1經銷商開發、部分 M3-2</td><td>嚴拒純佣金零前置費；按實際淨回款計佣（工業5–10%、醫療8–15%、科技10–20%），歸因期 18–24 個月。</td></tr>
+              <tr><td><strong>會員年費制</strong></td><td>出海前段蓄水池企業</td><td>明確年度諮詢次數、行業簡報份數與資源對接邊界，專項執行另行報價。</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- 4 Quality Gates SOP Checklist -->
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">✅ 四道品質關口 SOP 檢核表（可勾選追蹤）</div>
+          <span class="tag tag-teal" id="sop-progress">進度 0/8</span>
+        </div>
+        <div id="sop-checklist"></div>
+      </div>
+    </div>
+
+    <!-- Factory Setup Comparison -->
+    <div class="card">
+      <div class="card-header">
+        <div class="card-title">🏭 出海 4.0 產能本地化：馬・泰・菲 2026 建廠要素成本與稅收優惠對照（M3-3 專項）</div>
+      </div>
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>對比維度</th>
+              <th>馬來西亞（柔新特區 JS-SEZ／檳城）</th>
+              <th>泰國（東部經濟走廊 EEC／BOI）</th>
+              <th>菲律賓（PEZA 特區／CALABARZON）</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>地價與廠房月租</strong></td>
+              <td>柔佛地價 RM75–152/sqft；廠房月租 RM1.50–2.55/sqft（新廠 RM3.50–4.50）</td>
+              <td>EEC 春武里／羅勇月租 THB 120–220/㎡；標準倉建造 USD 256–544/㎡；最低工資 THB 400/日</td>
+              <td>CALABARZON 倉儲月租 PHP 250–600/㎡（馬尼拉大都會 PHP 300–700/㎡）</td>
+            </tr>
+            <tr>
+              <td><strong>核心稅務優惠</strong></td>
+              <td>JS-SEZ 企業稅低至 <strong>5% 達 15 年</strong>（常規 24%）、100% ITA、知識人才 15% 單一稅率</td>
+              <td>BOI 企業所得稅豁免（特定再享 5 年減半）、機械及出口原料免關稅</td>
+              <td>CREATE MORE：4–7 年免稅期 ITH ＋ 其後 <strong>5% 總收入特別稅 SCIT</strong> 或增強扣除制</td>
+            </tr>
+            <tr>
+              <td><strong>審批門檻與官費</strong></td>
+              <td>MIDA 製造牌照（資金≥RM250萬或員工≥75人強制，官費 RM1,500）；外資購柔佛地滿 RM100萬繳 4% 州批准費</td>
+              <td>BOI 最低投資 THB 100萬、BOI 官費 0 THB；當地律所／顧問費 THB 18萬–25萬（全程 4–6 個月）</td>
+              <td>PEZA 申請＋註冊費 PHP 9,600–12,000（30–60天）；內銷外資最低實繳資本 USD 20萬</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== TAB 6: INSTANT PROPOSAL GENERATOR ==================== -->
+  <section id="tab-proposal" class="tab-panel">
+    <div class="card no-print">
+      <div class="card-header">
+        <div class="card-title">📝 即時客戶 Proposal 生成器（自動同步計算器所選市場、服務與 BUD 試算）</div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button class="btn btn-gold" onclick="window.print()">🖨️ 列印 / 另存 PDF</button>
+          <button class="btn btn-primary" onclick="copyProposalMarkdown()">📋 複製 Markdown 文稿</button>
+          <button class="btn btn-outline" onclick="downloadProposalMarkdown()">⬇️ 下載 .md 檔</button>
+        </div>
+      </div>
+      <div class="grid-4">
+        <div>
+          <label class="field-label">客戶公司名稱</label>
+          <input type="text" id="prop-client" value="某某科技製造有限公司" oninput="renderProposal()">
+        </div>
+        <div>
+          <label class="field-label">客戶核心產品／品牌</label>
+          <input type="text" id="prop-product" value="智能小家電／高端消費品系列" oninput="renderProposal()">
+        </div>
+        <div>
+          <label class="field-label">客戶決策聯絡人</label>
+          <input type="text" id="prop-contact" value="陳總（創始人／海外業務負責人）" oninput="renderProposal()">
+        </div>
+        <div>
+          <label class="field-label">提案日期與報價有效期</label>
+          <input type="date" id="prop-date" value="2026-12-05" oninput="renderProposal()">
+        </div>
+      </div>
+    </div>
+
+    <div class="proposal-paper" id="proposal-preview"></div>
+  </section>
+
+</main>
+
+<div class="toast" id="toast">已複製到剪貼簿</div>
+
+<script>
+// ======================== DATA DEFINITIONS ========================
+const FX = {
+  HKD: { symbol: 'HK$', rate: 1, label: '港幣 (HKD)' },
+  USD: { symbol: 'USD ', rate: 1 / 7.8352, label: '美元 (USD)' },
+  CNY: { symbol: '¥', rate: 6.6707 / 7.8352, label: '人民幣 (CNY)' }
+};
+
+let currentCurrency = 'HKD';
+
+const MARKETS = {
+  HK: {
+    code: 'HK', name: '香港', en: 'Hong Kong', flag: '🇭🇰',
+    mult: { M1: 1.00, M2: 1.00, M3: 1.00, M4: 1.00 },
+    tax: '無消費稅 (0%)',
+    gdp: 'USD 60,322 (PPP 85.8K)',
+    pop: '740 萬｜網民滲透率 96.8%',
+    social: 'YouTube (624萬)、WhatsApp、FB (470萬)、IG (405萬)、Threads (155萬)、LinkedIn (420萬)、小紅書 (約155–170萬)；TikTok 廣告觸達偏低',
+    lang: '繁體中文（港式地道用語）＋英文；切忌直接使用簡體字或內地慣用語',
+    foodReg: 'CFS《第132W章》強制 1+7 營養標籤（無條件強制標示反式脂肪，須雙語同步、法定用語嚴格）',
+    elecReg: '商超通路須具備 GS1 香港 EAN-13 條碼；電子家電須另核機電與電訊認證',
+    incentive: 'BUD 專項基金（25% 配對，一般／電商易上限 HK$80 萬；申請易自 2026/6 升至 HK$15 萬）',
+    costs: { smm: 2300, cpm: 12.2, kol: 1400, fitout: 165 },
+    retail: { tax: 0, retail: 30, tta: 6, dist: 14, logi: 5.2, note: '百佳／惠康參考毛利 20%–40%、帳期 60–90 天；建議先藉 HKTVmall 累積實績。' }
+  },
+  SG: {
+    code: 'SG', name: '新加坡', en: 'Singapore', flag: '🇸🇬',
+    mult: { M1: 1.12, M2: 1.08, M3: 1.15, M4: 1.10 },
+    tax: '9% GST',
+    gdp: 'USD 109,117 (PPP 176.9K)',
+    pop: '590 萬｜都市化 100%・網民 98.4%',
+    social: 'YouTube (93%)、TikTok (380萬，增速為FB 2倍)、FB (380萬)、IG (58.4%)、WhatsApp、小紅書（華語圈）',
+    lang: '英文為主導，華／馬來／淡米爾多元並存；重視實證數據與合規透明',
+    foodReg: 'SFA 強制英文標籤（原產地、當地進口商）；MUIS 清真屬自願但宣稱即嚴管（成品酒精上限 0.1%）',
+    elecReg: 'SAFETY Mark 受管制家用電器、電子與燃氣具強制貼標',
+    incentive: 'EnterpriseSG EDGE Grant（2026 年 9 月整合 EDG/PSG/MRA，涵蓋品牌戰略資助）',
+    costs: { smm: 2350, cpm: 12.5, kol: 1100, fitout: 148 },
+    retail: { tax: 8.3, retail: 32, tta: 7, dist: 14, logi: 5.7, note: 'FairPrice／Cold Storage 12 週至 6 個月動銷覆檢，未達標清退；宜先測 FairPrice Online / RedMart。' }
+  },
+  MY: {
+    code: 'MY', name: '馬來西亞', en: 'Malaysia', flag: '🇲🇾',
+    mult: { M1: 0.88, M2: 0.93, M3: 0.83, M4: 0.80 },
+    tax: '8% SST / 數字服務稅',
+    gdp: 'USD 15,980 (PPP 47.5K)',
+    pop: '3,610 萬｜網民 3,540 萬 (98.0%)',
+    social: 'TikTok (86.8%)、YouTube (66.7%)、FB (65.0%)、IG (45.5%)、WhatsApp 與小紅書（華人圈層）',
+    lang: '英文＋馬來語（BM）＋中文三軌並行；嚴守清真規範與非豬肉／酒精標示',
+    foodReg: 'Food Reg. 1985 須馬來語或英文，含豬／酒須 6pt 粗體大寫聲明；JAKIM 清真（顧問費 RM5K–25K）；美妝 NPRA (RM50/SKU)',
+    elecReg: 'SIRIM QAS / MCMC 強制認證（樣測 RM1.5K–2.5K+，3–5 週）',
+    incentive: '柔新特區 JS-SEZ（企業稅低至 5% 達 15 年、100% ITA）；MIDA 先鋒地位免稅 5–10 年',
+    costs: { smm: 1010, cpm: 4.5, kol: 240, fitout: 80 },
+    retail: { tax: 7.4, retail: 30, tta: 8, dist: 15, logi: 6.0, note: '廣告費與電商佣金另加 8% 數字服務稅；首單經銷試銷落地貨值通常為 RM30K–80K。' }
+  },
+  TH: {
+    code: 'TH', name: '泰國', en: 'Thailand', flag: '🇹🇭',
+    mult: { M1: 0.93, M2: 0.98, M3: 0.88, M4: 0.85 },
+    tax: '7% VAT',
+    gdp: 'USD 8,370 (PPP 27.7K)',
+    pop: '7,160 萬｜網民 6,780 萬 (94.7%)',
+    social: 'LINE 5,600 萬活躍用戶（必做私域）、TikTok (5,660萬觸達，佔紅人預算66%)、FB (5,150萬)、YouTube',
+    lang: '全泰語深度本土化（大眾英語普及率偏低）；審美精緻度與情感敘事要求高',
+    foodReg: 'Thai FDA（須泰籍主體持證）：美妝 SKYNET 須備 PIF+CPSR；食品 13 位碼須 GMP/HACCP；廣告須另批 Khor Or 牌照',
+    elecReg: 'TISI 工業標準強制認證（家電、2026 紙質食品接觸材料及太陽能板，12–16 週）',
+    incentive: 'BOI / EEC 優惠（企業稅豁免＋額外 5 年減半、機械及出口原料免稅，BOI 官費 0 THB）',
+    costs: { smm: 1150, cpm: 4.8, kol: 580, fitout: 91 },
+    retail: { tax: 6.5, retail: 35, tta: 11, dist: 10, logi: 4.9, note: '三大集團掌 61% 現代零售，7-Eleven 達 16,284 店（無公開官方價表，毛利低於 50% 極易虧損）。' }
+  },
+  PH: {
+    code: 'PH', name: '菲律賓', en: 'Philippines', flag: '🇵🇭',
+    mult: { M1: 0.88, M2: 0.90, M3: 0.80, M4: 0.75 },
+    tax: '12% VAT',
+    gdp: 'USD 4,360 (PPP 13.6K)',
+    pop: '1.18 億（中位年齡 26.1 歲）｜網民 9,800 萬',
+    social: 'Facebook 絕對主導（9,580 萬觸達，佔社媒官網導流 81%）、Messenger (6,580萬)、TikTok (6,400萬)',
+    lang: '商務用英語，但大眾消費零售必須配備他加祿語（Tagalog / Taglish）以打通終端動銷',
+    foodReg: 'PH FDA（須本地持證進口商）：美妝備案制；加工食品／保健品 CPR 審批常達 90–180 天',
+    elecReg: 'DTI-BPS PS / ICC 強制認證標誌（受管制電器、建材及消費品）',
+    incentive: 'PEZA / CREATE MORE 法案（4–7 年免稅期 ITH ＋ 5% 總收入特別稅 SCIT、機械原料免稅）',
+    costs: { smm: 1050, cpm: 3.5, kol: 195, fitout: 105 },
+    retail: { tax: 10.7, retail: 30, tta: 8, dist: 14, logi: 5.5, note: 'SM／Robinsons 嚴格季度淘汰；實證顯示補齊 Tagalog 插頁與本土 TikTok 紅人可令動銷倍增。' }
+  }
+};
+
+const MODULES = [
+  { id: 'M1', name: '模組一：市場調研與出海戰略', desc: '降低百萬級試錯風險的前置決策保險' },
+  { id: 'M2', name: '模組二：品牌體系建設與設計', desc: '港深雙引擎旗艦壁壘：合規准入＋貨架溢價' },
+  { id: 'M3', name: '模組三：海外線下渠道與市場拓展', desc: '出海 3.0 深度落地與出海 4.0 產能本地化' },
+  { id: 'M4', name: '模組四：海外線上營銷與數字增長', desc: '獨立站＋AI搜尋 GEO＋本土社媒私域雙軌增長' }
+];
+
+const SERVICES = [
+  // M1
+  {
+    id: 'M1-1', mod: 'M1', name: '目標市場調研與進入可行性分析', mode: '項目制', isRecurring: false,
+    prices: { basic: 68000, standard: 148000, custom: 280000 },
+    duration: { basic: '3–4 週', standard: '5–6 週', custom: '8–10 週' },
+    method: '官方統計數據＋當地行業專家／買手深訪＋合規准入檢索＋現金流可行性測算',
+    tiers: {
+      basic: '1 國桌面數據掃描＋法規准入紅線清單＋初步進入路徑建議（30–40 頁報告）',
+      standard: '含 5–8 位當地行業／渠道專家深訪＋主流平台價格帶盤點＋投資回報與現金流測算模型（60–80 頁）',
+      custom: '含 15+ 位 B2B 買手深訪＋線下 20 家商超巡店＋1–2 場焦點小組（或 300 樣本定量問卷）＋12 個月落地路線圖'
+    },
+    kpi: '交付可驗證數據報告、當地合規准入清單、經專家訪談校準之財務測算模型（不含受訪激勵實支）'
+  },
+  {
+    id: 'M1-2', mod: 'M1', name: '行業趨勢與競爭格局分析', mode: '項目制', isRecurring: false,
+    prices: { basic: 48000, standard: 98000, custom: 188000 },
+    duration: { basic: '2–3 週', standard: '4–5 週', custom: '6–8 週' },
+    method: '品類增長週期分析＋頭腰部競品全維度拆解（規格、定價、渠道、社媒聲量與電商負評痛點挖掘）',
+    tiers: {
+      basic: '5 個標竿競品對標矩陣＋核心負評痛點提煉＋細分機會象限圖',
+      standard: '10 個競品（跨國大牌、本土龍頭、中資先行者）全渠道拆解＋評價語義分析＋差異化切入點',
+      custom: '15+ 競品深度拆解＋供應鏈／代理體系逆向分析＋競品廣告創意策略庫＋動態競爭預警框架'
+    },
+    kpi: '完整競品對標資料庫、負評痛點洞察與差異化產品切入建議'
+  },
+  {
+    id: 'M1-3', mod: 'M1', name: '品牌定位與出海戰略規劃', mode: '項目制', isRecurring: false,
+    prices: { basic: 78000, standard: 168000, custom: 320000 },
+    duration: { basic: '3–4 週', standard: '6–8 週', custom: '8–12 週' },
+    method: 'STP 客群細分＋核心價值主張＋出海 3.0/4.0 模式路徑＋產品線架構（引流／利潤／形象款）規劃',
+    tiers: {
+      basic: '1 天高管戰略共創工作坊＋核心畫像（2 組）＋品牌定位屋＋首年關鍵目標',
+      standard: '深度品牌架構與多客群畫像（3–4 組）＋分階段 18 個月出海路線圖＋組織缺口評估',
+      custom: '多國品牌組合架構（出海 4.0 原生品牌孵化）＋3 年財務測算商業計劃書（可銜接融資或政府資助）'
+    },
+    kpi: '品牌戰略規劃書、18–36 個月分階段路線圖與產品定價梯隊架構'
+  },
+  {
+    id: 'M1-4', mod: 'M1', name: '品牌故事本土化與產品定價策略', mode: '項目制', isRecurring: false,
+    prices: { basic: 45000, standard: 88000, custom: 168000 },
+    duration: { basic: '2–3 週', standard: '4–5 週', custom: '6–8 週' },
+    method: '跨文化敘事重構（杜絕中式直譯）＋Van Westendorp 價格敏感度測試＋三線定價法（到岸底線、貨架對標、日薪比率）',
+    tiers: {
+      basic: '中英雙語品牌故事（300–500 字）＋3 句賣點 Slogan＋基於成本與競品的建議零售價帶',
+      standard: '含 1 種當地語種（馬來／泰／菲）母語潤色＋完整到岸成本與各層渠道毛利倒推 Excel 模型',
+      custom: '多語種敘事手冊＋當地 Omnibus 定量價格測試＋跨國防竄貨價格體系'
+    },
+    kpi: '母語級品牌敘事手冊、動態到岸價與渠道毛利倒推模型'
+  },
+  // M2
+  {
+    id: 'M2-1', mod: 'M2', name: '品牌戰略與形象定位（創意轉譯）', mode: '項目制', isRecurring: false,
+    prices: { basic: 58000, standard: 118000, custom: 220000 },
+    duration: { basic: '3–4 週', standard: '5–6 週', custom: '8–10 週' },
+    method: '將商業定位轉譯為品牌原型、視覺情緒板（Moodboard）、品牌語調與海外主視覺創意方向',
+    tiers: {
+      basic: '2 套視覺方向提案＋主視覺創意鎖定＋中英基礎語調指引',
+      standard: '3 套差異化國際創意方向＋形象識別策略書＋目標市場視覺反饋微調',
+      custom: '全維度國際品牌資產策略書＋子系列視覺分層體系＋多國文化形象矩陣'
+    },
+    kpi: '鎖定可指導 VI、包裝與官網落地的視覺創意指南（與 M1-3 聯購享 15% 重疊折讓）'
+  },
+  {
+    id: 'M2-2', mod: 'M2', name: '品牌識別體系設計（MI/BI/VI）', mode: '項目制', isRecurring: false,
+    prices: { basic: 48000, standard: 128000, custom: 268000 },
+    duration: { basic: '3–4 週', standard: '6–8 週', custom: '10–12 週' },
+    method: '理念識別 MI、行為識別 BI、視覺識別 VI（標誌、字體、色彩、輔助圖形、商務與展會應用規範）',
+    tiers: {
+      basic: '2 個標誌概念方向＋基礎 VI 手冊（15–20 頁）＋5 項基礎商務應用',
+      standard: '3 個方向深化＋完整 MI/BI/VI 手冊（50–80 頁，含雙語字體授權指引）＋15 項核心應用',
+      custom: '多語種定製字體規範＋動態品牌識別（Motion Identity）＋30+ 項全觸點應用與資產庫'
+    },
+    kpi: '完整可商用 VI 規範手冊與矢量原檔（不含第三方商用字體授權；尾款結清移交原檔）'
+  },
+  {
+    id: 'M2-3', mod: 'M2', name: '產品與包裝創意設計（外觀＋合規）', mode: '項目制', isRecurring: false,
+    prices: { basic: 42000, standard: 115000, custom: 240000 },
+    duration: { basic: '3–4 週', standard: '6–8 週', custom: '10–14 週' },
+    method: '產品外觀與結構優化（ID/MD）、包裝結構刀模、五地合規標籤排版（CFS 1+7 / MY Food Reg / Thai FDA）、深圳打樣跟色',
+    tiers: {
+      basic: '既有產品主視覺包裝設計（1–3 SKU，含刀模與 1 國合規標籤排版，不含工業結構改動）',
+      standard: '單品外觀 CMF 優化＋創新盒型結構＋4–8 SKU 延展＋2 國合規標籤適配＋深圳印廠實體打樣跟色 1 次',
+      custom: '全新工業外觀與內部結構設計（ID+MD，含開模評審）＋旗艦禮盒＋9–15 SKU 延展＋多國標籤與成本優化'
+    },
+    kpi: '印刷級刀模檔、合規標籤排版確認書與實體打樣確認件（不含開模費與量產印刷費）'
+  },
+  {
+    id: 'M2-4', mod: 'M2', name: '海外本土化與文化適配設計', mode: '項目制', isRecurring: false,
+    prices: { basic: 32000, standard: 68000, custom: 138000 },
+    duration: { basic: '2–3 週', standard: '4–5 週', custom: '6–8 週' },
+    method: '多語種排版重構（泰語上下標行距、馬來語長詞、港式繁體）、宗教節慶視覺禁忌審查與商超合規貼標',
+    tiers: {
+      basic: '既有國內物料／包裝轉譯至 1 國（最多 5 SKU 合規貼標或 1 本 16 頁英文畫冊）',
+      standard: '2 個目標市場多語種視覺重構＋當地審美與宗教禁忌審查＋10 款海外商務及節慶物料',
+      custom: '覆蓋港新馬泰菲 3–5 國全套本土化設計適配＋母語審校＋電商詳情頁與線下促銷分區套件'
+    },
+    kpi: '通過母語審校與宗教合規核查之多語種設計成品檔'
+  },
+  {
+    id: 'M2-5', mod: 'M2', name: '數字化品牌體驗設計（UI/UX＋3D）', mode: '項目制', isRecurring: false,
+    prices: { basic: 55000, standard: 128000, custom: 258000 },
+    duration: { basic: '4–5 週', standard: '6–8 週', custom: '10–12 週' },
+    method: '官網／獨立站 UI/UX 交互原型（Figma）、海外社媒視覺系統、產品 3D 渲染與線上虛擬展廳',
+    tiers: {
+      basic: '展示型官網 5–8 頁響應式 UI 設計＋1 套社媒視覺 KV 模版',
+      standard: '電商獨立站完整購買漏斗 UI/UX（12–15 頁）＋3 大社媒視覺規範＋產品 3D 渲染圖 5 張',
+      custom: '旗艦級品牌設計系統（Design System）＋3D 交互式線上虛擬展廳＋全套動態視覺模版'
+    },
+    kpi: '可直接移交前端工程師開發之 Figma 設計系統與 3D 視覺資產（前端開發見 M4-1）'
+  },
+  {
+    id: 'M2-6', mod: 'M2', name: '終端空間與品牌展示設計（SI 規範）', mode: '項目制', isRecurring: false,
+    prices: { basic: 58000, standard: 138000, custom: 280000 },
+    duration: { basic: '3–4 週', standard: '6–8 週', custom: '8–12 週' },
+    method: '跨區可複製的終端 SI 標準手冊、快閃店（Pop-up）概念、商超陳列貨架／端架道具（POSM）與體驗動線',
+    tiers: {
+      basic: '單一商超專櫃／快閃位（10–20㎡）概念設計＋3D 效果圖 3 張＋基礎陳列道具圖',
+      standard: '標準化終端 SI 識別手冊（適用 30–80㎡ 店型／展廳）＋核心陳列道具結構圖＋體驗動線規劃',
+      custom: '多店型旗艦 SI 系統（旗艦店／標準店／店中店／快閃模組）＋互動裝置設計＋道具量產監造指引'
+    },
+    kpi: '標準化 SI 空間手冊與 POSM 陳列道具圖紙（不含海外單店工程報批與道具量產費）'
+  },
+  // M3
+  {
+    id: 'M3-1', mod: 'M3', name: '海外經銷商與代理商渠道開發', mode: '月費＋佣金', isRecurring: true, defaultUnits: 3, unitLabel: '個月',
+    prices: { basic: 28000, standard: 48000, custom: 78000 },
+    duration: { basic: '最低 3 個月', standard: '最低 3–6 個月', custom: '年度顧問合作' },
+    method: '相鄰品類逆向名單建立＋量化評分卡篩選（<60分淘汰）＋LinkedIn/商會高層觸達＋獨家與試銷合約談判輔導',
+    tiers: {
+      basic: '單國建立 30+ 精準經銷商名單＋首輪觸達與意向篩選（月報覆盤）',
+      standard: '單國深耕開發＋安排 6–10 場合格買手一對一洽談＋試銷條件與防鎖貨條款審核',
+      custom: '多國區域大代理（如 DKSH/SPC 級別）攻堅＋駐地商務陪談＋經銷體系季度營運督導'
+    },
+    kpi: '合格經銷商短名單、已確認買手洽談場次＋另加 5%–10%（科技最高 20%）淨回款階梯佣金'
+  },
+  {
+    id: 'M3-2', mod: 'M3', name: '海外零售渠道與終端網絡建設', mode: '項目＋輔導', isRecurring: false,
+    prices: { basic: 68000, standard: 138000, custom: 260000 },
+    duration: { basic: '3 個月', standard: '4–6 個月', custom: '6–9 個月' },
+    method: '五地現代商超（百佳/FairPrice/7-11/SM）價格毛利體檢＋買手提案包＋經銷合約 5 大防糾紛條款＋動銷覆檢跟進',
+    tiers: {
+      basic: '商超准入毛利測算＋買手標準提案包＋線上超市（HKTVmall / RedMart）冷啟動上架輔導',
+      standard: '1–2 個目標連鎖系統買手對接＋進場費與 TTA 條款談判輔導＋前 3 個月動銷監測預警',
+      custom: '多國現代商超全通路拓展＋本土化促銷動銷聯動規劃＋全國性專賣終端網絡建設'
+    },
+    kpi: '買手選品提報完成率、合約風險條款排查與動銷覆檢達標預警（不含商超上架費與促銷實支）'
+  },
+  {
+    id: 'M3-3', mod: 'M3', name: '海外生產佈局與建廠落地', mode: '分階段項目', isRecurring: false,
+    prices: { basic: 98000, standard: 220000, custom: 450000 },
+    duration: { basic: '4–6 週', standard: '2–3 個月', custom: '4–6 個月' },
+    method: '馬（JS-SEZ/MIDA）、泰（EEC/BOI）、菲（PEZA/CREATE MORE）三國要素成本對標＋園區比價談判＋持牌律所協同申批',
+    tiers: {
+      basic: '階段一：三國建廠選址、地價人工與稅收優惠（5% 稅率／BOI／PEZA）財務可行性比較報告',
+      standard: '含階段一＋實地園區考察統籌＋3 家工業園租購比價與條款談判',
+      custom: '全程總控：協同當地持牌律所推進 MIDA/BOI/PEZA 優惠審批、環評介面與廠房交付落地'
+    },
+    kpi: '選址財務模型、3 家園區比價書與優惠資格申報進度看板（不含政府官費、律所費與差旅）'
+  },
+  {
+    id: 'M3-4', mod: 'M3', name: '國際展會策劃與參展執行', mode: '項目＋代採', isRecurring: false,
+    prices: { basic: 45000, standard: 98000, custom: 198000 },
+    duration: { basic: '提前 3 個月', standard: '提前 3–4 個月', custom: '提前 4–6 個月' },
+    method: '展會精選與排期規劃（HKTDC / Sands / MITEC / THAIFEX / SMX）＋展台創意設計＋展前買家預約＋展後線索轉化',
+    tiers: {
+      basic: '標準展位（9–18㎡）視覺美陳設計＋參展物料清單＋展前買家邀約模板',
+      standard: '特裝展台創意設計＋展商報批協同＋展前 15–20 組目標買家預約＋展後 30 日線索跟進 SOP',
+      custom: '大型旗艦特裝總包策展＋現場雙語接待與媒體發佈統籌＋全鏈路轉化覆盤（可配合申請香港 Easy BUD）'
+    },
+    kpi: '展台按期合規驗收、預約買家到訪率與展後有效線索分類歸檔（不含展位租金、搭建工程與 ATA 押金）'
+  },
+  {
+    id: 'M3-5', mod: 'M3', name: '海外展廳、門店及商業空間落地', mode: '按面積／造價', isRecurring: false,
+    prices: { basic: 78000, standard: 168000, custom: 350000 },
+    duration: { basic: '4–6 週', standard: '8–12 週', custom: '12–16 週' },
+    method: '針對海外已承租單店／展廳之深化施工圖、MEP 機電協同、承建商審價比選與當地物業／消防報批介面監理',
+    tiers: {
+      basic: '50㎡ 以內輕量展廳／快閃店深化施工圖＋遠端承建商交底與材質審核',
+      standard: '50–150㎡ 標準門店全套深化圖＋當地 3 家工程承建商審價比選＋關鍵節點驗收監理',
+      custom: '逾 150㎡（1,500 sqft）旗艦商業空間全案設計監理（或按總工程款 8%–15% 計費）'
+    },
+    kpi: '深化施工圖通過物業審核、承建商預算偏差控制與竣工驗收清單（不含硬裝工程款與簽證費）'
+  },
+  // M4
+  {
+    id: 'M4-1', mod: 'M4', name: '獨立站搭建與 SEO/GEO 優化', mode: '項目＋月費', isRecurring: false,
+    prices: { basic: 48000, standard: 118000, custom: 248000 },
+    duration: { basic: '4–5 週', standard: '6–8 週', custom: '10–14 週' },
+    method: 'Shopify / WordPress 跨境建站＋本地支付（PayNow/FPX/PromptPay/Stripe）＋GA4/CAPI 追蹤＋AI 搜尋（GEO）優化',
+    tiers: {
+      basic: '主題建站（≤30 SKU）＋本地支付接入＋基礎技術 SEO 與 Schema 結構化標記',
+      standard: '客製頁建站（≤100 SKU 雙語）＋ERP/物流接口＋GA4/GTM/CAPI＋首期 SEO+GEO（8 篇 AI 引文優化文章；後續月費 HK$12K–25K）',
+      custom: '多國多幣種 Shopify Plus／全端開發＋CRM 整合＋多引擎 GEO（ChatGPT/DeepSeek/Perplexity/Gemini）持續監測矩陣'
+    },
+    kpi: 'Core Web Vitals 達標、索引覆蓋率、目標長尾詞排名進度與多 AI 引擎品牌引文能見度'
+  },
+  {
+    id: 'M4-2', mod: 'M4', name: '海外社媒矩陣搭建與內容運營', mode: '固定月費', isRecurring: true, defaultUnits: 3, unitLabel: '個月',
+    prices: { basic: 16000, standard: 32000, custom: 62000 },
+    duration: { basic: '最低 3 個月', standard: '最低 3 個月', custom: '6–12 個月' },
+    method: '按五地平台霸主差異化佈局（HK: IG+小紅書／TH: TikTok+LINE OA／PH: FB+TikTok／MY: 三語），母語創意＋社群互動',
+    tiers: {
+      basic: '1 個主平台（單語）＋每月 8–10 篇圖文／輕剪輯＋排程發佈與月報（不含實地外拍）',
+      standard: '2 個核心平台＋每月 14–18 篇（含 4–6 條短視頻後製）＋日常社群回覆與競品月報',
+      custom: '3–4 個全矩陣平台（多語種）＋每月 24–30 篇（含 8–12 條原創腳本／外拍統籌）＋雙週覆盤＋輿情預案'
+    },
+    kpi: '準時發佈率 100%、平均互動率（ER）、主頁導流點擊數與短視頻完播率（未用篇數不跨季結轉）'
+  },
+  {
+    id: 'M4-3', mod: 'M4', name: '海外數字廣告投放與優化', mode: '保底／抽成', isRecurring: true, defaultUnits: 3, unitLabel: '個月',
+    prices: { basic: 12000, standard: 24000, custom: 45000 },
+    duration: { basic: '最低 3 個月', standard: '最低 3 個月', custom: '持續優化' },
+    method: '按國獨立分帳防廉價地區搶量＋強制部署 CAPI/Events API 服務器端追蹤＋TikTok 拉新與 Meta/Google 再營銷協同',
+    tiers: {
+      basic: '單平台（Meta/Google/TikTok）開戶與像素安裝＋月管預算 ≤HK$50K＋雙週優化與月報',
+      standard: '跨平台協同＋服務器端追蹤＋每月 3–4 組素材迭代（保底月費或消耗 15%–18% 取高者）',
+      custom: '全漏斗投放（站內電商＋搜尋＋社媒）＋動態商品目錄 DPA＋每週 ROI 歸因分析與自動化看板'
+    },
+    kpi: '事件匹配品質達標、CTR 與 CPL/CPA 趨勢優化、A/B 創意分組結論（嚴格不含媒體廣告費實支）'
+  },
+  {
+    id: 'M4-4', mod: 'M4', name: 'KOL/KOC 合作與紅人營銷', mode: '月費／波次', isRecurring: true, defaultUnits: 1, unitLabel: '波次/月',
+    prices: { basic: 18000, standard: 38000, custom: 78000 },
+    duration: { basic: '單波 4–6 週', standard: '單波 6–8 週', custom: '季度生態合作' },
+    method: '防刷粉核驗＋多樣化 Micro/KOC 矩陣（應對大網紅信任度下滑）＋Spark Ads 白名單授權談判＋UTM 專屬碼歸因',
+    tiers: {
+      basic: '單波輕量測款：篩選執行 8–12 位 Nano/KOC（Brief 撰寫、寄樣協調與結案報告）',
+      standard: '整合發佈波次：1–2 位中腰部 KOL＋15–25 位 Micro/KOC＋30–60 天 Spark Ads 白名單談判與歸因追蹤',
+      custom: '季度創作者生態（長期品牌大使＋TikTok Shop 聯盟 5%–15% 分佣＋直播帶貨統籌＋付費素材放大）'
+    },
+    kpi: '實際自然播放量、CPV/CPM、單次互動成本 CPE 與 UTM 轉化數據（另加紅人實付費 15% 管理費）'
+  },
+  {
+    id: 'M4-5', mod: 'M4', name: '流量轉化與用戶增長優化（CRO+CRM）', mode: '項目／月費', isRecurring: false,
+    prices: { basic: 28000, standard: 58000, custom: 118000 },
+    duration: { basic: '3–4 週', standard: '最低 3 個月', custom: '季度持續增長' },
+    method: '依網站流量門檻分級：低流量先做 UX 修復與私域自動化（WhatsApp/LINE OA/Messenger/Klaviyo），月訪客 ≥4萬方啟統計 A/B 實驗',
+    tiers: {
+      basic: '單次全站轉化診斷（熱力圖分析、結帳漏斗排查、30 項優先級 UX 修復清單）',
+      standard: '月度 CRO 優化＋私域 CRM 自動化（WhatsApp／LINE OA／Messenger ＋ 棄購挽回流）',
+      custom: '高流量站點統計顯著性 A/B 實驗（每月 4–6 組）＋會員復購體系＋LTV/CAC 數據儀表板'
+    },
+    kpi: '結帳頁流失率降幅、加購轉化率提升、棄購挽回率與首 90 天復購率（不含 SaaS 工具月費）'
+  }
+];
+
+const SOP_GATES = [
+  { gate: '關口 1・啟動前', text: '建立獨立專案檔案，明確目標、範圍、交付清單、排除事項與雙方唯一簽字決策人' },
+  { gate: '關口 1・啟動前', text: '簽署《項目啟動確認書》並核實首期 40% 服務費及第三方預付款已到帳' },
+  { gate: '關口 2・執行中', text: '執行雙週進度覆盤會，更新風險與問題清單，嚴控需求蔓延（超範圍必簽變更單）' },
+  { gate: '關口 2・執行中', text: '對當地合作夥伴／外包執行方（合規、搭建、紅人）實施中心專案經理二次質檢與升級管控' },
+  { gate: '關口 3・交付前', text: '所有對外交付物通過「策略邏輯＋視覺設計＋母語校對＋當地合規」四重內部審核' },
+  { gate: '關口 3・交付前', text: '核對修改輪次紀錄，確認成果完全符合合約驗收標準後正式提交客戶' },
+  { gate: '關口 4・結項後', text: '於交付後 5–7 個工作日內取得客戶書面驗收單，結清 20% 尾款後方移交可編輯原檔' },
+  { gate: '關口 4・結項後', text: '完成項目滿意度回訪、案例數據沉澱至 RTB 資料庫，評估續約或下一階段跨國複製' }
+];
+
+// ======================== STATE ========================
+let state = {
+  selectedMarkets: ['HK'],
+  activeIntelMarket: 'HK',
+  activePackage: null,
+  services: {}, // id -> { checked, tier, units }
+  sopChecked: {}
+};
+
+SERVICES.forEach(s => {
+  state.services[s.id] = { checked: false, tier: 'standard', units: s.isRecurring ? (s.defaultUnits || 3) : 1 };
+});
+
+// ======================== FORMATTING ========================
+function fmt(hkdVal, cur = currentCurrency) {
+  const fx = FX[cur];
+  const v = Math.round(hkdVal * fx.rate);
+  return fx.symbol + v.toLocaleString('en-US');
+}
+
+function setCurrency(cur) {
+  currentCurrency = cur;
+  document.querySelectorAll('.currency-switch button').forEach(b => {
+    b.classList.toggle('active', b.dataset.cur === cur);
+  });
+  document.getElementById('sum-cur-badge').textContent = cur;
+  renderAll();
+}
+
+function switchTab(tabId) {
+  document.querySelectorAll('.nav-tab').forEach(t => t.classList.toggle('active', t.dataset.tab === tabId));
+  document.querySelectorAll('.tab-panel').forEach(p => p.classList.toggle('active', p.id === 'tab-' + tabId));
+  if (tabId === 'proposal') renderProposal();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function showToast(msg) {
+  const el = document.getElementById('toast');
+  el.textContent = msg;
+  el.classList.add('show');
+  setTimeout(() => el.classList.remove('show'), 2600);
+}
+
+// ======================== MULTI-MARKET COEFFICIENT ========================
+function getModuleMarketFactor(modId) {
+  const ms = state.selectedMarkets.length ? state.selectedMarkets : ['HK'];
+  // Sort selected markets by their module multiplier descending so primary market carries 100% of its regional factor
+  const mults = ms.map(code => MARKETS[code].mult[modId]).sort((a, b) => b - a);
+  let totalFactor = mults[0];
+  for (let i = 1; i < mults.length; i++) {
+    if (modId === 'M1' || modId === 'M2') {
+      // M1 & M2: 2nd market +55%, 3rd+ +45%
+      totalFactor += mults[i] * (i === 1 ? 0.55 : 0.45);
+    } else {
+      // M3 & M4: 2nd+ market +80% (dedicated local execution)
+      totalFactor += mults[i] * 0.80;
+    }
+  }
+  return totalFactor;
+}
+
+function getServicePriceHKD(svc) {
+  const st = state.services[svc.id];
+  const base = svc.prices[st.tier] * (svc.isRecurring ? st.units : 1);
+  const factor = getModuleMarketFactor(svc.mod);
+  return Math.round(base * factor / 100) * 100;
+}
+
+// ======================== PACKAGES ========================
+function clearAllServices() {
+  state.activePackage = null;
+  SERVICES.forEach(s => {
+    state.services[s.id].checked = false;
+    state.services[s.id].tier = 'standard';
+    state.services[s.id].units = s.isRecurring ? (s.defaultUnits || 3) : 1;
+  });
+  document.getElementById('cfg-discount').value = 0;
+  document.querySelectorAll('.pkg-card').forEach(c => c.classList.remove('active'));
+  renderServicesUI();
+  recalc();
+}
+
+function loadPackage(code) {
+  clearAllServices();
+  state.activePackage = code;
+  document.getElementById('pkg-' + code).classList.add('active');
+  if (code === 'A') {
+    const picks = [
+      ['M1-1','standard',1], ['M1-3','basic',1], ['M2-2','standard',1],
+      ['M2-3','standard',1], ['M3-1','standard',3], ['M3-4','basic',1], ['M4-1','basic',1]
+    ];
+    picks.forEach(([id, tier, u]) => { state.services[id] = { checked: true, tier, units: u }; });
+    document.getElementById('cfg-discount').value = 15;
+    document.getElementById('pt-expo').value = 60000;
+    document.getElementById('pt-cert').value = 40000;
+    document.getElementById('pt-ads').value = 0;
+    document.getElementById('pt-kol').value = 0;
+  } else if (code === 'B') {
+    const picks = [
+      ['M1-1','basic',1], ['M1-4','standard',1], ['M2-4','standard',1], ['M2-5','standard',1],
+      ['M4-1','standard',1], ['M4-2','standard',3], ['M4-3','standard',3], ['M4-4','standard',1], ['M3-2','basic',1]
+    ];
+    picks.forEach(([id, tier, u]) => { state.services[id] = { checked: true, tier, units: u }; });
+    document.getElementById('cfg-discount').value = 15;
+    document.getElementById('pt-ads').value = 90000;
+    document.getElementById('pt-kol').value = 80000;
+    document.getElementById('pt-expo').value = 0;
+    document.getElementById('pt-cert').value = 0;
+  } else if (code === 'C') {
+    const picks = [
+      ['M1-1','basic',1], ['M1-4','basic',1], ['M2-4','basic',1], ['M4-2','basic',2], ['M4-3','basic',2]
+    ];
+    picks.forEach(([id, tier, u]) => { state.services[id] = { checked: true, tier, units: u }; });
+    document.getElementById('cfg-discount').value = 12;
+    document.getElementById('pt-ads').value = 30000;
+    document.getElementById('pt-kol').value = 0;
+    document.getElementById('pt-expo').value = 0;
+    document.getElementById('pt-cert').value = 0;
+  }
+  renderServicesUI();
+  recalc();
+  showToast('已載入方案 ' + code + ' 並同步建議第三方預算');
+}
+
+// ======================== DIAGNOSTIC ENGINE ========================
+function computeDiagnostic() {
+  const stage = document.getElementById('d-stage').value;
+  const mkt = document.getElementById('d-market').value;
+  const margin = document.getElementById('d-margin').value;
+  const budget = document.getElementById('d-budget').value;
+  const bud = document.getElementById('d-bud').value;
+  const rush = document.getElementById('d-rush').value;
+  const traffic = document.getElementById('d-traffic').value;
+
+  let pkg = 'B';
+  let title = '方案 B：消費／硬科技品牌全渠道出海包（6 個月）';
+  let extras = [];
+  let warnings = [];
+
+  if (stage === 'mvp' || budget === 'low') {
+    pkg = 'C';
+    title = '方案 C：輕量化出海市場驗證 MVP 包（60–90 天）';
+  } else if (stage === 'factory') {
+    pkg = 'A';
+    title = '方案 A：製造工廠品牌化轉型 3.0 旗艦包（6 個月）';
+  } else if (stage === 'plant') {
+    pkg = 'A';
+    title = '方案 A 基礎上疊加 M3-3《海外生產佈局與建廠落地》專項';
+    extras.push('M3-3');
+  }
+
+  if (margin === 'danger') {
+    warnings.push('⚠️ 客戶出廠價佔比逾 45%，毛利空間嚴重不足，建議在提案中強烈勸阻進駐泰／馬／菲現代商超，改以獨立站或高毛利專線起步。');
+  }
+  if (traffic === 'low') {
+    warnings.push('ℹ️ 客戶暫無高流量獨立站基座，切勿強推 A/B 測試型 CRO 月費，應優先落地建站與冷啟動引流。');
+  }
+  if (bud === 'yes') {
+    warnings.push('💡 客戶具香港公司主體，可啟動「BUD 專項基金 25% 配對試算」，將實際現金淨投入壓低四分之一（緊記申請前切勿提前簽約付款）。');
+  }
+  if (rush === 'rush') {
+    warnings.push('⏱️ 客戶工期緊迫，建議於計算器勾選 +20% 急件加急費，並寫明因第三方審批（如菲 FDA 90–180 天）延誤不屬貴方違約。');
+  }
+
+  const marketsArr = mkt.includes('_') ? mkt.split('_') : [mkt];
+  return { pkg, title, extras, warnings, marketsArr, bud: bud === 'yes', rush: rush === 'rush' };
+}
+
+function updateDiagnosticResult() {
+  const r = computeDiagnostic();
+  const mNames = r.marketsArr.map(c => MARKETS[c].flag + MARKETS[c].name).join(' ＋ ');
+  document.getElementById('diag-output').innerHTML = `
+    <div style="font-weight:700;font-size:0.95rem;margin-bottom:6px;">🎯 系統診斷建議：${r.title}</div>
+    <div style="font-size:0.84rem;margin-bottom:6px;">建議目標市場：<strong>${mNames}</strong></div>
+    ${r.warnings.map(w => `<div style="font-size:0.82rem;margin-top:4px;">${w}</div>`).join('')}
+  `;
+}
+
+function applyDiagnosticRecommendation() {
+  const r = computeDiagnostic();
+  state.selectedMarkets = r.marketsArr;
+  loadPackage(r.pkg);
+  r.extras.forEach(id => { state.services[id].checked = true; state.services[id].tier = 'standard'; });
+  document.getElementById('cfg-bud').checked = r.bud;
+  document.getElementById('cfg-rush').checked = r.rush;
+  renderMarketSelector();
+  renderServicesUI();
+  recalc();
+  switchTab('calculator');
+  showToast('已根據售前診斷自動配置市場、服務與 BUD 試算');
+}
+
+// ======================== RENDER MARKET SELECTOR ========================
+function toggleMarket(code) {
+  const idx = state.selectedMarkets.indexOf(code);
+  if (idx >= 0) {
+    if (state.selectedMarkets.length === 1) {
+      showToast('至少須保留 1 個目標市場');
+      return;
+    }
+    state.selectedMarkets.splice(idx, 1);
+  } else {
+    state.selectedMarkets.push(code);
+  }
+  renderMarketSelector();
+  renderServicesUI();
+  recalc();
+}
+
+function renderMarketSelector() {
+  const el = document.getElementById('market-selector');
+  el.innerHTML = Object.values(MARKETS).map(m => {
+    const sel = state.selectedMarkets.includes(m.code);
+    return `
+      <button type="button" class="market-pill ${sel ? 'selected' : ''}" onclick="toggleMarket('${m.code}')">
+        <div class="m-name"><span>${m.flag} ${m.name}</span><span>${sel ? '✓' : '+'}</span></div>
+        <div class="m-meta">調研 ${m.mult.M1.toFixed(2)}×｜運營 ${m.mult.M4.toFixed(2)}×</div>
+        <div class="m-meta">${m.tax}</div>
+      </button>
+    `;
+  }).join('');
+
+  const n = state.selectedMarkets.length;
+  const note = document.getElementById('multi-market-note');
+  if (n === 1) {
+    const m = MARKETS[state.selectedMarkets[0]];
+    note.textContent = `單一市場：${m.name}（分模組係數 M1:${m.mult.M1}× / M2:${m.mult.M2}× / M3:${m.mult.M3}× / M4:${m.mult.M4}×）`;
+  } else {
+    note.textContent = `多市場聯動（${n} 國）：M1/M2 次國 +55%、三國起 +45%；M3/M4 次國起 +80%`;
+  }
+}
+
+// ======================== RENDER SERVICES IN CALCULATOR ========================
+function renderServicesUI() {
+  const container = document.getElementById('services-container');
+  container.innerHTML = MODULES.map(mod => {
+    const modServices = SERVICES.filter(s => s.mod === mod.id);
+    const factor = getModuleMarketFactor(mod.id);
+    const rows = modServices.map(s => {
+      const st = state.services[s.id];
+      const priceHKD = getServicePriceHKD(s);
+      return `
+        <div class="service-row ${st.checked ? 'checked' : ''}">
+          <div>
+            <input type="checkbox" ${st.checked ? 'checked' : ''} onchange="toggleService('${s.id}', this.checked)" style="width:18px;height:18px;cursor:pointer;">
+          </div>
+          <div>
+            <div class="svc-name"><span class="tag tag-navy" style="margin-right:5px;">${s.id}</span>${s.name}</div>
+            <div class="svc-sub">${s.mode}｜工期：${s.duration[st.tier]}</div>
+          </div>
+          <div>
+            <div class="tier-btns">
+              <button type="button" class="${st.tier==='basic'?'active':''}" onclick="setTier('${s.id}','basic')">基礎</button>
+              <button type="button" class="${st.tier==='standard'?'active':''}" onclick="setTier('${s.id}','standard')">標準</button>
+              <button type="button" class="${st.tier==='custom'?'active':''}" onclick="setTier('${s.id}','custom')">定制</button>
+            </div>
+          </div>
+          <div>
+            ${s.isRecurring ? `
+              <div style="display:flex;align-items:center;gap:4px;">
+                <input type="number" min="1" max="12" value="${st.units}" style="width:52px;padding:4px 6px;" onchange="setUnits('${s.id}', this.value)">
+                <span class="svc-sub">${s.unitLabel}</span>
+              </div>
+            ` : `<span class="svc-sub">單次項目</span>`}
+          </div>
+          <div class="price-cell">${fmt(priceHKD)}</div>
+        </div>
+      `;
+    }).join('');
+    return `
+      <div class="module-block">
+        <div class="module-header">
+          <span>${mod.name}</span>
+          <span style="font-size:0.78rem;font-weight:500;color:#FDE68A;">區域綜合係數 ${factor.toFixed(2)}×</span>
+        </div>
+        <div class="service-list">${rows}</div>
+      </div>
+    `;
+  }).join('');
+
+  // Update package displayed prices in current currency
+  document.querySelectorAll('[data-pkg-price]').forEach(el => {
+    const base = Number(el.dataset.pkgPrice);
+    el.textContent = fmt(base);
+  });
+}
+
+function toggleService(id, checked) {
+  state.services[id].checked = checked;
+  state.activePackage = null;
+  document.querySelectorAll('.pkg-card').forEach(c => c.classList.remove('active'));
+  renderServicesUI();
+  recalc();
+}
+function setTier(id, tier) {
+  state.services[id].tier = tier;
+  if (!state.services[id].checked) state.services[id].checked = true;
+  renderServicesUI();
+  recalc();
+}
+function setUnits(id, val) {
+  state.services[id].units = Math.max(1, Math.min(12, parseInt(val) || 1));
+  renderServicesUI();
+  recalc();
+}
+
+// ======================== RECALCULATE QUOTE ========================
+function getQuoteCalculation() {
+  const selectedList = SERVICES.filter(s => state.services[s.id].checked);
+  let rawHKD = 0;
+  selectedList.forEach(s => { rawHKD += getServicePriceHKD(s); });
+
+  // Overlap check: M1-3 & M2-1
+  const hasOverlap = state.services['M1-3'].checked && state.services['M2-1'].checked;
+  const overlapDeductHKD = hasOverlap ? Math.round(getServicePriceHKD(SERVICES.find(s => s.id === 'M2-1')) * 0.15) : 0;
+
+  const afterOverlap = rawHKD - overlapDeductHKD;
+  const discPct = Math.max(0, Math.min(25, Number(document.getElementById('cfg-discount').value) || 0));
+  const discHKD = Math.round(afterOverlap * (discPct / 100));
+  const afterDisc = afterOverlap - discHKD;
+
+  const isRush = document.getElementById('cfg-rush').checked;
+  const rushHKD = isRush ? Math.round(afterDisc * 0.20) : 0;
+  const subtotal = afterDisc + rushHKD;
+
+  const entity = document.getElementById('cfg-entity').value;
+  const vatHKD = entity === 'sz' ? Math.round(subtotal * 0.06) : 0;
+  const netServiceHKD = subtotal + vatHKD;
+
+  // Pass-through
+  const ptAds = Math.max(0, Number(document.getElementById('pt-ads').value) || 0);
+  const ptKol = Math.max(0, Number(document.getElementById('pt-kol').value) || 0);
+  const ptExpo = Math.max(0, Number(document.getElementById('pt-expo').value) || 0);
+  const ptCert = Math.max(0, Number(document.getElementById('pt-cert').value) || 0);
+  const ptBaseHKD = ptAds + ptKol + ptExpo + ptCert;
+  const ptFeeHKD = Math.round(ptAds * 0.15 + ptKol * 0.15 + ptExpo * 0.15 + ptCert * 0.18);
+  const grandTotalHKD = netServiceHKD + ptBaseHKD + ptFeeHKD;
+
+  // BUD (HK 2026 rules: 25% matching up to HK$800,000 per project)
+  const useBud = document.getElementById('cfg-bud').checked;
+  const budGrantHKD = useBud ? Math.min(800000, Math.round(netServiceHKD * 0.25)) : 0;
+  const budNetHKD = netServiceHKD - budGrantHKD;
+
+  return {
+    selectedList, rawHKD, hasOverlap, overlapDeductHKD, discPct, discHKD,
+    isRush, rushHKD, entity, vatHKD, netServiceHKD,
+    ptBaseHKD, ptFeeHKD, grandTotalHKD, useBud, budGrantHKD, budNetHKD
+  };
+}
+
+function recalc() {
+  const q = getQuoteCalculation();
+
+  document.getElementById('top-count').textContent = q.selectedList.length;
+  document.getElementById('top-total').textContent = fmt(q.netServiceHKD);
+
+  document.getElementById('sum-markets-tags').innerHTML = state.selectedMarkets.map(c =>
+    `<span class="tag tag-blue">${MARKETS[c].flag} ${MARKETS[c].name}</span>`
+  ).join('');
+
+  document.getElementById('overlap-alert').style.display = q.hasOverlap ? 'block' : 'none';
+  document.getElementById('row-overlap').style.display = q.hasOverlap ? 'flex' : 'none';
+  document.getElementById('sum-overlap').textContent = '-' + fmt(q.overlapDeductHKD);
+
+  document.getElementById('sum-raw').textContent = fmt(q.rawHKD);
+  document.getElementById('sum-discount').textContent = '-' + fmt(q.discHKD);
+  document.getElementById('sum-rush').textContent = '+' + fmt(q.rushHKD);
+
+  document.getElementById('row-vat').style.display = q.vatHKD > 0 ? 'flex' : 'none';
+  document.getElementById('sum-vat').textContent = '+' + fmt(q.vatHKD);
+
+  document.getElementById('sum-net').textContent = fmt(q.netServiceHKD);
+  document.getElementById('sum-fx-equiv').textContent =
+    `折合 ${fmt(q.netServiceHKD, 'HKD')} ｜ ${fmt(q.netServiceHKD, 'USD')} ｜ ${fmt(q.netServiceHKD, 'CNY')}`;
+
+  document.getElementById('pay-1').textContent = fmt(q.netServiceHKD * 0.4);
+  document.getElementById('pay-2').textContent = fmt(q.netServiceHKD * 0.4);
+  document.getElementById('pay-3').textContent = fmt(q.netServiceHKD * 0.2);
+
+  const ptBox = document.getElementById('sum-pt-box');
+  ptBox.style.display = q.ptBaseHKD > 0 ? 'block' : 'none';
+  document.getElementById('sum-pt-base').textContent = fmt(q.ptBaseHKD);
+  document.getElementById('sum-pt-fee').textContent = fmt(q.ptFeeHKD);
+  document.getElementById('sum-grand').textContent = fmt(q.grandTotalHKD);
+
+  const budDetail = document.getElementById('bud-detail');
+  budDetail.style.display = q.useBud ? 'block' : 'none';
+  if (q.useBud) {
+    document.getElementById('bud-grant').textContent = '-' + fmt(q.budGrantHKD);
+    document.getElementById('bud-init').textContent = fmt(q.budGrantHKD * 0.2);
+    document.getElementById('bud-final').textContent = fmt(q.budGrantHKD * 0.8);
+    document.getElementById('bud-net').textContent = fmt(q.budNetHKD);
+    let rule = '📌 採購合規提示：申請表遞交前切勿簽約或付款。';
+    if (q.netServiceHKD > 300000) {
+      rule += ' 單項採購逾 HK$300,000 至 HK$1,350,000 須取得至少 5 份書面報價備查。';
+    } else if (q.netServiceHKD > 50000) {
+      rule += ' 單項採購逾 HK$50,000 至 HK$300,000 須取得至少 3 份書面報價備查。';
+    } else {
+      rule += ' 申請易 Easy BUD 上限已升至 HK$15 萬，一般項目審批約 30–60 工作日。';
+    }
+    document.getElementById('bud-procurement-rule').textContent = rule;
+  }
+}
+
+// ======================== TAB 3: MARKETS INTEL & CHARTS ========================
+function selectIntelMarket(code) {
+  state.activeIntelMarket = code;
+  renderIntelMarkets();
+}
+
+function renderIntelMarkets() {
+  const tabs = document.getElementById('intel-market-tabs');
+  tabs.innerHTML = Object.values(MARKETS).map(m => `
+    <button type="button" class="market-pill ${state.activeIntelMarket===m.code ? 'selected' : ''}" onclick="selectIntelMarket('${m.code}')">
+      <div class="m-name"><span>${m.flag} ${m.name}</span><span class="tag tag-navy">${m.code}</span></div>
+      <div class="m-meta">${m.gdp}</div>
+    </button>
+  `).join('');
+
+  const m = MARKETS[state.activeIntelMarket];
+  document.getElementById('intel-market-detail').innerHTML = `
+    <div class="grid-3" style="margin-top:10px;">
+      <div class="diag-item">
+        <div class="diag-q">📊 經濟與數字基座</div>
+        <div style="font-size:0.84rem;"><strong>人均 GDP：</strong>${m.gdp}</div>
+        <div style="font-size:0.84rem;margin-top:4px;"><strong>人口網民：</strong>${m.pop}</div>
+        <div style="font-size:0.84rem;margin-top:4px;"><strong>主要稅負：</strong>${m.tax}</div>
+      </div>
+      <div class="diag-item">
+        <div class="diag-q">📱 社媒霸主與語言紅線</div>
+        <div style="font-size:0.84rem;"><strong>核心平台：</strong>${m.social}</div>
+        <div style="font-size:0.84rem;margin-top:6px;"><strong>語言文化：</strong>${m.lang}</div>
+      </div>
+      <div class="diag-item">
+        <div class="diag-q">🛡️ 強制合規與政府資助</div>
+        <div style="font-size:0.83rem;"><strong>食品美妝：</strong>${m.foodReg}</div>
+        <div style="font-size:0.83rem;margin-top:5px;"><strong>電子工業：</strong>${m.elecReg}</div>
+        <div style="font-size:0.83rem;margin-top:5px;color:var(--success);"><strong>資助／稅惠：</strong>${m.incentive}</div>
+      </div>
+    </div>
+  `;
+}
+
+function renderCostChart() {
+  const metric = document.getElementById('chart-metric').value;
+  const rows = [
+    { label: '🇭🇰 香港', val: MARKETS.HK.costs[metric], color: '#0F1E36' },
+    { label: '🇸🇬 新加坡', val: MARKETS.SG.costs[metric], color: '#1D4ED8' },
+    { label: '🇹🇭 泰國', val: MARKETS.TH.costs[metric], color: '#B8860B' },
+    { label: '🇲🇾 馬來西亞', val: MARKETS.MY.costs[metric], color: '#0F766E' },
+    { label: '🇵🇭 菲律賓', val: MARKETS.PH.costs[metric], color: '#64748B' }
+  ];
+  if (metric === 'fitout') {
+    rows.push({ label: '🇨🇳 深圳（執行基地）', val: 87, color: '#DC2626' });
+  }
+  const maxVal = Math.max(...rows.map(r => r.val)) * 1.1;
+  const unit = metric === 'cpm' ? 'USD ' : (metric === 'fitout' ? 'USD ' : 'USD ');
+  const suffix = metric === 'fitout' ? '/sqft' : (metric === 'smm' ? '/月' : '');
+
+  document.getElementById('cost-chart-container').innerHTML = rows.map(r => `
+    <div class="bar-group">
+      <div class="bar-label">
+        <span>${r.label}</span>
+        <span>${unit}${r.val.toLocaleString()}${suffix}</span>
+      </div>
+      <div class="bar-track">
+        <div class="bar-fill" style="width:${(r.val / maxVal * 100).toFixed(1)}%;background:${r.color};"></div>
+      </div>
+    </div>
+  `).join('');
+}
+
+function renderTakeRateChart() {
+  const data = [
+    { label: '香港 HKTVmall（超市／美妝類）', low: 12.0, high: 28.0, color: '#0F1E36' },
+    { label: '馬來西亞 Shopee Mall（基礎抽佣＋技術費）', low: 14.0, high: 25.3, color: '#B91C1C' },
+    { label: '泰國 Shopee Mall（基礎抽佣＋技術費）', low: 14.8, high: 21.0, color: '#D97706' },
+    { label: '東南亞 TikTok Shop 聯盟分佣參考', low: 5.0, high: 15.0, color: '#0F766E' }
+  ];
+  document.getElementById('take-rate-chart').innerHTML = data.map(d => `
+    <div class="bar-group">
+      <div class="bar-label">
+        <span>${d.label}</span>
+        <span>${d.low.toFixed(1)}% – ${d.high.toFixed(1)}%</span>
+      </div>
+      <div class="bar-track">
+        <div class="bar-fill" style="width:${(d.high / 32 * 100).toFixed(1)}%;background:${d.color};"></div>
+      </div>
+    </div>
+  `).join('');
+}
+
+function renderMarginSim() {
+  const code = document.getElementById('sim-market').value;
+  const rrp = Math.max(0.5, Number(document.getElementById('sim-rrp').value) || 10);
+  const fob = Math.max(0.1, Number(document.getElementById('sim-fob').value) || 3.5);
+  const r = MARKETS[code].retail;
+  const maxFobPct = +(100 - r.tax - r.retail - r.tta - r.dist - r.logi).toFixed(1);
+  const maxFobUSD = +(rrp * maxFobPct / 100).toFixed(2);
+  const actualFobPct = +(fob / rrp * 100).toFixed(1);
+  const brandNetPct = +(maxFobPct - actualFobPct).toFixed(1);
+  const brandNetUSD = +(maxFobUSD - fob).toFixed(2);
+
+  const segments = [
+    { name: '間接稅', pct: r.tax, color: '#64748B' },
+    { name: '零售商毛利', pct: r.retail, color: '#0F1E36' },
+    { name: 'TTA/促銷', pct: r.tta, color: '#B8860B' },
+    { name: '進口經銷商', pct: r.dist, color: '#1D4ED8' },
+    { name: '頭程與合規', pct: r.logi, color: '#0F766E' },
+    { name: '工廠FOB+品牌淨利空間', pct: maxFobPct, color: brandNetPct >= 8 ? '#15803D' : (brandNetPct >= 0 ? '#D97706' : '#B91C1C') }
+  ];
+
+  document.getElementById('sim-stack-bar').innerHTML = segments.filter(s => s.pct > 0).map(s => `
+    <div class="stack-seg" style="width:${s.pct}%;background:${s.color};" title="${s.name}: ${s.pct}%">
+      ${s.pct >= 7 ? s.pct + '%' : ''}
+    </div>
+  `).join('');
+
+  document.getElementById('sim-legend').innerHTML = segments.map(s => `
+    <div class="legend-item">
+      <span class="legend-dot" style="background:${s.color};"></span>
+      <span>${s.name}：<strong>${s.pct}%</strong></span>
+    </div>
+  `).join('');
+
+  const verdict = document.getElementById('sim-verdict');
+  if (brandNetPct >= 10) {
+    verdict.style.background = 'var(--success-bg)';
+    verdict.style.color = 'var(--success)';
+    verdict.textContent = `✅ 健康（淨餘空間 +${brandNetPct}% / USD ${brandNetUSD}）`;
+  } else if (brandNetPct >= 0) {
+    verdict.style.background = 'var(--warn-bg)';
+    verdict.style.color = 'var(--warn)';
+    verdict.textContent = `⚠️ 偏緊（淨餘空間 +${brandNetPct}%，抗促銷力弱）`;
+  } else {
+    verdict.style.background = 'var(--danger-bg)';
+    verdict.style.color = 'var(--danger)';
+    verdict.textContent = `❌ 虧損預警（超出上限 ${Math.abs(brandNetPct)}%）`;
+  }
+
+  document.getElementById('sim-breakdown-text').innerHTML =
+    `<strong>${MARKETS[code].name}示範倒推：</strong>終端售價 USD ${rrp.toFixed(2)} 時，留給中國工廠出廠價與品牌淨利的合計上限為 <strong>${maxFobPct}%（USD ${maxFobUSD}）</strong>；客戶目前 FOB 佔比 ${actualFobPct}%。${r.note}`;
+}
+
+// ======================== TAB 4: CATALOG ========================
+function renderCatalog() {
+  const q = (document.getElementById('cat-search').value || '').trim().toLowerCase();
+  const modFilter = document.getElementById('cat-filter').value;
+  const list = SERVICES.filter(s => {
+    if (modFilter !== 'ALL' && s.mod !== modFilter) return false;
+    if (!q) return true;
+    return (s.id + s.name + s.method + s.tiers.basic + s.tiers.standard + s.tiers.custom + s.kpi).toLowerCase().includes(q);
+  });
+
+  document.getElementById('catalog-list').innerHTML = list.map((s, idx) => `
+    <div class="accordion-item ${idx === 0 ? 'open' : ''}">
+      <div class="accordion-head" onclick="this.parentElement.classList.toggle('open')">
+        <div>
+          <span class="tag tag-navy" style="margin-right:6px;">${s.id}</span>
+          <span>${s.name}</span>
+          <span class="tag tag-gold" style="margin-left:8px;">${s.mode}</span>
+        </div>
+        <div style="font-size:0.84rem;color:var(--slate);">
+          基準價：${fmt(s.prices.basic)} / <strong>${fmt(s.prices.standard)}</strong> / ${fmt(s.prices.custom)} ${s.isRecurring ? '/' + s.unitLabel : ''} ▾
+        </div>
+      </div>
+      <div class="accordion-body">
+        <div style="margin-bottom:10px;"><strong>核心方法論：</strong>${s.method}</div>
+        <div class="grid-3" style="margin-bottom:10px;">
+          <div class="diag-item">
+            <div class="diag-q">基礎版・${fmt(s.prices.basic)}（${s.duration.basic}）</div>
+            <div style="font-size:0.82rem;">${s.tiers.basic}</div>
+          </div>
+          <div class="diag-item" style="border-color:var(--gold);background:#FFFDF7;">
+            <div class="diag-q">⭐ 標準版・${fmt(s.prices.standard)}（${s.duration.standard}）</div>
+            <div style="font-size:0.82rem;">${s.tiers.standard}</div>
+          </div>
+          <div class="diag-item">
+            <div class="diag-q">定制版・${fmt(s.prices.custom)}（${s.duration.custom}）</div>
+            <div style="font-size:0.82rem;">${s.tiers.custom}</div>
+          </div>
+        </div>
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+          <div class="svc-sub"><strong>合規 KPI 與邊界：</strong>${s.kpi}</div>
+          <button class="btn btn-outline btn-sm" onclick="quickAddFromCatalog('${s.id}')">＋ 加入報價計算器（標準版）</button>
+        </div>
+      </div>
+    </div>
+  `).join('') || '<p class="svc-sub">找不到相符的服務項目。</p>';
+}
+
+function quickAddFromCatalog(id) {
+  state.services[id].checked = true;
+  state.services[id].tier = 'standard';
+  renderServicesUI();
+  recalc();
+  showToast('已將 ' + id + '（標準版）加入報價計算器');
+}
+
+// ======================== TAB 5: SOP CHECKLIST ========================
+function renderSOP() {
+  const el = document.getElementById('sop-checklist');
+  el.innerHTML = SOP_GATES.map((g, i) => `
+    <label style="display:flex;align-items:flex-start;gap:10px;padding:9px 10px;border-bottom:1px solid #F1F5F9;cursor:pointer;font-size:0.84rem;">
+      <input type="checkbox" ${state.sopChecked[i] ? 'checked' : ''} onchange="toggleSOP(${i}, this.checked)" style="margin-top:3px;width:16px;height:16px;">
+      <span><span class="tag tag-navy" style="margin-right:6px;">${g.gate}</span>${g.text}</span>
+    </label>
+  `).join('');
+  const done = Object.values(state.sopChecked).filter(Boolean).length;
+  document.getElementById('sop-progress').textContent = `進度 ${done}/${SOP_GATES.length}`;
+}
+
+function toggleSOP(idx, val) {
+  state.sopChecked[idx] = val;
+  renderSOP();
+}
+
+// ======================== TAB 6: PROPOSAL GENERATOR ========================
+function getEntityLabel(val) {
+  if (val === 'sz') return '浩外藝創（深圳）設計有限公司（人民幣結算・含 6% 增值稅專票）';
+  if (val === 'dual') return '好設計工作室（香港）× 浩外藝創（深圳）港深雙主體聯名承辦';
+  return 'WHO Design Studio／好設計工作室（香港）（港幣／美元結算・無消費稅）';
+}
+
+function getVerticalComplianceNote(v) {
+  const map = {
+    fmcg: '食品／快消品類重點合規提示：香港須強制符合 CFS《第132W章》1+7 營養標籤（含反式脂肪）；馬來西亞須遵 Food Reg. 1985 標示與 JAKIM 清真規範；泰國須申請 Thai FDA 13 位碼與 Khor Or 廣告批文；菲律賓須預留 90–180 天申請 FDA CPR。',
+    beauty: '美妝／保健品類重點合規提示：馬來西亞須辦 NPRA 備案；泰國須備齊 PIF+CPSR 經 SKYNET 申報（避免鎖稿後修改包裝致 5–8 週延誤）並申請廣告批文；菲律賓保健品須預留 90–180 天 FDA CPR 週期。',
+    tech: '消費電子／硬科技重點合規提示：新加坡受管制家電須貼 SAFETY Mark；馬來西亞須通過 SIRIM QAS / MCMC 認證（3–5 週）；泰國須通過 TISI 工業標準（12–16 週）；菲律賓須備 DTI-BPS PS/ICC 認證標誌。',
+    industrial: '工業製造／B2B 設備重點提示：建議優先採用「固定月費＋淨回款階梯佣金」推進當地實力經銷商開發，配合國際展會提前 3–6 個月籌備，並視乎產能佈局評估馬來西亞 JS-SEZ（5% 稅率）、泰國 BOI/EEC 或菲律賓 PEZA 稅收優惠。'
+  };
+  return map[v] || '';
+}
+
+function renderProposal() {
+  const client = document.getElementById('prop-client').value || '貴司';
+  const product = document.getElementById('prop-product').value || '核心出海產品線';
+  const contact = document.getElementById('prop-contact').value || '項目負責人';
+  const date = document.getElementById('prop-date').value || '2026-12-05';
+  const entity = document.getElementById('cfg-entity').value;
+  const vertical = document.getElementById('cfg-vertical').value;
+  const q = getQuoteCalculation();
+
+  const marketNames = state.selectedMarkets.map(c => MARKETS[c].name).join('、');
+  const tierMap = { basic: '基礎版', standard: '標準版', custom: '定制版' };
+
+  const serviceRows = q.selectedList.length ? q.selectedList.map(s => {
+    const st = state.services[s.id];
+    const p = getServicePriceHKD(s);
+    return `
+      <tr>
+        <td><strong>${s.id}</strong></td>
+        <td><strong>${s.name}</strong><div class="svc-sub">${s.tiers[st.tier]}</div></td>
+        <td>${tierMap[st.tier]}${s.isRecurring ? ` × ${st.units}${s.unitLabel}` : ''}</td>
+        <td>${s.duration[st.tier]}</td>
+        <td style="text-align:right;font-weight:700;">${fmt(p)}</td>
+      </tr>
+    `;
+  }).join('') : `<tr><td colspan="5" style="text-align:center;color:var(--muted);padding:20px;">請先前往「2. 動態報價計算器」選擇組合包或自選服務項目</td></tr>`;
+
+  document.getElementById('proposal-preview').innerHTML = `
+    <div class="proposal-banner">
+      <div style="font-size:0.78rem;color:#FDE68A;letter-spacing:0.08em;font-weight:700;">CHINA BRAND GLOBAL EXPANSION CENTER｜CLIENT PROPOSAL</div>
+      <h2 style="font-size:1.5rem;margin:6px 0 8px;">${client}・亞洲重點市場品牌出海全案建議書與報價單</h2>
+      <div style="font-size:0.84rem;color:#E2E8F0;display:flex;flex-wrap:wrap;gap:16px;">
+        <span>目標市場：<strong>${marketNames}</strong></span>
+        <span>核心品類：<strong>${product}</strong></span>
+        <span>致：${contact}</span>
+        <span>提案日期：${date}（有效期 30 日）</span>
+      </div>
+    </div>
+
+    <div class="proposal-section">
+      <h3>1. 商業診斷與出海命題（Executive Summary）</h3>
+      <p style="font-size:0.88rem;">本方案專為 <strong>${client}</strong> 面向 <strong>${marketNames}</strong> 市場推進「${product}」國際化增長而設計。透過「先診斷、再構建品牌溢價、後聯動線下與數字渠道」的系統路徑，協助貴司跨越單純低價競爭，穩步實現出海 3.0 本地化落地與可持續品牌資產沉澱。</p>
+      <div class="callout gold" style="margin-top:10px;margin-bottom:0;">${getVerticalComplianceNote(vertical)}</div>
+    </div>
+
+    <div class="proposal-section">
+      <h3>2. 為何選擇中國品牌全球出海中心（三層 RTB 背書）</h3>
+      <div class="grid-3">
+        <div class="diag-item"><div class="diag-q">第一層：平台與政企背書</div><div class="svc-sub">聯動火炬科創香港分院體系、香港國際商貿平台與科創產業資源，提供高公信力出海支撐。</div></div>
+        <div class="diag-item"><div class="diag-q">第二層：港深雙引擎專業力</div><div class="svc-sub">香港端承擔國際策略與商務總控，深圳端承擔高效率設計落地與珠三角包裝供應鏈整合。</div></div>
+        <div class="diag-item"><div class="diag-q">第三層：五地行業專家庫</div><div class="svc-sub">覆蓋港、新、馬、泰、菲五國行業地圖、合規紅線、渠道數據庫與真實買手網絡。</div></div>
+      </div>
+    </div>
+
+    <div class="proposal-section">
+      <h3>3. 服務範圍、交付明細與專業服務報價</h3>
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr><th>編碼</th><th>服務項目與核心交付物</th><th>檔位／週期</th><th>建議工期</th><th style="text-align:right;">報價 (${currentCurrency})</th></tr>
+          </thead>
+          <tbody>${serviceRows}</tbody>
+        </table>
+      </div>
+      <div style="margin-top:12px;background:#F8FAFC;border:1px solid var(--border);border-radius:10px;padding:14px 18px;">
+        <div class="summary-row"><span>專業服務分項合計</span><strong>${fmt(q.rawHKD)}</strong></div>
+        ${q.hasOverlap ? `<div class="summary-row" style="color:var(--success);"><span>M1-3 與 M2-1 跨模組協同扣減 (-15%)</span><strong>-${fmt(q.overlapDeductHKD)}</strong></div>` : ''}
+        ${q.discHKD > 0 ? `<div class="summary-row" style="color:var(--success);"><span>組合方案專屬折讓 (${q.discPct}%)</span><strong>-${fmt(q.discHKD)}</strong></div>` : ''}
+        ${q.rushHKD > 0 ? `<div class="summary-row" style="color:var(--warn);"><span>加急排期服務費 (+20%)</span><strong>+${fmt(q.rushHKD)}</strong></div>` : ''}
+        ${q.vatHKD > 0 ? `<div class="summary-row"><span>深圳簽約主體 6% 增值稅專票</span><strong>+${fmt(q.vatHKD)}</strong></div>` : ''}
+        <div class="summary-row total"><span>專業服務費總計</span><span>${fmt(q.netServiceHKD)}</span></div>
+        <div class="summary-sub">參考匯率折算：${fmt(q.netServiceHKD,'HKD')} ／ ${fmt(q.netServiceHKD,'USD')} ／ ${fmt(q.netServiceHKD,'CNY')}</div>
+        ${q.useBud ? `
+          <div style="margin-top:10px;padding:10px 12px;background:var(--success-bg);border-radius:8px;color:#115E59;font-size:0.84rem;">
+            <strong>香港 BUD 專項基金（2026 配對資助 25%）試算：</strong>預估可獲政府資助 <strong>${fmt(q.budGrantHKD)}</strong>（首期 20% ${fmt(q.budGrantHKD*0.2)} ＋ 結案 80% ${fmt(q.budGrantHKD*0.8)}），貴司實際淨投入約 <strong>${fmt(q.budNetHKD)}</strong>。（註：須按政府採購報價規則辦理，遞表前切勿簽約付款）
+          </div>
+        ` : ''}
+      </div>
+    </div>
+
+    <div class="proposal-section">
+      <h3>4. 第三方代採實支與明確排除事項（Scope Exclusions）</h3>
+      <ul style="padding-left:20px;font-size:0.86rem;color:var(--slate);">
+        <li><strong>嚴格分帳原則：</strong>上述專業服務費不含廣告媒體充值費、KOL/KOC 創作及廣告白名單授權費、政府官費與第三方檢測認證費（Halal/FDA/SIRIM/TISI 等）、商超進場費與促銷分攤、展位租金與特裝工程費、批量包裝印刷與開模費、國際物流關稅及 SaaS 工具月費。</li>
+        ${q.ptBaseHKD > 0 ? `<li><strong>本次預估第三方實支參考：</strong>約 ${fmt(q.ptBaseHKD)}（若委由本中心統籌代採，另加收管理費約 ${fmt(q.ptFeeHKD)}，並須由客戶預付第三方款項後方下單）。</li>` : ''}
+        <li><strong>跨模組介面排除：</strong>海外公司註冊、銀行開戶、稅務籌劃及海外倉儲頭程物流屬獨立合規／物流模組，如需一站式配置將另行報價。</li>
+      </ul>
+    </div>
+
+    <div class="proposal-section">
+      <h3>5. 分階段實施排期、品質關口與商務條款</h3>
+      <div class="grid-2" style="font-size:0.85rem;">
+        <div class="diag-item">
+          <div class="diag-q">四道品質關口 SOP 承諾</div>
+          <p><strong>啟動前</strong>建立專案檔案並鎖定範圍；<strong>執行中</strong>雙週覆盤並對外包合作方執行二次質檢；<strong>交付前</strong>通過策略、設計、母語、合規內審；<strong>結項後</strong> 7 個工作日內書面驗收並沉澱覆盤報告。</p>
+        </div>
+        <div class="diag-item">
+          <div class="diag-q">簽約主體、收款與修改條款</div>
+          <p><strong>承辦主體：</strong>${getEntityLabel(entity)}<br>
+          <strong>付款節點：</strong>簽約 5 日內付 40%（${fmt(q.netServiceHKD*0.4)}）、中期里程碑確認付 40%（${fmt(q.netServiceHKD*0.4)}）、終稿交付前付 20%（${fmt(q.netServiceHKD*0.2)}）。月費項目按月／季預付。<br>
+          <strong>修改與產權：</strong>每階段含 2 輪免費結構化修改；結清 100% 尾款後移交最終可編輯原檔。</p>
+        </div>
+      </div>
+    </div>
+  `;
+}
+
+function buildProposalMarkdown() {
+  const client = document.getElementById('prop-client').value || '貴司';
+  const product = document.getElementById('prop-product').value || '核心出海產品線';
+  const contact = document.getElementById('prop-contact').value || '項目負責人';
+  const date = document.getElementById('prop-date').value || '2026-12-05';
+  const entity = document.getElementById('cfg-entity').value;
+  const vertical = document.getElementById('cfg-vertical').value;
+  const q = getQuoteCalculation();
+  const marketNames = state.selectedMarkets.map(c => MARKETS[c].name).join('、');
+  const tierMap = { basic: '基礎版', standard: '標準版', custom: '定制版' };
+
+  let md = `# ${client}｜亞洲重點市場品牌出海全案建議書與報價單\n\n`;
+  md += `- **承辦機構**：中國品牌全球出海中心（${getEntityLabel(entity)}）\n`;
+  md += `- **目標市場**：${marketNames}\n`;
+  md += `- **核心品類**：${product}\n`;
+  md += `- **客戶聯絡人**：${contact}\n`;
+  md += `- **提案日期**：${date}（報價有效期 30 日）\n\n`;
+  md += `## 1. 商業診斷與行業合規提示\n${getVerticalComplianceNote(vertical)}\n\n`;
+  md += `## 2. 服務範圍與分項報價明細（${currentCurrency}）\n`;
+  md += `| 編碼 | 服務名稱 | 檔位/週期 | 建議工期 | 報價 |\n| :--- | :--- | :--- | :--- | ---: |\n`;
+  q.selectedList.forEach(s => {
+    const st = state.services[s.id];
+    md += `| ${s.id} | ${s.name} | ${tierMap[st.tier]}${s.isRecurring ? ' × '+st.units+s.unitLabel : ''} | ${s.duration[st.tier]} | ${fmt(getServicePriceHKD(s))} |\n`;
+  });
+  md += `\n- **分項原價合計**：${fmt(q.rawHKD)}\n`;
+  if (q.hasOverlap) md += `- **M1-3/M2-1 協同折讓 (-15%)**：-${fmt(q.overlapDeductHKD)}\n`;
+  if (q.discHKD > 0) md += `- **組合折讓 (${q.discPct}%)**：-${fmt(q.discHKD)}\n`;
+  if (q.rushHKD > 0) md += `- **急件加急費 (+20%)**：+${fmt(q.rushHKD)}\n`;
+  if (q.vatHKD > 0) md += `- **6% 增值稅專票**：+${fmt(q.vatHKD)}\n`;
+  md += `- **專業服務費總計**：**${fmt(q.netServiceHKD)}**（折合 ${fmt(q.netServiceHKD,'HKD')} / ${fmt(q.netServiceHKD,'USD')} / ${fmt(q.netServiceHKD,'CNY')}）\n`;
+  if (q.useBud) {
+    md += `- **香港 BUD 基金 (25% 配對) 試算**：預估資助 ${fmt(q.budGrantHKD)}，客戶實際淨投入約 **${fmt(q.budNetHKD)}**\n`;
+  }
+  if (q.ptBaseHKD > 0) {
+    md += `- **第三方代採實支預估**：${fmt(q.ptBaseHKD)}（另計統籌管理費約 ${fmt(q.ptFeeHKD)}）\n`;
+  }
+  md += `\n## 3. 付款節點與關鍵護欄\n`;
+  md += `1. **收款節點**：簽約 5 日內付 40%（${fmt(q.netServiceHKD*0.4)}）、中期里程碑 40%（${fmt(q.netServiceHKD*0.4)}）、終稿驗收前 20%（${fmt(q.netServiceHKD*0.2)}）。\n`;
+  md += `2. **修改與知識產權**：每階段含 2 輪免費結構化修改；100% 尾款結清後移交最終可編輯原檔。\n`;
+  md += `3. **排除事項**：不含媒體費、KOL 創作與白名單費、政府與檢測官費、商超進場費、展位搭建、量產印刷及國際物流關稅。\n`;
+  return md;
+}
+
+function copyProposalMarkdown() {
+  const md = buildProposalMarkdown();
+  if (navigator.clipboard) {
+    navigator.clipboard.writeText(md).then(() => showToast('已複製完整 Proposal Markdown 到剪貼簿'));
+  } else {
+    showToast('瀏覽器不支援自動複製，請點擊「下載 .md 檔」');
+  }
+}
+
+function downloadProposalMarkdown() {
+  const md = buildProposalMarkdown();
+  const blob = new Blob([md], { type: 'text/markdown;charset=utf-8' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = `Proposal_${(document.getElementById('prop-client').value || 'Client').replace(/\s+/g,'_')}.md`;
+  a.click();
+  showToast('已下載 Proposal Markdown 檔案');
+}
+
+function exportQuoteJSON() {
+  const q = getQuoteCalculation();
+  const payload = {
+    generatedAt: new Date().toISOString(),
+    currency: currentCurrency,
+    markets: state.selectedMarkets,
+    entity: document.getElementById('cfg-entity').value,
+    vertical: document.getElementById('cfg-vertical').value,
+    selectedServices: q.selectedList.map(s => ({
+      id: s.id, name: s.name, tier: state.services[s.id].tier,
+      units: state.services[s.id].units, priceHKD: getServicePriceHKD(s)
+    })),
+    summaryHKD: {
+      raw: q.rawHKD, overlapDeduct: q.overlapDeductHKD, discount: q.discHKD,
+      rushFee: q.rushHKD, vat: q.vatHKD, netService: q.netServiceHKD,
+      passThroughBase: q.ptBaseHKD, passThroughFee: q.ptFeeHKD,
+      budGrant: q.budGrantHKD, budNet: q.budNetHKD
+    }
+  };
+  const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'global-expansion-quote.json';
+  a.click();
+  showToast('已匯出報價設定檔 JSON');
+}
+
+// ======================== INIT ========================
+function renderAll() {
+  renderMarketSelector();
+  renderServicesUI();
+  recalc();
+  renderIntelMarkets();
+  renderCostChart();
+  renderTakeRateChart();
+  renderMarginSim();
+  renderCatalog();
+  renderSOP();
+  updateDiagnosticResult();
+  renderProposal();
+}
+
+// Load Package A by default so user immediately sees rich live numbers
+loadPackage('A');
+renderAll();
+</script>
+</body>
+</html>
