@@ -1,983 +1,2088 @@
 <!DOCTYPE html>
 <html lang="zh-Hant-HK">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>FMCG 2027 全年社交媒體計劃 · 香港市場標準示範品牌</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>QQ Noodle World 非油炸乾撈麵｜2027 亞洲四地 FMCG 社媒與營銷預算工作台</title>
 <style>
-:root{--ink:#1c2733;--mut:#667085;--line:#e6e9ee;--bg:#f7f8fa;--card:#fff;--red:#c8102e;--gold:#b8860b;--green:#1e7d4d;--blue:#18549c}
-*{box-sizing:border-box}
-body{margin:0;font-family:-apple-system,"Segoe UI","PingFang HK","Microsoft JhengHei",sans-serif;color:var(--ink);background:var(--bg);line-height:1.55}
-header{background:linear-gradient(135deg,#101828,#18549c);color:#fff;padding:44px 24px 36px}
-.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
-header h1{margin:0 0 6px;font-size:30px}
-header p{margin:4px 0;color:#dbe7f5}
-header .sub{font-size:14px;color:#9db8d6}
-.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:14px;margin:-22px auto 24px;max-width:1180px;padding:0 20px}
-.kpi{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;box-shadow:0 2px 8px rgba(16,24,40,.06)}
-.kpi b{display:block;font-size:26px}
-.kpi span{color:var(--mut);font-size:13px}
-section{max-width:1180px;margin:0 auto 28px;padding:0 20px}
-h2{font-size:20px;margin:0 0 4px}
-.lead{color:var(--mut);margin:0 0 14px;font-size:14px}
-.filters{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
-.filters button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:7px 14px;font-size:13px;cursor:pointer}
-.filters button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
-.tablewrap{overflow-x:auto;background:#fff;border:1px solid var(--line);border-radius:14px}
-table{border-collapse:collapse;width:100%;font-size:13px;min-width:1050px}
-th{text-align:left;background:#f2f4f7;padding:10px 12px;position:sticky;top:0;white-space:nowrap}
-td{padding:9px 12px;border-top:1px solid var(--line);vertical-align:top}
-tr.notes-row td{background:#fbfbfc;color:var(--mut);font-size:12px;padding:6px 12px;border-top:none}
-.num{text-align:right;white-space:nowrap}
-.w{font-weight:700;white-space:nowrap}
-.dates{white-space:nowrap}
-.dim{color:var(--mut);font-size:12px}
-.tier{border-radius:6px;padding:2px 8px;font-size:12px;white-space:nowrap}
-.t1{background:#fdecec;color:var(--red)}
-.t2{background:#fff4d6;color:#8a6d00}
-.t3{background:#e7f4ec;color:var(--green)}
-.season{white-space:nowrap}
-.status{white-space:nowrap;font-size:12px;color:var(--mut)}
-.hook{min-width:220px}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:14px}
-.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px 18px}
-.card-top{display:flex;justify-content:space-between;color:var(--mut);font-size:12px}
-.card h3{font-size:16px;margin:8px 0 6px}
-.meta{color:var(--mut);font-size:13px;margin:0 0 8px}
-.visual,.cta{font-size:13px;margin:4px 0}
-.card-foot{display:flex;justify-content:space-between;gap:8px;font-size:13px;border-top:1px solid var(--line);margin-top:10px;padding-top:10px;flex-wrap:wrap}
-.metrics{color:var(--mut);font-size:12px;margin-top:6px}
-footer{color:var(--mut);font-size:12px;text-align:center;padding:20px}
-.hidden{display:none!important}
+  :root {
+    --navy: #0F3A6B;
+    --navy-dark: #092444;
+    --blue: #18549C;
+    --cyan: #189CCC;
+    --cyan-soft: #EBF6FB;
+    --gold: #C88A14;
+    --gold-soft: #FEF7E6;
+    --teal: #0F766E;
+    --teal-soft: #CCFBF1;
+    --red: #BE123C;
+    --red-soft: #FFE4E6;
+    --orange: #C2410C;
+    --orange-soft: #FFEDD5;
+    --bg: #F4F7FA;
+    --card: #FFFFFF;
+    --text: #1E293B;
+    --muted: #64748B;
+    --border: #E2E8F0;
+    --radius: 14px;
+    --shadow: 0 4px 16px rgba(15, 58, 107, 0.06);
+
+    /* 6 Channel Brand Colors */
+    --ch-meta: #1877F2;
+    --ch-google: #EA4335;
+    --ch-linkedin: #0A66C2;
+    --ch-xhs: #FF2442;
+    --ch-tiktok: #111827;
+    --ch-offline: #0F766E;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+  }
+  ::-webkit-scrollbar { width: 8px; height: 8px; }
+  ::-webkit-scrollbar-track { background: #EDF2F7; border-radius: 4px; }
+  ::-webkit-scrollbar-thumb { background: #CBD5E1; border-radius: 4px; }
+  ::-webkit-scrollbar-thumb:hover { background: #94A3B8; }
+
+  /* Top Sticky Toolbar */
+  .topbar {
+    background: linear-gradient(135deg, var(--navy) 0%, #154984 58%, var(--blue) 100%);
+    color: #FFF;
+    border-bottom: 4px solid var(--gold);
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    box-shadow: 0 4px 20px rgba(15, 58, 107, 0.2);
+  }
+  .topbar-inner { max-width: 1460px; margin: 0 auto; padding: 12px 22px 0; }
+  .header-row {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+    gap: 12px; padding-bottom: 10px;
+  }
+  .brand-box { display: flex; align-items: center; gap: 11px; flex: 1; min-width: 280px; }
+  .brand-logo {
+    width: 42px; height: 42px; border-radius: 12px;
+    background: rgba(255,255,255,0.14); border: 1px solid rgba(255,255,255,0.3);
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 800; font-size: 16px; color: #FDE68A; flex-shrink: 0;
+  }
+  .brand-input {
+    background: transparent; border: 1px solid transparent; color: #FFF;
+    font-size: 1.04rem; font-weight: 800; font-family: inherit;
+    padding: 3px 8px; border-radius: 7px; width: 100%; max-width: 560px;
+    transition: all 0.15s;
+  }
+  .brand-input:hover { background: rgba(255,255,255,0.08); border-color: rgba(255,255,255,0.22); }
+  .brand-input:focus { outline: none; background: rgba(255,255,255,0.16); border-color: #7CD8F5; }
+  .brand-sub { font-size: 0.74rem; color: #BAE6FD; padding-left: 8px; margin-top: 1px; }
+
+  .header-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+  .mkt-toggles {
+    display: flex; align-items: center; gap: 4px;
+    background: rgba(0,0,0,0.2); padding: 4px; border-radius: 10px;
+    border: 1px solid rgba(255,255,255,0.16);
+  }
+  .mkt-btn {
+    border: 1px solid transparent; background: transparent; color: #CBD5E1;
+    padding: 4px 9px; border-radius: 7px; font-size: 0.75rem; font-weight: 700;
+    cursor: pointer; transition: all 0.16s;
+  }
+  .mkt-btn:hover { color: #FFF; background: rgba(255,255,255,0.1); }
+  .mkt-btn.active { background: #FFF; color: var(--navy); box-shadow: 0 2px 6px rgba(0,0,0,0.16); }
+  .cur-select {
+    background: rgba(255,255,255,0.15); color: #FFF;
+    border: 1px solid rgba(255,255,255,0.3); border-radius: 8px;
+    padding: 5px 10px; font-size: 0.75rem; font-weight: 700; cursor: pointer;
+  }
+  .cur-select option { color: var(--navy); background: #FFF; }
+
+  /* Tabs */
+  .nav-tabs { display: flex; gap: 4px; overflow-x: auto; }
+  .nav-tab {
+    border: none; background: transparent; color: #BAE6FD;
+    padding: 10px 16px; font-size: 0.83rem; font-weight: 700;
+    cursor: pointer; border-radius: 10px 10px 0 0; border-bottom: 3px solid transparent;
+    white-space: nowrap; transition: all 0.16s;
+  }
+  .nav-tab:hover { background: rgba(255,255,255,0.08); color: #FFF; }
+  .nav-tab.active { background: var(--bg); color: var(--navy); border-bottom-color: var(--gold); }
+
+  /* Main Container */
+  .container { max-width: 1460px; margin: 18px auto 64px; padding: 0 22px; }
+  .tab-panel { display: none; animation: fadeIn 0.2s ease; }
+  .tab-panel.active { display: block; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+
+  /* Export Strip */
+  .action-strip {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+    gap: 10px; background: #FFF; border: 1px solid var(--border);
+    border-left: 5px solid var(--gold); border-radius: var(--radius);
+    padding: 11px 16px; margin-bottom: 16px; box-shadow: var(--shadow);
+  }
+
+  /* Cards & Grids */
+  .card {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: var(--radius); padding: 18px 20px;
+    box-shadow: var(--shadow); margin-bottom: 18px;
+  }
+  .card-header {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+    gap: 10px; margin-bottom: 14px; padding-bottom: 10px; border-bottom: 1px solid #F1F5F9;
+  }
+  .card-title { font-size: 0.96rem; font-weight: 800; color: var(--navy); display: flex; align-items: center; gap: 7px; }
+  .card-sub { font-size: 0.74rem; color: var(--muted); }
+
+  .grid-6 { display: grid; grid-template-columns: repeat(6, 1fr); gap: 13px; margin-bottom: 16px; }
+  .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+  .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 15px; }
+  .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+  @media (max-width: 1220px) { .grid-6 { grid-template-columns: repeat(3, 1fr); } }
+  @media (max-width: 960px) { .grid-4, .grid-3, .grid-2 { grid-template-columns: 1fr; } }
+  @media (max-width: 640px) {
+    .grid-6 { grid-template-columns: repeat(2, 1fr); }
+    .container { padding: 0 12px; }
+    .topbar-inner { padding: 10px 12px 0; }
+  }
+
+  .kpi-card {
+    background: #FFF; border: 1px solid var(--border); border-radius: var(--radius);
+    padding: 15px 16px; box-shadow: var(--shadow); border-top: 4px solid var(--navy);
+  }
+  .kpi-card.c-gold { border-top-color: var(--gold); }
+  .kpi-card.c-cyan { border-top-color: var(--cyan); }
+  .kpi-card.c-teal { border-top-color: var(--teal); }
+  .kpi-card.c-blue { border-top-color: var(--blue); }
+  .kpi-card.c-red { border-top-color: var(--red); }
+  .kpi-label { font-size: 0.7rem; font-weight: 700; color: var(--muted); text-transform: uppercase; }
+  .kpi-val { font-size: 1.38rem; font-weight: 800; color: var(--navy); margin: 4px 0 2px; line-height: 1.2; }
+  .kpi-note { font-size: 0.71rem; color: var(--muted); }
+
+  /* Buttons */
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 5px;
+    padding: 7px 13px; border-radius: 8px; font-size: 0.77rem; font-weight: 700;
+    cursor: pointer; border: 1px solid transparent; transition: all 0.15s;
+    font-family: inherit; white-space: nowrap;
+  }
+  .btn-navy { background: var(--navy); color: #FFF; }
+  .btn-navy:hover { background: var(--blue); }
+  .btn-cyan { background: var(--cyan); color: #FFF; }
+  .btn-cyan:hover { background: #1483AD; }
+  .btn-gold { background: var(--gold); color: #FFF; }
+  .btn-gold:hover { background: #A9720F; }
+  .btn-teal { background: var(--teal); color: #FFF; }
+  .btn-teal:hover { background: #0B5E58; }
+  .btn-outline { background: #FFF; color: var(--navy); border-color: #CBD5E1; }
+  .btn-outline:hover { background: #F1F5F9; border-color: var(--navy); }
+  .btn-danger { background: #FFF1F2; color: var(--red); border-color: #FECDD3; }
+  .btn-danger:hover { background: #FFE4E6; }
+  .btn-sm { padding: 4px 9px; font-size: 0.72rem; border-radius: 7px; }
+
+  /* Inputs */
+  input[type="text"], input[type="number"], input[type="date"], select, textarea {
+    width: 100%; padding: 7px 9px; border: 1px solid #CBD5E1; border-radius: 8px;
+    font-size: 0.79rem; font-family: inherit; color: var(--text); background: #FFF;
+  }
+  input:focus, select:focus, textarea:focus {
+    outline: none; border-color: var(--cyan); box-shadow: 0 0 0 3px rgba(24, 156, 204, 0.14);
+  }
+  label.flabel { display: block; font-size: 0.73rem; font-weight: 700; color: #475569; margin-bottom: 4px; }
+
+  /* Badges */
+  .badge {
+    display: inline-flex; align-items: center; padding: 2px 7px; border-radius: 6px;
+    font-size: 0.67rem; font-weight: 700; white-space: nowrap;
+  }
+  .b-hk { background: var(--red-soft); color: var(--red); border: 1px solid #FECDD3; }
+  .b-sg { background: #DBEAFE; color: #1D4ED8; border: 1px solid #BFDBFE; }
+  .b-my { background: var(--teal-soft); color: var(--teal); border: 1px solid #99F6E4; }
+  .b-th { background: var(--orange-soft); color: var(--orange); border: 1px solid #FED7AA; }
+  .b-t1 { background: #FEE2E2; color: #991B1B; border: 1px solid #FECACA; }
+  .b-t2 { background: #FEF3C7; color: #92400E; border: 1px solid #FDE68A; }
+  .b-t3 { background: #E0F2FE; color: #075985; border: 1px solid #BAE6FD; }
+  .b-sw { background: #CCFBF1; color: #0F766E; border: 1px solid #99F6E4; }
+  .b-sku { background: #EEF2FF; color: #3730A3; border: 1px solid #C7D2FE; }
+  .b-ok { background: #DCFCE7; color: #166534; border: 1px solid #BBF7D0; }
+  .b-exact { background: #CCFBF1; color: #0F766E; border: 1px solid #99F6E4; }
+  .b-over { background: #FEE2E2; color: #B91C1C; border: 1px solid #FECACA; }
+
+  /* Sliders & Budget Top-Down */
+  .preset-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 14px; }
+  @media (max-width: 960px) { .preset-grid { grid-template-columns: repeat(2, 1fr); } }
+  .preset-btn {
+    text-align: left; padding: 10px 12px; border-radius: 10px;
+    border: 1px solid var(--border); background: #FAFCFF; cursor: pointer; transition: all 0.16s;
+  }
+  .preset-btn:hover { border-color: var(--cyan); background: var(--cyan-soft); transform: translateY(-1px); }
+  .preset-btn .pt { font-size: 0.78rem; font-weight: 800; color: var(--navy); }
+  .preset-btn .ps { font-size: 0.68rem; color: var(--muted); margin-top: 2px; }
+
+  .slider-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 12px 0; }
+  @media (max-width: 900px) { .slider-grid { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 580px) { .slider-grid { grid-template-columns: 1fr; } }
+  .slider-card {
+    border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; background: #FAFCFF;
+  }
+  .slider-head { display: flex; justify-content: space-between; align-items: center; font-size: 0.76rem; font-weight: 700; margin-bottom: 6px; }
+  .ch-dot { width: 10px; height: 10px; border-radius: 3px; display: inline-block; margin-right: 5px; }
+  input[type="range"] { width: 100%; accent-color: var(--navy); cursor: pointer; }
+
+  /* Budget Matrix Table */
+  .table-wrap {
+    overflow-x: auto; max-height: 68vh;
+    border: 1px solid var(--border); border-radius: 10px; background: #FFF;
+  }
+  table.data-table { width: 100%; border-collapse: collapse; font-size: 0.75rem; }
+  table.data-table thead th {
+    position: sticky; top: 0; z-index: 5; background: var(--navy); color: #FFF;
+    text-align: left; padding: 9px 7px; font-weight: 700; white-space: nowrap;
+  }
+  table.data-table tbody td { padding: 7px; border-bottom: 1px solid #F1F5F9; vertical-align: middle; }
+  table.data-table tbody tr:hover td { background: #F8FBFF; }
+  table.data-table tfoot td {
+    position: sticky; bottom: 0; z-index: 4; background: #EFF6FF;
+    font-weight: 800; color: var(--navy); padding: 9px 7px; border-top: 2px solid var(--navy);
+  }
+  .b-input {
+    width: 86px; padding: 4px 6px; font-size: 0.74rem; text-align: right;
+    border: 1px solid #CBD5E1; border-radius: 6px; font-weight: 600;
+  }
+  .b-input.cap { border-color: var(--gold); background: var(--gold-soft); font-weight: 800; color: #78350F; }
+  .inline-sel { padding: 4px 6px; font-size: 0.72rem; border-radius: 6px; border: 1px solid #CBD5E1; background: #FFF; }
+  .inline-num { width: 62px; padding: 4px 5px; font-size: 0.72rem; text-align: right; }
+
+  /* Ribbon */
+  .ribbon-grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 9px; }
+  @media (max-width: 1100px) { .ribbon-grid { grid-template-columns: repeat(4, 1fr); } }
+  @media (max-width: 700px) { .ribbon-grid { grid-template-columns: repeat(2, 1fr); } }
+  .ribbon-month {
+    border: 1px solid var(--border); border-radius: 10px; padding: 9px 10px;
+    background: #FAFCFF; cursor: pointer; transition: all 0.16s;
+  }
+  .ribbon-month:hover { border-color: var(--cyan); background: var(--cyan-soft); transform: translateY(-2px); }
+  .rm-head { display: flex; justify-content: space-between; font-size: 0.76rem; font-weight: 800; color: var(--navy); margin-bottom: 5px; }
+  .rm-pills { display: flex; flex-wrap: wrap; gap: 4px; }
+
+  /* Calendar Grid */
+  .cal-toolbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 12px; }
+  .cal-grid-wrap { overflow-x: auto; }
+  .cal-grid-head {
+    display: grid; grid-template-columns: repeat(7, 1fr); min-width: 820px;
+    background: var(--navy); color: #FFF; border-radius: 10px 10px 0 0;
+    font-size: 0.75rem; font-weight: 700; text-align: center;
+  }
+  .cal-grid-head div { padding: 8px 4px; }
+  .cal-grid-body {
+    display: grid; grid-template-columns: repeat(7, 1fr); min-width: 820px;
+    border-left: 1px solid var(--border); border-top: 1px solid var(--border);
+    background: #FFF; border-radius: 0 0 10px 10px; overflow: hidden;
+  }
+  .cal-cell {
+    min-height: 122px; border-right: 1px solid var(--border); border-bottom: 1px solid var(--border);
+    padding: 6px; display: flex; flex-direction: column; gap: 4px; background: #FFF;
+  }
+  .cal-cell.other-month { background: #F8FAFC; opacity: 0.52; }
+  .cal-cell:hover { background: #F8FBFF; }
+  .cal-cell-top { display: flex; justify-content: space-between; align-items: center; }
+  .cal-day-num { font-size: 0.78rem; font-weight: 800; color: var(--navy); }
+  .cal-add-btn {
+    opacity: 0; border: none; background: var(--cyan-soft); color: var(--navy);
+    font-size: 0.64rem; font-weight: 700; padding: 2px 6px; border-radius: 5px; cursor: pointer;
+  }
+  .cal-cell:hover .cal-add-btn { opacity: 1; }
+  .cal-post-card {
+    background: #F8FAFC; border: 1px solid #E2E8F0; border-left: 3px solid var(--cyan);
+    border-radius: 6px; padding: 4px 6px; cursor: pointer; transition: all 0.14s;
+  }
+  .cal-post-card:hover { background: var(--cyan-soft); border-color: var(--cyan); }
+  .cpc-meta { display: flex; justify-content: space-between; font-size: 0.6rem; font-weight: 700; color: var(--muted); }
+  .cpc-title { font-size: 0.67rem; font-weight: 700; color: var(--navy); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; line-height: 1.28; }
+  .cpc-sku { font-size: 0.59rem; color: #4338CA; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+  /* Sub-tabs */
+  .sub-tabs { display: inline-flex; background: #E2E8F0; padding: 3px; border-radius: 9px; gap: 3px; }
+  .sub-tab {
+    border: none; background: transparent; color: #475569; padding: 6px 14px;
+    border-radius: 7px; font-size: 0.77rem; font-weight: 700; cursor: pointer;
+  }
+  .sub-tab.active { background: #FFF; color: var(--navy); box-shadow: 0 1px 4px rgba(0,0,0,0.1); }
+
+  /* SKU Cards & Advisory */
+  .sku-card {
+    border: 1px solid var(--border); border-radius: 12px; padding: 13px;
+    background: #FAFCFF; display: flex; flex-direction: column; justify-content: space-between;
+    gap: 7px; border-top: 3px solid var(--blue);
+  }
+  .sku-card h4 { font-size: 0.84rem; font-weight: 800; color: var(--navy); }
+  .callout {
+    padding: 12px 14px; border-radius: 10px; font-size: 0.77rem;
+    border-left: 4px solid var(--cyan); background: var(--cyan-soft); color: #0C4A6E;
+  }
+  .callout.gold { border-left-color: var(--gold); background: var(--gold-soft); color: #78350F; }
+  .callout.teal { border-left-color: var(--teal); background: var(--teal-soft); color: #115E59; }
+
+  /* Drawer & Modals */
+  .backdrop { position: fixed; inset: 0; background: rgba(15,23,42,0.45); z-index: 60; display: none; }
+  .backdrop.show { display: block; }
+  .drawer {
+    position: fixed; top: 0; right: 0; height: 100%; width: 100%; max-width: 500px;
+    background: #FFF; z-index: 65; box-shadow: -8px 0 30px rgba(15,58,107,0.2);
+    transform: translateX(100%); transition: transform 0.24s ease; display: flex; flex-direction: column;
+  }
+  .drawer.show { transform: translateX(0); }
+  .drawer-head, .modal-head {
+    background: var(--navy); color: #FFF; padding: 14px 18px;
+    display: flex; justify-content: space-between; align-items: center;
+  }
+  .drawer-body, .modal-body { padding: 16px 18px; overflow-y: auto; flex: 1; display: flex; flex-direction: column; gap: 11px; }
+  .drawer-foot, .modal-foot { padding: 11px 18px; background: #F8FAFC; border-top: 1px solid var(--border); display: flex; justify-content: flex-end; gap: 8px; }
+  .modal-wrap {
+    position: fixed; inset: 0; background: rgba(15,23,42,0.5); z-index: 70;
+    display: none; align-items: center; justify-content: center; padding: 14px;
+  }
+  .modal-wrap.show { display: flex; }
+  .modal-box {
+    background: #FFF; border-radius: 14px; width: 100%; max-width: 600px;
+    max-height: 90vh; overflow: hidden; display: flex; flex-direction: column;
+    box-shadow: 0 20px 50px rgba(15,58,107,0.28);
+  }
+  .close-x { background: rgba(255,255,255,0.16); border: none; color: #FFF; width: 28px; height: 28px; border-radius: 7px; font-size: 17px; cursor: pointer; }
+  .chk-group { display: flex; flex-wrap: wrap; gap: 10px; }
+  .chk-label { display: inline-flex; align-items: center; gap: 5px; font-size: 0.77rem; font-weight: 700; cursor: pointer; }
+  .filter-bar { display: grid; grid-template-columns: 2fr repeat(4, 1fr) auto; gap: 9px; margin-bottom: 12px; align-items: center; }
+  @media (max-width: 1024px) { .filter-bar { grid-template-columns: 1fr 1fr; } }
+
+  /* Tooltip & Toast */
+  .svg-tooltip {
+    position: fixed; pointer-events: none; background: rgba(15, 58, 107, 0.96); color: #FFF;
+    padding: 8px 11px; border-radius: 8px; font-size: 0.73rem; line-height: 1.45;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.25); z-index: 100; opacity: 0; transition: opacity 0.1s;
+  }
+  .toast {
+    position: fixed; bottom: 20px; right: 20px; background: var(--navy); color: #FFF;
+    padding: 9px 15px; border-radius: 9px; font-size: 0.79rem; font-weight: 700;
+    box-shadow: 0 8px 24px rgba(15,58,107,0.3); opacity: 0; transform: translateY(8px);
+    transition: all 0.2s; pointer-events: none; z-index: 120;
+  }
+  .toast.show { opacity: 1; transform: translateY(0); }
 </style>
 </head>
 <body>
-<header><div class="wrap">
-<p class="sub">FMCG · 2027 全年社交媒體計劃 · Social Media Plan 2027</p>
-<h1>香港市場標準示範品牌</h1>
-<p>2026 年 12 月 28 日 － 2028 年 1 月 2 日 · 53 週 · 香港市場</p>
-</div></header>
-<div class="kpis">
-<div class="kpi"><b>53</b><span>週 Weekly plan</span></div>
-<div class="kpi"><b>210</b><span>帖文 Posts</span></div>
-<div class="kpi"><b>96</b><span>Reels 短片</span></div>
-<div class="kpi"><b>HK$417,500</b><span>全年投放預算 Total budget</span></div>
-<div class="kpi"><b>14 / 19 / 20</b><span>Tier 1 / 2 / 3 週數</span></div>
+
+<!-- ==================== TOP STICKY TOOLBAR ==================== -->
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="header-row">
+      <div class="brand-box">
+        <div class="brand-logo">XH</div>
+        <div style="flex:1;">
+          <input type="text" id="brand-title-input" class="brand-input" oninput="updateBrandTitle(this.value)" title="點擊直接修改品牌與專案標題">
+          <div class="brand-sub" id="top-brand-sub">HK · SG · MY · TH 跨國整合排期｜全渠道營銷預算 × 社媒月曆 × 53 週執行工作台</div>
+        </div>
+      </div>
+
+      <div class="header-controls">
+        <div class="mkt-toggles" id="top-market-toggles" title="點擊切換啟用的目標市場"></div>
+        <select id="cur-select" class="cur-select" onchange="setCurrency(this.value)" title="切換顯示幣種">
+          <option value="HKD">HKD 港幣 (1.0)</option>
+          <option value="MYR">MYR 馬幣 (0.5345)</option>
+          <option value="SGD">SGD 新幣 (0.1654)</option>
+          <option value="THB">THB 泰銖 (4.3368)</option>
+          <option value="USD">USD 美元 (0.1276)</option>
+        </select>
+      </div>
+    </div>
+
+    <nav class="nav-tabs">
+      <button class="nav-tab active" data-tab="dashboard" onclick="switchTab('dashboard')">📊 1. 年度總覽 Dashboard</button>
+      <button class="nav-tab" data-tab="budget" onclick="switchTab('budget')">💰 2. 整體營銷預算中心</button>
+      <button class="nav-tab" data-tab="calendar" onclick="switchTab('calendar')">📅 3. 社媒月曆檢視</button>
+      <button class="nav-tab" data-tab="weekly" onclick="switchTab('weekly')">📋 4. 53 週日曆與貼文排程</button>
+      <button class="nav-tab" data-tab="studio" onclick="switchTab('studio')">🍜 5. Hero SKU 與合規策略</button>
+    </nav>
+  </div>
+</header>
+
+<main class="container">
+
+  <!-- GLOBAL EXPORT & BACKUP STRIP -->
+  <div class="action-strip">
+    <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:0.77rem;">
+      <span class="badge b-ok">✓ 自動儲存至瀏覽器</span>
+      <span style="color:var(--muted);">所有預算與日曆修改即時連動；匯出 CSV 內含 UTF-8 BOM，Excel 開啟零亂碼。</span>
+    </div>
+    <div style="display:flex;flex-wrap:wrap;gap:6px;">
+      <button class="btn btn-gold btn-sm" onclick="exportBudgetCSV()">⬇ 匯出全渠道營銷預算 CSV</button>
+      <button class="btn btn-cyan btn-sm" onclick="exportWeeklyCSV()">⬇ 匯出 53 週日曆 CSV</button>
+      <button class="btn btn-navy btn-sm" onclick="exportPostsCSV()">⬇ 匯出貼文排程 CSV</button>
+      <button class="btn btn-outline btn-sm" onclick="exportJSON()">JSON 備份</button>
+      <button class="btn btn-outline btn-sm" onclick="document.getElementById('import-json-file').click()">匯入 JSON</button>
+      <input type="file" id="import-json-file" accept=".json" style="display:none;" onchange="importJSON(event)">
+      <button class="btn btn-danger btn-sm" onclick="openResetModal()">重設示範資料</button>
+    </div>
+  </div>
+
+  <!-- ==================== TAB 1: DASHBOARD ==================== -->
+  <section id="tab-dashboard" class="tab-panel active">
+    <div class="grid-6">
+      <div class="kpi-card c-gold">
+        <div class="kpi-label">全年整體營銷總預算</div>
+        <div class="kpi-val" id="kpi-total-budget">HK$0</div>
+        <div class="kpi-note" id="kpi-total-budget-sub">12 個月 × 6 大渠道合計</div>
+      </div>
+      <div class="kpi-card c-teal">
+        <div class="kpi-label">線上 vs. 線下預算佔比</div>
+        <div class="kpi-val" id="kpi-on-off">0% / 0%</div>
+        <div class="kpi-note" id="kpi-on-off-sub">線上 5 渠道 / 線下實體</div>
+      </div>
+      <div class="kpi-card c-cyan">
+        <div class="kpi-label">月均營銷預算 / 目標偏差</div>
+        <div class="kpi-val" id="kpi-avg-budget">HK$0</div>
+        <div class="kpi-note" id="kpi-var-note">對比全年目標上限</div>
+      </div>
+      <div class="kpi-card c-red">
+        <div class="kpi-label">規劃總週數 / 旗艦大促週</div>
+        <div class="kpi-val" id="kpi-weeks-t1">53 / 0 週</div>
+        <div class="kpi-note">2026-12-28 至 2028-01-02</div>
+      </div>
+      <div class="kpi-card c-blue">
+        <div class="kpi-label">全年社媒貼文 &amp; Reels</div>
+        <div class="kpi-val" id="kpi-posts-reels">0 / 0</div>
+        <div class="kpi-note" id="kpi-posts-sub">平均每週 0 篇</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">已啟動市場 &amp; Hero SKU</div>
+        <div class="kpi-val" id="kpi-mkt-sku">4 地 / 7 款</div>
+        <div class="kpi-note" id="kpi-mkt-list">HK · SG · MY · TH</div>
+      </div>
+    </div>
+
+    <!-- Alignment Checker -->
+    <div class="card" id="alignment-card" style="padding:14px 18px;">
+      <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;">
+        <div>
+          <div style="font-size:0.86rem;font-weight:800;color:var(--navy);">🔍 預算對齊檢核：全渠道社媒預算（Meta + 小紅書 + TikTok）vs. 53 週日曆推廣費</div>
+          <div style="font-size:0.75rem;color:var(--muted);margin-top:2px;" id="alignment-text">計算中...</div>
+        </div>
+        <button class="btn btn-outline btn-sm" onclick="switchTab('budget')">前往調整各月渠道預算 →</button>
+      </div>
+    </div>
+
+    <!-- 4 Pure Inline SVG Charts -->
+    <div class="grid-2">
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <div class="card-title">📊 12 個月「六大渠道」營銷預算堆疊柱狀圖</div>
+            <div class="card-sub">金色虛線為「每月目標預算上限」，滑鼠懸停檢視各渠道明細</div>
+          </div>
+          <span class="badge b-sku" id="dash-cur-1">HKD</span>
+        </div>
+        <div id="dash-svg-stacked"></div>
+        <div id="dash-stacked-legend" style="display:flex;flex-wrap:wrap;gap:10px;margin-top:8px;font-size:0.71rem;font-weight:700;"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <div class="card-title">🍩 全年六大渠道預算佔比甜甜圈圖</div>
+            <div class="card-sub">一眼檢視 Meta / Google / LinkedIn / 小紅書 / TikTok / 線下資源比重</div>
+          </div>
+          <span class="badge b-sku" id="dash-cur-2">HKD</span>
+        </div>
+        <div id="dash-svg-donut" style="display:flex;align-items:center;justify-content:center;gap:18px;flex-wrap:wrap;"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <div class="card-title">🎬 12 個月社媒貼文 vs. Reels 短片產出分佈</div>
+            <div class="card-sub">依已啟動目標市場動態重算</div>
+          </div>
+          <div style="display:flex;gap:10px;font-size:0.72rem;font-weight:700;">
+            <span style="color:var(--blue);">■ 貼文數</span>
+            <span style="color:var(--cyan);">■ Reels 短片</span>
+          </div>
+        </div>
+        <div id="dash-svg-posts"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <div class="card-title">🗓️ 2027 四地重點節慶與大促熱力時間軸</div>
+            <div class="card-sub">點擊任一月份直接跳轉至社媒月曆檢視</div>
+          </div>
+        </div>
+        <div class="ribbon-grid" id="festival-ribbon" style="grid-template-columns:repeat(4,1fr);"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== TAB 2: OMNICHANNEL BUDGET PLANNER ==================== -->
+  <section id="tab-budget" class="tab-panel">
+    <!-- Section A: Top-Down Quick Budget Allocator -->
+    <div class="card">
+      <div class="card-header">
+        <div>
+          <div class="card-title">⚡ Section A：快速預算設定器（自上而下 Top-Down 輔助分配工具）</div>
+          <div class="card-sub">先輸入每月基準或全年目標預算，挑選行業範本或拖動六大渠道滑桿，一鍵生成 12 個月預算表</div>
+        </div>
+        <span class="badge b-exact" id="slider-sum-badge">渠道總比例：100%</span>
+      </div>
+
+      <!-- 4 Industry Presets -->
+      <div class="preset-grid">
+        <button type="button" class="preset-btn" onclick="applyPreset('balanced')">
+          <div class="pt">🌏 FMCG 四地均衡型</div>
+          <div class="ps">Meta 25% · Google 15% · LI 5% · 小紅書 15% · TikTok 20% · 線下 20%</div>
+        </button>
+        <button type="button" class="preset-btn" onclick="applyPreset('sea')">
+          <div class="pt">🔥 東南亞爆量增長型 (MY/TH)</div>
+          <div class="ps">Meta 20% · Google 12% · LI 3% · 小紅書 10% · TikTok 35% · 線下 20%</div>
+        </button>
+        <button type="button" class="preset-btn" onclick="applyPreset('hksg')">
+          <div class="pt">🛒 港新商超＋口碑種草型 (HK/SG)</div>
+          <div class="ps">Meta 25% · Google 15% · LI 5% · 小紅書 25% · TikTok 5% · 線下 25%</div>
+        </button>
+        <button type="button" class="preset-btn" onclick="applyPreset('b2b')">
+          <div class="pt">🤝 B2B 經銷商招商＋展會型</div>
+          <div class="ps">Meta 10% · Google 15% · LI 25% · 小紅書 5% · TikTok 5% · 線下 40%</div>
+        </button>
+      </div>
+
+      <!-- Baseline Budget & Seasonal Weighting -->
+      <div class="grid-3" style="background:#F8FAFC;border:1px solid var(--border);border-radius:10px;padding:12px 14px;margin-bottom:12px;">
+        <div>
+          <label class="flabel">每月基準總預算 (<span class="cur-lbl">HKD</span>)</label>
+          <input type="number" id="td-monthly" min="0" step="1000" oninput="syncTopDown('monthly')">
+        </div>
+        <div>
+          <label class="flabel">全年總預算目標 (<span class="cur-lbl">HKD</span>)</label>
+          <input type="number" id="td-annual" min="0" step="10000" oninput="syncTopDown('annual')">
+        </div>
+        <div>
+          <label class="flabel">季節性權重分配模式</label>
+          <select id="td-season-mode">
+            <option value="weighted">FMCG 旺季自動加權（CNY 1–2月、齋戒/宋干 3–4月、中秋 9月、雙11/聖誕 11–12月 1.3×–1.6×）</option>
+            <option value="even">平均分配 12 個月（每月相同目標上限）</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- 6 Channel Sliders -->
+      <div class="slider-grid" id="channel-sliders"></div>
+
+      <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-top:10px;">
+        <div style="font-size:0.74rem;color:var(--muted);">
+          提示：若六大渠道比例總和不等於 100%，點擊「套用」時系統會自動按比例標準化，或可先按「自動歸一化 100%」。
+        </div>
+        <div style="display:flex;flex-wrap:wrap;gap:8px;">
+          <button class="btn btn-outline btn-sm" onclick="normalizeSliders()">自動歸一化至 100%</button>
+          <button class="btn btn-navy" onclick="applyTopDownToMatrix()">✨ 套用比例至 12 個月預算表</button>
+          <button class="btn btn-danger btn-sm" onclick="clearBudgetMatrix()">清空重填</button>
+          <button class="btn btn-gold btn-sm" onclick="exportBudgetCSV()">⬇ 匯出全渠道預算 CSV</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Section B: 12-Month x 6-Channel Bottom-Up Editable Matrix -->
+    <div class="card">
+      <div class="card-header">
+        <div>
+          <div class="card-title">🧮 Section B：12 個月 × 6 大渠道精細填寫矩陣（自下而上 Bottom-Up 實填表）</div>
+          <div class="card-sub">直接點擊任一儲存格修改數字（以當前幣種 <strong class="cur-lbl">HKD</strong> 顯示與輸入），右側即時顯示合計與超支／餘額預警</div>
+        </div>
+      </div>
+      <div class="table-wrap" style="max-height:none;">
+        <table class="data-table" style="min-width:1180px;">
+          <thead>
+            <tr>
+              <th style="min-width:145px;">月份 &amp; 核心節點</th>
+              <th style="text-align:right;background:#78350F;">每月目標上限</th>
+              <th style="text-align:right;border-bottom:3px solid var(--ch-meta);">社交媒體 Meta</th>
+              <th style="text-align:right;border-bottom:3px solid var(--ch-google);">Google Ads</th>
+              <th style="text-align:right;border-bottom:3px solid var(--ch-linkedin);">LinkedIn</th>
+              <th style="text-align:right;border-bottom:3px solid var(--ch-xhs);">小紅書</th>
+              <th style="text-align:right;border-bottom:3px solid var(--ch-tiktok);">TikTok</th>
+              <th style="text-align:right;border-bottom:3px solid var(--ch-offline);">線下渠道</th>
+              <th style="text-align:right;background:var(--navy-dark);">實際合計</th>
+              <th style="text-align:center;">偏差 / 狀態</th>
+            </tr>
+          </thead>
+          <tbody id="budget-matrix-tbody"></tbody>
+          <tfoot id="budget-matrix-tfoot"></tfoot>
+        </table>
+      </div>
+    </div>
+
+    <!-- Section C: Live Visual Insights & Smart Market Advisory -->
+    <div class="grid-2">
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <div class="card-title">📈 各月六大渠道預算趨勢與目標上限對照</div>
+            <div class="card-sub">即時反映上方表格的任何手改數值</div>
+          </div>
+        </div>
+        <div id="budget-svg-stacked"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <div class="card-title">💡 線上 / 線下結構分析與四地投放合規建議</div>
+            <div class="card-sub">依已啟用目標市場動態提示</div>
+          </div>
+        </div>
+        <div id="budget-online-offline-cards" class="grid-2" style="margin-bottom:12px;"></div>
+        <div id="budget-advisory-box" style="display:flex;flex-direction:column;gap:8px;"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== TAB 3: MONTHLY CALENDAR GRID ==================== -->
+  <section id="tab-calendar" class="tab-panel">
+    <div class="card">
+      <div class="cal-toolbar">
+        <div style="display:flex;align-items:center;gap:7px;flex-wrap:wrap;">
+          <button class="btn btn-outline btn-sm" onclick="changeCalMonth(-1)">◀ 上月</button>
+          <select id="cal-month-sel" style="width:132px;font-weight:800;color:var(--navy);" onchange="setCalMonth(Number(this.value))"></select>
+          <button class="btn btn-outline btn-sm" onclick="changeCalMonth(1)">下月 ▶</button>
+          <button class="btn btn-navy btn-sm" onclick="openPostModal(-1, getDefaultDateForCalMonth())">＋ 新增貼文</button>
+        </div>
+        <div style="display:flex;flex-wrap:wrap;gap:7px;">
+          <select id="cal-flt-mkt" style="width:120px;" onchange="renderCalendarGrid()">
+            <option value="ALL">全部已選市場</option>
+            <option value="HK">🇭🇰 香港</option><option value="SG">🇸🇬 新加坡</option>
+            <option value="MY">🇲🇾 馬來西亞</option><option value="TH">🇹🇭 泰國</option>
+          </select>
+          <select id="cal-flt-ch" style="width:140px;" onchange="renderCalendarGrid()">
+            <option value="ALL">全部渠道</option>
+            <option value="IG/FB">社交媒體 IG/FB</option>
+            <option value="Google">Google Ads / YT</option>
+            <option value="LinkedIn">LinkedIn</option>
+            <option value="小紅書">小紅書</option>
+            <option value="TikTok">TikTok</option>
+            <option value="Offline">線下活動/試食</option>
+          </select>
+          <select id="cal-flt-pillar" style="width:140px;" onchange="renderCalendarGrid()">
+            <option value="ALL">全部內容支柱</option>
+            <option value="產品種草與賣點">產品種草與賣點</option>
+            <option value="節慶禮遇與促銷">節慶禮遇與促銷</option>
+            <option value="場景食譜與用法">場景食譜與用法</option>
+            <option value="互動話題與抽獎">互動話題與抽獎</option>
+            <option value="品牌信任與UGC">品牌信任與UGC</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="cal-grid-wrap">
+        <div class="cal-grid-head">
+          <div>週一 Mon</div><div>週二 Tue</div><div>週三 Wed</div><div>週四 Thu</div><div>週五 Fri</div><div>週六 Sat</div><div>週日 Sun</div>
+        </div>
+        <div class="cal-grid-body" id="cal-grid-body"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== TAB 4: 53-WEEK PLAN & POST SCHEDULE ==================== -->
+  <section id="tab-weekly" class="tab-panel">
+    <div class="card">
+      <div class="card-header">
+        <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;">
+          <div class="sub-tabs">
+            <button class="sub-tab active" id="st-weekly" onclick="switchSubTab('weekly')">📋 53 週年度總表</button>
+            <button class="sub-tab" id="st-posts" onclick="switchSubTab('posts')">✍️ 逐篇貼文執行表 (含 ER%)</button>
+          </div>
+          <span class="card-sub">支援行內直接修改，並即時同步至 Dashboard 與月曆</span>
+        </div>
+        <div style="display:flex;gap:7px;">
+          <button class="btn btn-navy btn-sm" onclick="openPostModal(-1)">＋ 新增貼文</button>
+        </div>
+      </div>
+
+      <!-- Sub-panel: 53-Week Table -->
+      <div id="subpanel-weekly">
+        <div class="filter-bar">
+          <input type="text" id="wk-search" placeholder="搜尋節慶、Hook、SKU、平台或備註..." oninput="renderWeeklyTable()">
+          <select id="wk-flt-month" onchange="renderWeeklyTable()">
+            <option value="ALL">全部月份</option>
+            <option value="Jan">Jan 一月</option><option value="Feb">Feb 二月</option><option value="Mar">Mar 三月</option>
+            <option value="Apr">Apr 四月</option><option value="May">May 五月</option><option value="Jun">Jun 六月</option>
+            <option value="Jul">Jul 七月</option><option value="Aug">Aug 八月</option><option value="Sep">Sep 九月</option>
+            <option value="Oct">Oct 十月</option><option value="Nov">Nov 十一月</option><option value="Dec">Dec 十二月</option>
+          </select>
+          <select id="wk-flt-mkt" onchange="renderWeeklyTable()">
+            <option value="ALL">全部市場</option>
+            <option value="HK">🇭🇰 香港</option><option value="SG">🇸🇬 新加坡</option>
+            <option value="MY">🇲🇾 馬來西亞</option><option value="TH">🇹🇭 泰國</option>
+          </select>
+          <select id="wk-flt-tier" onchange="renderWeeklyTable()">
+            <option value="ALL">全部層級</option>
+            <option value="Tier 1 旗艦大促">Tier 1 旗艦大促</option>
+            <option value="Tier 2 節慶熱點">Tier 2 節慶熱點</option>
+            <option value="Tier 3 日常種草">Tier 3 日常種草</option>
+          </select>
+          <select id="wk-flt-sku" onchange="renderWeeklyTable()"></select>
+          <label class="chk-label" style="color:var(--teal);white-space:nowrap;">
+            <input type="checkbox" id="wk-flt-sw" onchange="renderWeeklyTable()"> 僅 Super Wed.
+          </label>
+        </div>
+
+        <div class="table-wrap">
+          <table class="data-table" style="min-width:1360px;">
+            <thead>
+              <tr>
+                <th>週次 / 日期</th>
+                <th>目標市場</th>
+                <th style="min-width:190px;">節慶 / 大促事件 &amp; 切入 Hook</th>
+                <th>Hero SKU</th>
+                <th>層級 Tier</th>
+                <th>內容支柱</th>
+                <th>貼文 / Reels</th>
+                <th>推廣預算 (<span class="cur-lbl">HKD</span>)</th>
+                <th>狀態</th>
+                <th>詳情</th>
+              </tr>
+            </thead>
+            <tbody id="weekly-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Sub-panel: Post Schedule Table -->
+      <div id="subpanel-posts" style="display:none;">
+        <div class="table-wrap">
+          <table class="data-table" style="min-width:1340px;">
+            <thead>
+              <tr>
+                <th>編號 / 日期</th>
+                <th>市場 &amp; 渠道</th>
+                <th>Hero SKU &amp; 格式</th>
+                <th style="min-width:220px;">標題 Hook / 視覺簡報 / CTA</th>
+                <th>預算</th>
+                <th>狀態</th>
+                <th style="text-align:right;">Reach</th>
+                <th style="text-align:right;">Likes</th>
+                <th style="text-align:right;">C+S+Save</th>
+                <th style="text-align:right;">總互動 / ER%</th>
+                <th>操作</th>
+              </tr>
+            </thead>
+            <tbody id="post-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== TAB 5: HERO SKU & COMPLIANCE ==================== -->
+  <section id="tab-studio" class="tab-panel">
+    <div class="card">
+      <div class="card-header">
+        <div>
+          <div class="card-title">🍜 QQ Noodle World 非油炸乾撈麵 Hero SKU 產品庫（支援客戶自訂）</div>
+          <div class="card-sub">新增或修改 SKU 後，將自動同步至社媒月曆與 53 週日曆下拉選單</div>
+        </div>
+        <button class="btn btn-teal btn-sm" onclick="openSkuModal(-1)">＋ 新增自訂 Hero SKU</button>
+      </div>
+      <div class="grid-4" id="sku-grid"></div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <div class="card-title">🛡️ 亞洲四地 FMCG 合規與全渠道投放速查</div>
+      </div>
+      <div class="grid-4">
+        <div class="sku-card" style="border-top-color:var(--red);">
+          <h4>🇭🇰 香港 (HK)</h4>
+          <p style="font-size:0.73rem;color:var(--muted);"><strong>主力渠道：</strong>IG/FB + 小紅書 + 線下商超（百佳／惠康／HKTVmall）；TikTok 廣告觸達低。</p>
+          <p style="font-size:0.73rem;"><strong>合規重點：</strong>CFS《第132W章》強制 1+7 營養標籤（含反式脂肪），主打「非油炸・零反式脂肪」。</p>
+        </div>
+        <div class="sku-card" style="border-top-color:#1D4ED8;">
+          <h4>🇸🇬 新加坡 (SG)</h4>
+          <p style="font-size:0.73rem;color:var(--muted);"><strong>主力渠道：</strong>IG + TikTok + Google Ads + 小紅書（華語圈）+ FairPrice/RedMart。</p>
+          <p style="font-size:0.73rem;"><strong>合規重點：</strong>SFA 英文標籤、9% GST；切入 Healthier Choice 低負擔心智與國慶 8.9 檔期。</p>
+        </div>
+        <div class="sku-card" style="border-top-color:var(--teal);">
+          <h4>🇲🇾 馬來西亞 (MY)</h4>
+          <p style="font-size:0.73rem;color:var(--muted);"><strong>主力渠道：</strong>TikTok (86.8% 主導) + FB/IG + Shopee/TikTok Shop + 線下試食派樣。</p>
+          <p style="font-size:0.73rem;"><strong>合規重點：</strong>JAKIM Halal 標示至關重要；廣告費另計 <strong>8% 數字服務稅</strong>；強攻齋戒月 Sahur 與開齋節。</p>
+        </div>
+        <div class="sku-card" style="border-top-color:var(--orange);">
+          <h4>🇹🇭 泰國 (TH)</h4>
+          <p style="font-size:0.73rem;color:var(--muted);"><strong>主力渠道：</strong>TikTok + LINE OA (5,600萬私域) + FB + 7-Eleven/商超。</p>
+          <p style="font-size:0.73rem;"><strong>合規重點：</strong>須備 Thai FDA 13 位食品碼與廣告批文（Khor Or）；主打麻辣與黑椒辣重口味。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- ==================== DRAWER: EDIT WEEK ==================== -->
+<div class="backdrop" id="wk-backdrop" onclick="closeWeekDrawer()"></div>
+<aside class="drawer" id="wk-drawer">
+  <div class="drawer-head">
+    <div>
+      <div style="font-weight:800;font-size:0.94rem;" id="wd-title">編輯週次</div>
+      <div style="font-size:0.72rem;color:#BAE6FD;" id="wd-sub"></div>
+    </div>
+    <button class="close-x" onclick="closeWeekDrawer()">&times;</button>
+  </div>
+  <div class="drawer-body">
+    <input type="hidden" id="wd-idx">
+    <div>
+      <label class="flabel">目標市場（複選）</label>
+      <div class="chk-group">
+        <label class="chk-label"><input type="checkbox" id="wd-m-HK"> 🇭🇰 HK</label>
+        <label class="chk-label"><input type="checkbox" id="wd-m-SG"> 🇸🇬 SG</label>
+        <label class="chk-label"><input type="checkbox" id="wd-m-MY"> 🇲🇾 MY</label>
+        <label class="chk-label"><input type="checkbox" id="wd-m-TH"> 🇹🇭 TH</label>
+      </div>
+    </div>
+    <div class="grid-2" style="gap:10px;">
+      <div>
+        <label class="flabel">層級 Tier</label>
+        <select id="wd-tier">
+          <option value="Tier 1 旗艦大促">Tier 1 旗艦大促</option>
+          <option value="Tier 2 節慶熱點">Tier 2 節慶熱點</option>
+          <option value="Tier 3 日常種草">Tier 3 日常種草</option>
+        </select>
+      </div>
+      <div>
+        <label class="flabel">Super Wed. / 發薪特價</label>
+        <select id="wd-sw"><option value="Y">Y (是)</option><option value="N">N (否)</option></select>
+      </div>
+    </div>
+    <div><label class="flabel">節慶 / 大促事件</label><input type="text" id="wd-festival"></div>
+    <div><label class="flabel">消費場景 Hook</label><textarea id="wd-hook" rows="2"></textarea></div>
+    <div class="grid-2" style="gap:10px;">
+      <div><label class="flabel">Hero SKU</label><select id="wd-sku"></select></div>
+      <div>
+        <label class="flabel">內容支柱</label>
+        <select id="wd-pillar">
+          <option value="產品種草與賣點">產品種草與賣點</option><option value="節慶禮遇與促銷">節慶禮遇與促銷</option>
+          <option value="場景食譜與用法">場景食譜與用法</option><option value="互動話題與抽獎">互動話題與抽獎</option>
+          <option value="品牌信任與UGC">品牌信任與UGC</option>
+        </select>
+      </div>
+    </div>
+    <div class="grid-3" style="gap:10px;">
+      <div><label class="flabel">貼文數</label><input type="number" min="0" id="wd-posts"></div>
+      <div><label class="flabel">Reels 數</label><input type="number" min="0" id="wd-reels"></div>
+      <div><label class="flabel">預算 (HKD)</label><input type="number" min="0" step="500" id="wd-budget"></div>
+    </div>
+    <div class="grid-2" style="gap:10px;">
+      <div><label class="flabel">主力平台</label><input type="text" id="wd-platform"></div>
+      <div>
+        <label class="flabel">狀態</label>
+        <select id="wd-status">
+          <option value="待策劃">待策劃</option><option value="撰稿中">撰稿中</option>
+          <option value="設計/拍攝中">設計/拍攝中</option><option value="已排程">已排程</option><option value="已發佈">已發佈</option>
+        </select>
+      </div>
+    </div>
+    <div><label class="flabel">合規 / Lead Time 備註</label><textarea id="wd-notes" rows="2"></textarea></div>
+  </div>
+  <div class="drawer-foot">
+    <button class="btn btn-outline" onclick="closeWeekDrawer()">取消</button>
+    <button class="btn btn-navy" onclick="saveWeekDrawer()">儲存變更</button>
+  </div>
+</aside>
+
+<!-- ==================== MODAL: ADD / EDIT POST ==================== -->
+<div class="modal-wrap" id="post-modal">
+  <div class="modal-box">
+    <div class="modal-head">
+      <div style="font-weight:800;font-size:0.94rem;" id="pm-title">新增貼文</div>
+      <button class="close-x" onclick="closePostModal()">&times;</button>
+    </div>
+    <div class="modal-body">
+      <input type="hidden" id="pm-idx" value="-1">
+      <div class="grid-3" style="gap:10px;">
+        <div><label class="flabel">編號</label><input type="text" id="pm-id"></div>
+        <div><label class="flabel">發佈日期</label><input type="date" id="pm-date"></div>
+        <div><label class="flabel">負責人</label><input type="text" id="pm-owner"></div>
+      </div>
+      <div>
+        <label class="flabel">目標市場（複選）</label>
+        <div class="chk-group">
+          <label class="chk-label"><input type="checkbox" id="pm-m-HK"> 🇭🇰 HK</label>
+          <label class="chk-label"><input type="checkbox" id="pm-m-SG"> 🇸🇬 SG</label>
+          <label class="chk-label"><input type="checkbox" id="pm-m-MY"> 🇲🇾 MY</label>
+          <label class="chk-label"><input type="checkbox" id="pm-m-TH"> 🇹🇭 TH</label>
+        </div>
+      </div>
+      <div class="grid-3" style="gap:10px;">
+        <div>
+          <label class="flabel">主要渠道</label>
+          <select id="pm-platform">
+            <option value="IG/FB">社交媒體 IG/FB</option>
+            <option value="Google Ads/YT">Google Ads / YouTube</option>
+            <option value="LinkedIn">LinkedIn</option>
+            <option value="小紅書">小紅書</option>
+            <option value="TikTok">TikTok</option>
+            <option value="Offline 線下">線下活動 / 試食</option>
+          </select>
+        </div>
+        <div>
+          <label class="flabel">格式</label>
+          <select id="pm-format">
+            <option value="Reels / 短片">Reels / 短片</option><option value="Carousel 多圖">Carousel 多圖</option>
+            <option value="KOL 聯乘">KOL 聯乘</option><option value="Single Image">Single Image</option>
+            <option value="Giveaway 抽獎">Giveaway 抽獎</option><option value="線下試食 / POSM">線下試食 / POSM</option>
+          </select>
+        </div>
+        <div><label class="flabel">Hero SKU</label><select id="pm-sku"></select></div>
+      </div>
+      <div class="grid-2" style="gap:10px;">
+        <div>
+          <label class="flabel">內容支柱</label>
+          <select id="pm-pillar">
+            <option value="產品種草與賣點">產品種草與賣點</option><option value="節慶禮遇與促銷">節慶禮遇與促銷</option>
+            <option value="場景食譜與用法">場景食譜與用法</option><option value="互動話題與抽獎">互動話題與抽獎</option>
+            <option value="品牌信任與UGC">品牌信任與UGC</option>
+          </select>
+        </div>
+        <div>
+          <label class="flabel">狀態</label>
+          <select id="pm-status">
+            <option value="待策劃">待策劃</option><option value="撰稿中">撰稿中</option>
+            <option value="設計/拍攝中">設計/拍攝中</option><option value="已排程">已排程</option><option value="已發佈">已發佈</option>
+          </select>
+        </div>
+      </div>
+      <div><label class="flabel">標題 Hook</label><input type="text" id="pm-hook"></div>
+      <div><label class="flabel">視覺簡報 Visual Brief</label><input type="text" id="pm-visual"></div>
+      <div><label class="flabel">行動呼籲 CTA</label><input type="text" id="pm-cta"></div>
+      <div class="grid-2" style="gap:10px;">
+        <div><label class="flabel">付費推廣</label><select id="pm-paid"><option value="Y">Y</option><option value="N">N</option></select></div>
+        <div><label class="flabel">預算 (HKD)</label><input type="number" min="0" step="500" id="pm-budget"></div>
+      </div>
+    </div>
+    <div class="modal-foot">
+      <button class="btn btn-danger" id="pm-del-btn" style="margin-right:auto;display:none;" onclick="deletePostFromModal()">刪除貼文</button>
+      <button class="btn btn-outline" onclick="closePostModal()">取消</button>
+      <button class="btn btn-navy" onclick="savePostModal()">儲存貼文</button>
+    </div>
+  </div>
 </div>
-<section>
-<h2>📅 全年週計劃 · 53 Weeks</h2>
-<p class="lead">按級別或季節篩選；每週第二行係備註、主打 SKU 同投放方式。</p>
-<div class="filters" id="filters">
-<button class="on" data-f="all">全部 53 週</button>
-<button data-f="tier:Tier 1 旗艦大促">Tier 1 旗艦大促（14）</button>
-<button data-f="tier:Tier 2 節慶熱點">Tier 2 節慶熱點（19）</button>
-<button data-f="tier:Tier 3 日常種草">Tier 3 日常種草（20）</button>
-<button data-f="season:Winter 冬">冬</button>
-<button data-f="season:Spring 春">春</button>
-<button data-f="season:Summer 夏">夏</button>
-<button data-f="season:Autumn 秋">秋</button>
+
+<!-- ==================== MODAL: ADD / EDIT SKU ==================== -->
+<div class="modal-wrap" id="sku-modal">
+  <div class="modal-box" style="max-width:460px;">
+    <div class="modal-head">
+      <div style="font-weight:800;font-size:0.94rem;" id="sm-title">新增 Hero SKU</div>
+      <button class="close-x" onclick="closeSkuModal()">&times;</button>
+    </div>
+    <div class="modal-body">
+      <input type="hidden" id="sm-idx" value="-1">
+      <div><label class="flabel">SKU 官方型號</label><input type="text" id="sm-code" placeholder="例：QQ Mee Kolok - Classic"></div>
+      <div><label class="flabel">中文名稱與定位</label><input type="text" id="sm-cn" placeholder="例：經典古晉乾撈麵"></div>
+      <div><label class="flabel">主力市場</label><input type="text" id="sm-mkts" placeholder="MY / SG / HK"></div>
+      <div><label class="flabel">核心賣點與場景 Hook</label><textarea id="sm-hook" rows="2"></textarea></div>
+    </div>
+    <div class="modal-foot">
+      <button class="btn btn-outline" onclick="closeSkuModal()">取消</button>
+      <button class="btn btn-teal" onclick="saveSkuModal()">儲存 SKU</button>
+    </div>
+  </div>
 </div>
-<div class="tablewrap"><table>
-<thead><tr><th>週</th><th>日期</th><th>季節</th><th>節日 / 事件</th><th>級別</th><th>內容角度 Hook</th><th>支柱</th><th>平台</th><th>帖文</th><th>Reels</th><th>預算</th><th>狀態</th></tr></thead>
-<tbody id="tbody">
-<tr data-tier="Tier 2 節慶熱點" data-season="Winter 冬" data-month="Jan">
-<td class="w">W01</td>
-<td class="dates">2026-12-28<br><span class="dim">至 2027-01-03</span></td>
-<td><span class="season s-win">Winter 冬</span></td>
-<td>元旦新年 New Year (1/1 Fri)</td>
-<td><span class="tier t2">Tier 2 節慶熱點</span></td>
-<td class="hook">新年健康重啟／元旦聚會零食與家庭補貨</td>
-<td>節慶禮遇與促銷</td>
-<td>IG + FB</td>
-<td class="num">4</td>
-<td class="num">2</td>
-<td class="num">HK$3,500</td>
-<td><span class="status">已排程</span></td>
-</tr>
-<tr class="notes-row" data-tier="Tier 2 節慶熱點" data-season="Winter 冬" data-month="Jan"><td colspan="12" class="notes">💡 1/1 週五元旦公眾假期；提前預告農曆年貨　·　主打 SKU：[冬季/新年主打SKU]　·　投放：Boosted Post</td></tr><tr data-tier="Tier 3 日常種草" data-season="Winter 冬" data-month="Jan">
-<td class="w">W02</td>
-<td class="dates">2027-01-04<br><span class="dim">至 2027-01-10</span></td>
-<td><span class="season s-win">Winter 冬</span></td>
-<td>開學回校 + 年貨預熱</td>
-<td><span class="tier t3">Tier 3 日常種草</span></td>
-<td class="hook">上班族／學生復常早餐與辦公桌充電補給</td>
-<td>場景食譜與用法</td>
-<td>IG + FB + Threads</td>
-<td class="num">3</td>
-<td class="num">1</td>
-<td class="num">HK$2,500</td>
-<td><span class="status">撰稿中</span></td>
-</tr>
-<tr class="notes-row" data-tier="Tier 3 日常種草" data-season="Winter 冬" data-month="Jan"><td colspan="12" class="notes">💡 啟動農曆新年禮盒 KOL 寄樣　·　主打 SKU：[日常回購核心SKU]　·　投放：Always-On 觸及</td></tr><tr data-tier="Tier 1 旗艦大促" data-season="Winter 冬" data-month="Jan">
-<td class="w">W03</td>
-<td class="dates">2027-01-11<br><span class="dim">至 2027-01-17</span></td>
-<td><span class="season s-win">Winter 冬</span></td>
-<td>農曆新年辦年貨早鳥預購（距初一 3 週）</td>
-<td><span class="tier t1">Tier 1 旗艦大促</span></td>
-<td class="hook">年貨禮盒早鳥優惠＋拜年送禮清單攻略</td>
-<td>節慶禮遇與促銷</td>
-<td>IG + FB + 小紅書</td>
-<td class="num">5</td>
-<td class="num">2</td>
-<td class="num">HK$12,000</td>
-<td><span class="status">設計/拍攝中</span></td>
-</tr>
-<tr class="notes-row" data-tier="Tier 1 旗艦大促" data-season="Winter 冬" data-month="Jan"><td colspan="12" class="notes">💡 距大年初一 3 週，超市年貨端架同步曝光　·　主打 SKU：[CNY 限定禮盒]　·　投放：轉換廣告 + 10 KOC</td></tr><tr data-tier="Tier 1 旗艦大促" data-season="Winter 冬" data-month="Jan">
-<td class="w">W04</td>
-<td class="dates">2027-01-18<br><span class="dim">至 2027-01-24</span></td>
-<td><span class="season s-win">Winter 冬</span></td>
-<td>年貨種草升溫＋企業團購衝刺</td>
-<td><span class="tier t1">Tier 1 旗艦大促</span></td>
-<td class="hook">港媽／生活達人實測開箱＋拜年全盒必備</td>
-<td>品牌信任與UGC</td>
-<td>IG + FB + 小紅書</td>
-<td class="num">5</td>
-<td class="num">2</td>
-<td class="num">HK$12,000</td>
-<td><span class="status">待策劃</span></td>
-</tr>
-<tr class="notes-row" data-tier="Tier 1 旗艦大促" data-season="Winter 冬" data-month="Jan"><td colspan="12" class="notes">💡 放大口碑評價與多盒折扣　·　主打 SKU：[CNY 限定禮盒]　·　投放：KOL 白名單 + 轉換廣告</td></tr><tr data-tier="Tier 1 旗艦大促" data-season="Winter 冬" data-month="Jan">
-<td class="w">W05</td>
-<td class="dates">2027-01-25<br><span class="dim">至 2027-01-31</span></td>
-<td><span class="season s-win">Winter 冬</span></td>
-<td>一月發薪週 Super Wed.＋年廿八前團年飯採購高峰</td>
-<td><span class="tier t1">Tier 1 旗艦大促</span></td>
-<td class="hook">團年飯餐桌必備＋超市即買優惠與發薪日加碼</td>
-<td>節慶禮遇與促銷</td>
-<td>IG + FB + 小紅書 + YouTube</td>
-<td class="num">5</td>
-<td class="num">3</td>
-<td class="num">HK$18,000</td>
-<td><span class="status">待策劃</span></td>
-</tr>
-<tr class="notes-row" data-tier="Tier 1 旗艦大促" data-season="Winter 冬" data-month="Jan"><td colspan="12" class="notes">💡 發薪週 Super Wed. 疊加辦年貨高峰，提醒快遞截單　·　主打 SKU：[CNY 限定禮盒 + 家庭裝]　·　投放：大促轉換廣告 + KOL</td></tr><tr data-tier="Tier 1 旗艦大促" data-season="Winter 冬" data-month="Feb">
-<td class="w">W06</td>
-<td class="dates">2027-02-01<br><span class="dim">至 2027-02-07</span></td>
-<td><span class="season s-win">Winter 冬</span></td>
-<td>除夕 (2/5 Fri) &amp; 農曆初一 (2/6 Sat) 丁未羊年</td>
-<td><span class="tier t1">Tier 1 旗艦大促</span></td>
-<td class="hook">拜年賀歲互動短片＋即時門市送禮急救指南</td>
-<td>互動話題與抽獎</td>
-<td>IG + FB + 小紅書</td>
-<td class="num">5</td>
-<td class="num">2</td>
-<td class="num">HK$10,000</td>
-<td><span class="status">待策劃</span></td>
-</tr>
-<tr class="notes-row" data-tier="Tier 1 旗艦大促" data-season="Winter 冬" data-month="Feb"><td colspan="12" class="notes">💡 2027 初一為 2/6 (週六)；提前 1 週鎖定排程　·　主打 SKU：[CNY 禮盒 / 賀年裝]　·　投放：賀歲曝光 + 互動抽獎</td></tr><tr data-tier="Tier 2 節慶熱點" data-season="Spring 春" data-month="Feb">
-<td class="w">W07</td>
-<td class="dates">2027-02-08<br><span class="dim">至 2027-02-14</span></td>
-<td><span class="season s-spr">Spring 春</span></td>
-<td>農曆新年補假 (2/8-2/9) + 情人節 (2/14 Sun)</td>
-<td><span class="tier t2">Tier 2 節慶熱點</span></td>
-<td class="hook">開工利是派對小食＋情人節甜蜜限定搭配</td>
-<td>節慶禮遇與促銷</td>
-<td>IG + FB</td>
-<td class="num">4</td>
-<td class="num">2</td>
-<td class="num">HK$6,000</td>
-<td><span class="status">待策劃</span></td>
-</tr>
-<tr class="notes-row" data-tier="Tier 2 節慶熱點" data-season="Spring 春" data-month="Feb"><td colspan="12" class="notes">💡 2/8-9 補假、2/14 週日情人節；兼顧返工解膩　·　主打 SKU：[情人節/精緻小包裝]　·　投放：情人節精準投放</td></tr><tr data-tier="Tier 3 日常種草" data-season="Spring 春" data-month="Feb">
-<td class="w">W08</td>
-<td class="dates">2027-02-15<br><span class="dim">至 2027-02-21</span></td>
-<td><span class="season s-spr">Spring 春</span></td>
-<td>元宵節 (2/20 Sat) + 年後輕斷食消滯</td>
-<td><span class="tier t3">Tier 3 日常種草</span></td>
-<td class="hook">年後去油解膩／輕負擔健康飲食重啟計畫</td>
-<td>場景食譜與用法</td>
-<td>IG + FB + 小紅書</td>
-<td class="num">3</td>
-<td class="num">2</td>
-<td class="num">HK$4,000</td>
-<td><span class="status">待策劃</span></td>
-</tr>
-<tr class="notes-row" data-tier="Tier 3 日常種草" data-season="Spring 春" data-month="Feb"><td colspan="12" class="notes">💡 切中港人新年後減脂消滯痛點　·　主打 SKU：[低糖/健康機能SKU]　·　投放：成分種草廣告</td></tr><tr data-tier="Tier 3 日常種草" data-season="Spring 春" data-month="Feb">
-<td class="w">W09</td>
-<td class="dates">2027-02-22<br><span class="dim">至 2027-02-28</span></td>
-<td><span class="season s-spr">Spring 春</span></td>
-<td>二月發薪週 Super Wed.＋春季換季預熱</td>
-<td><span class="tier t3">Tier 3 日常種草</span></td>
-<td class="hook">Super Wed. 月底補貨折上折＋用家好評合集</td>
-<td>品牌信任與UGC</td>
-<td>IG + FB + WhatsApp</td>
-<td class="num">4</td>
-<td class="num">1</td>
-<td class="num">HK$4,500</td>
-<td><span class="status">待策劃</span></td>
-</tr>
-<tr class="notes-row" data-tier="Tier 3 日常種草" data-season="Spring 春" data-month="Feb"><td colspan="12" class="notes">💡 WhatsApp 私域派發月底補貨券　·　主打 SKU：[家庭大包裝SKU]　·　投放：再營銷廣告 (Retargeting)</td></tr><tr data-tier="Tier 3 日常種草" data-season="Spring 春" data-month="Mar">
-<td class="w">W10</td>
-<td class="dates">2027-03-01<br><span class="dim">至 2027-03-07</span></td>
-<td><span class="season s-spr">Spring 春</span></td>
-<td>春季回南天／潮濕養生＋三八預熱</td>
-<td><span class="tier t3">Tier 3 日常種草</span></td>
-<td class="hook">春季袪濕養生／換季家居及個人護理貼士</td>
-<td>場景食譜與用法</td>
-<td>IG + FB</td>
-<td class="num">3</td>
-<td class="num">1</td>
-<td class="num">HK$3,000</td>
-<td><span class="status">待策劃</span></td>
-</tr>
-<tr class="notes-row" data-tier="Tier 3 日常種草" data-season="Spring 春" data-month="Mar"><td colspan="12" class="notes">💡 籌備復活節長假與春遊活動素材　·　主打 SKU：[春季適配SKU]　·　投放：Always-On 觸及</td></tr><tr data-tier="Tier 2 節慶熱點" data-season="Spring 春" data-month="Mar">
-<td class="w">W11</td>
-<td class="dates">2027-03-08<br><span class="dim">至 2027-03-14</span></td>
-<td><span class="season s-spr">Spring 春</span></td>
-<td>三八婦女節 (3/8 Mon) 女神節</td>
-<td><span class="tier t2">Tier 2 節慶熱點</span></td>
-<td class="hook">女神節寵愛自己：職場女性 Me-Time 推薦</td>
-<td>產品種草與賣點</td>
-<td>IG + FB + 小紅書</td>
-<td class="num">4</td>
-<td class="num">2</td>
-<td class="num">HK$8,000</td>
-<td><span class="status">待策劃</span></td>
-</tr>
-<tr class="notes-row" data-tier="Tier 2 節慶熱點" data-season="Spring 春" data-month="Mar"><td colspan="12" class="notes">💡 3/8 週一婦女節，主打悅己消費　·　主打 SKU：[女性受眾主打SKU]　·　投放：女性受眾轉換廣告 + KOC</td></tr><tr data-tier="Tier 3 日常種草" data-season="Spring 春" data-month="Mar">
-<td class="w">W12</td>
-<td class="dates">2027-03-15<br><span class="dim">至 2027-03-21</span></td>
-<td><span class="season s-spr">Spring 春</span></td>
-<td>復活節長假前預熱／春遊野餐清單</td>
-<td><span class="tier t3">Tier 3 日常種草</span></td>
-<td class="hook">長假外遊／北上／露營必備輕便攜帶清單</td>
-<td>場景食譜與用法</td>
-<td>IG + FB + Threads</td>
-<td class="num">3</td>
-<td class="num">2</td>
-<td class="num">HK$4,000</td>
-<td><span class="status">待策劃</span></td>
-</tr>
-<tr class="notes-row" data-tier="Tier 3 日常種草" data-season="Spring 春" data-month="Mar"><td colspan="12" class="notes">💡 復活節長假前 1 週預熱　·　主打 SKU：[便攜獨立裝SKU]　·　投放：短片種草推廣</td></tr><tr data-tier="Tier 2 節慶熱點" data-season="Spring 春" data-month="Mar">
-<td class="w">W13</td>
-<td class="dates">2027-03-22<br><span class="dim">至 2027-03-28</span></td>
-<td><span class="season s-spr">Spring 春</span></td>
-<td>復活節長假 (3/26 耶穌受難節 – 3/28 復活節)</td>
-<td><span class="tier t2">Tier 2 節慶熱點</span></td>
-<td class="hook">復活節家庭派對／親子手作食譜＋長假優惠</td>
-<td>節慶禮遇與促銷</td>
-<td>IG + FB</td>
-<td class="num">4</td>
-<td class="num">2</td>
-<td class="num">HK$7,500</td>
-<td><span class="status">待策劃</span></td>
-</tr>
-<tr class="notes-row" data-tier="Tier 2 節慶熱點" data-season="Spring 春" data-month="Mar"><td colspan="12" class="notes">💡 3/26-3/29 四天連假；親子互動高流量期　·　主打 SKU：[親子/分享裝SKU]　·　投放：長假促銷廣告</td></tr><tr data-tier="Tier 3 日常種草" data-season="Spring 春" data-month="Apr">
-<td class="w">W14</td>
-<td class="dates">2027-03-29<br><span class="dim">至 2027-04-04</span></td>
-<td><span class="season s-spr">Spring 春</span></td>
-<td>復活節週一 (3/29 Mon) 連假尾聲＋備戰清明</td>
-<td><span class="tier t3">Tier 3 日常種草</span></td>
-<td class="hook">清明踏青／行山補給＋長假後日常補貨</td>
-<td>互動話題與抽獎</td>
-<td>IG + FB</td>
-<td class="num">3</td>
-<td class="num">1</td>
-<td class="num">HK$3,000</td>
-<td><span class="status">待策劃</span></td>
-</tr>
-<tr class="notes-row" data-tier="Tier 3 日常種草" data-season="Spring 春" data-month="Apr"><td colspan="12" class="notes">💡 提前鎖定母親節禮遇 KOL 名單　·　主打 SKU：[戶外/補水能量SKU]　·　投放：互動推廣</td></tr><tr data-tier="Tier 3 日常種草" data-season="Spring 春" data-month="Apr">
-<td class="w">W15</td>
-<td class="dates">2027-04-05<br><span class="dim">至 2027-04-11</span></td>
-<td><span class="season s-spr">Spring 春</span></td>
-<td>清明節 (4/5 Mon) 連假＋春季上新預告</td>
-<td><span class="tier t3">Tier 3 日常種草</span></td>
-<td class="hook">春日郊遊輕食推薦＋清明連假限時閃購</td>
-<td>產品種草與賣點</td>
-<td>IG + FB</td>
-<td class="num">3</td>
-<td class="num">1</td>
-<td class="num">HK$3,000</td>
-<td><span class="status">待策劃</span></td>
-</tr>
-<tr class="notes-row" data-tier="Tier 3 日常種草" data-season="Spring 春" data-month="Apr"><td colspan="12" class="notes">💡 4/5 週一清明節形成三天連假　·　主打 SKU：[隨身便攜SKU]　·　投放：Always-On 觸及</td></tr><tr data-tier="Tier 2 節慶熱點" data-season="Spring 春" data-month="Apr">
-<td class="w">W16</td>
-<td class="dates">2027-04-12<br><span class="dim">至 2027-04-18</span></td>
-<td><span class="season s-spr">Spring 春</span></td>
-<td>四月中 Super Wed. 春夏新品發布</td>
-<td><span class="tier t2">Tier 2 節慶熱點</span></td>
-<td class="hook">春夏新品／新口味開箱實測＋限時試飲試食</td>
-<td>產品種草與賣點</td>
-<td>IG + FB + 小紅書</td>
-<td class="num">4</td>
-<td class="num">2</td>
-<td class="num">HK$9,500</td>
-<td><span class="status">待策劃</span></td>
-</tr>
-<tr class="notes-row" data-tier="Tier 2 節慶熱點" data-season="Spring 春" data-month="Apr"><td colspan="12" class="notes">💡 配合超市春夏換季上新　·　主打 SKU：[春夏新品SKU]　·　投放：新品試用廣告 + 8 KOC</td></tr><tr data-tier="Tier 3 日常種草" data-season="Summer 夏" data-month="Apr">
-<td class="w">W17</td>
-<td class="dates">2027-04-19<br><span class="dim">至 2027-04-25</span></td>
-<td><span class="season s-sum">Summer 夏</span></td>
-<td>世界地球日 (4/22 Thu) ESG 環保＋大學備考</td>
-<td><span class="tier t3">Tier 3 日常種草</span></td>
-<td class="hook">綠色包裝／減塑理念＋大學生熬夜備考補給</td>
-<td>品牌信任與UGC</td>
-<td>IG + Threads</td>
-<td class="num">3</td>
-<td class="num">1</td>
-<td class="num">HK$3,000</td>
-<td><span class="status">待策劃</span></td>
-</tr>
-<tr class="notes-row" data-tier="Tier 3 日常種草" data-season="Summer 夏" data-month="Apr"><td colspan="12" class="notes">💡 大學進入 Final Exam 季；切入提神/宵夜場景　·　主打 SKU：[環保裝/提神SKU]　·　投放：品牌形象推廣</td></tr><tr data-tier="Tier 2 節慶熱點" data-season="Summer 夏" data-month="Apr">
-<td class="w">W18</td>
-<td class="dates">2027-04-26<br><span class="dim">至 2027-05-02</span></td>
-<td><span class="season s-sum">Summer 夏</span></td>
-<td>五一勞動節 (5/1 Sat) 黃金週＋發薪週 Super Wed.</td>
-<td><span class="tier t2">Tier 2 節慶熱點</span></td>
-<td class="hook">五一黃金週旅客必買手信攻略＋本地消費禮遇</td>
-<td>節慶禮遇與促銷</td>
-<td>IG + FB + 小紅書</td>
-<td class="num">4</td>
-<td class="num">2</td>
-<td class="num">HK$9,000</td>
-<td><span class="status">待策劃</span></td>
-</tr>
-<tr class="notes-row" data-tier="Tier 2 節慶熱點" data-season="Summer 夏" data-month="Apr"><td colspan="12" class="notes">💡 五一黃金週訪港旅客升溫，加強小紅書種草　·　主打 SKU：[港版爆款/手信裝]　·　投放：小紅書打卡 + 轉換廣告</td></tr><tr data-tier="Tier 2 節慶熱點" data-season="Summer 夏" data-month="May">
-<td class="w">W19</td>
-<td class="dates">2027-05-03<br><span class="dim">至 2027-05-09</span></td>
-<td><span class="season s-sum">Summer 夏</span></td>
-<td>母親節 (5/9 Sun) 禮遇高峰</td>
-<td><span class="tier t2">Tier 2 節慶熱點</span></td>
-<td class="hook">寵愛媽媽心意提案：健康禮盒＋親子溫馨短片</td>
-<td>節慶禮遇與促銷</td>
-<td>IG + FB + YouTube</td>
-<td class="num">4</td>
-<td class="num">2</td>
-<td class="num">HK$10,000</td>
-<td><span class="status">待策劃</span></td>
-</tr>
-<tr class="notes-row" data-tier="Tier 2 節慶熱點" data-season="Summer 夏" data-month="May"><td colspan="12" class="notes">💡 5/9 週日母親節；情感敘事易獲高分享　·　主打 SKU：[保健/美肌/高階SKU]　·　投放：節慶轉換廣告 + 親子KOL</td></tr><tr data-tier="Tier 3 日常種草" data-season="Summer 夏" data-month="May">
-<td class="w">W20</td>
-<td class="dates">2027-05-10<br><span class="dim">至 2027-05-16</span></td>
-<td><span class="season s-sum">Summer 夏</span></td>
-<td>佛誕 (5/13 Thu) 假期＋初夏升溫</td>
-<td><span class="tier t3">Tier 3 日常種草</span></td>
-<td class="hook">佛誕素食／清淡養生食譜＋離島週末樂</td>
-<td>場景食譜與用法</td>
-<td>IG + FB</td>
-<td class="num">3</td>
-<td class="num">1</td>
-<td class="num">HK$3,000</td>
-<td><span class="status">待策劃</span></td>
-</tr>
-<tr class="notes-row" data-tier="Tier 3 日常種草" data-season="Summer 夏" data-month="May"><td colspan="12" class="notes">💡 5/13 週四佛誕，不少上班族請週五自製四連假　·　主打 SKU：[天然植物/清淡SKU]　·　投放：Always-On 觸及</td></tr><tr data-tier="Tier 3 日常種草" data-season="Summer 夏" data-month="May">
-<td class="w">W21</td>
-<td class="dates">2027-05-17<br><span class="dim">至 2027-05-23</span></td>
-<td><span class="season s-sum">Summer 夏</span></td>
-<td>520 輕話題＋中小學期終考預熱</td>
-<td><span class="tier t3">Tier 3 日常種草</span></td>
-<td class="hook">初夏降溫冰飲 DIY＋520 情侶買一送一互動</td>
-<td>互動話題與抽獎</td>
-<td>IG + FB + Threads</td>
-<td class="num">3</td>
-<td class="num">2</td>
-<td class="num">HK$4,000</td>
-<td><span class="status">待策劃</span></td>
-</tr>
-<tr class="notes-row" data-tier="Tier 3 日常種草" data-season="Summer 夏" data-month="May"><td colspan="12" class="notes">💡 開始啟動 618 與端午節促銷素材製作　·　主打 SKU：[消暑/冷飲搭配SKU]　·　投放：互動抽獎推廣</td></tr><tr data-tier="Tier 3 日常種草" data-season="Summer 夏" data-month="May">
-<td class="w">W22</td>
-<td class="dates">2027-05-24<br><span class="dim">至 2027-05-30</span></td>
-<td><span class="season s-sum">Summer 夏</span></td>
-<td>五月發薪週 Super Wed.＋備考補給</td>
-<td><span class="tier t3">Tier 3 日常種草</span></td>
-<td class="hook">學生備考護眼／補腦零食＋月底家庭囤貨促銷</td>
-<td>產品種草與賣點</td>
-<td>IG + FB + WhatsApp</td>
-<td class="num">4</td>
-<td class="num">1</td>
-<td class="num">HK$4,500</td>
-<td><span class="status">待策劃</span></td>
-</tr>
-<tr class="notes-row" data-tier="Tier 3 日常種草" data-season="Summer 夏" data-month="May"><td colspan="12" class="notes">💡 針對家長群體切入溫書補給痛點　·　主打 SKU：[健康零食/飲品SKU]　·　投放：Retargeting 補貨廣告</td></tr><tr data-tier="Tier 3 日常種草" data-season="Summer 夏" data-month="Jun">
-<td class="w">W23</td>
-<td class="dates">2027-05-31<br><span class="dim">至 2027-06-06</span></td>
-<td><span class="season s-sum">Summer 夏</span></td>
-<td>兒童節 (6/1)＋端午食糭消滯預熱</td>
-<td><span class="tier t3">Tier 3 日常種草</span></td>
-<td class="hook">食糭消滯搭配推薦＋親子解壓小食</td>
-<td>場景食譜與用法</td>
-<td>IG + FB</td>
-<td class="num">3</td>
-<td class="num">1</td>
-<td class="num">HK$3,500</td>
-<td><span class="status">待策劃</span></td>
-</tr>
-<tr class="notes-row" data-tier="Tier 3 日常種草" data-season="Summer 夏" data-month="Jun"><td colspan="12" class="notes">💡 中學進入期終大考週　·　主打 SKU：[解膩茶飲/輕食SKU]　·　投放：Always-On 觸及</td></tr><tr data-tier="Tier 2 節慶熱點" data-season="Summer 夏" data-month="Jun">
-<td class="w">W24</td>
-<td class="dates">2027-06-07<br><span class="dim">至 2027-06-13</span></td>
-<td><span class="season s-sum">Summer 夏</span></td>
-<td>端午節 (6/9 Wed) Super Wed. 雙重熱點</td>
-<td><span class="tier t2">Tier 2 節慶熱點</span></td>
-<td class="hook">端午龍舟消暑攻略＋食糭絕配特飲限時優惠</td>
-<td>節慶禮遇與促銷</td>
-<td>IG + FB + 小紅書</td>
-<td class="num">4</td>
-<td class="num">2</td>
-<td class="num">HK$7,500</td>
-<td><span class="status">待策劃</span></td>
-</tr>
-<tr class="notes-row" data-tier="Tier 2 節慶熱點" data-season="Summer 夏" data-month="Jun"><td colspan="12" class="notes">💡 6/9 端午節適逢週三，順勢放大 Super Wed. 聲量　·　主打 SKU：[解膩/冰爽主打SKU]　·　投放：節慶轉換廣告</td></tr><tr data-tier="Tier 1 旗艦大促" data-season="Summer 夏" data-month="Jun">
-<td class="w">W25</td>
-<td class="dates">2027-06-14<br><span class="dim">至 2027-06-20</span></td>
-<td><span class="season s-sum">Summer 夏</span></td>
-<td>618 年中電商大促 (6/18 Fri) + 父親節 (6/20 Sun)</td>
-<td><span class="tier t1">Tier 1 旗艦大促</span></td>
-<td class="hook">618 網店年中最大折扣＋父親節實用好禮推薦</td>
-<td>節慶禮遇與促銷</td>
-<td>IG + FB + 小紅書 + YouTube</td>
-<td class="num">5</td>
-<td class="num">2</td>
-<td class="num">HK$14,000</td>
-<td><span class="status">待策劃</span></td>
-</tr>
-<tr class="notes-row" data-tier="Tier 1 旗艦大促" data-season="Summer 夏" data-month="Jun"><td colspan="12" class="notes">💡 6/18 週五 + 6/20 父親節，線上線下雙重轉化　·　主打 SKU：[網店組合裝/男士SKU]　·　投放：618 全漏斗轉換廣告</td></tr><tr data-tier="Tier 3 日常種草" data-season="Summer 夏" data-month="Jun">
-<td class="w">W26</td>
-<td class="dates">2027-06-21<br><span class="dim">至 2027-06-27</span></td>
-<td><span class="season s-sum">Summer 夏</span></td>
-<td>六月底發薪週 Super Wed. + 暑假前奏</td>
-<td><span class="tier t3">Tier 3 日常種草</span></td>
-<td class="hook">試後活動／暑假派對清單＋發薪日限時搶購</td>
-<td>互動話題與抽獎</td>
-<td>IG + FB</td>
-<td class="num">3</td>
-<td class="num">2</td>
-<td class="num">HK$4,500</td>
-<td><span class="status">待策劃</span></td>
-</tr>
-<tr class="notes-row" data-tier="Tier 3 日常種草" data-season="Summer 夏" data-month="Jun"><td colspan="12" class="notes">💡 中小學陸續考完試進入試後輕鬆期　·　主打 SKU：[大包裝分享裝SKU]　·　投放：短片種草推廣</td></tr><tr data-tier="Tier 2 節慶熱點" data-season="Summer 夏" data-month="Jul">
-<td class="w">W27</td>
-<td class="dates">2027-06-28<br><span class="dim">至 2027-07-04</span></td>
-<td><span class="season s-sum">Summer 夏</span></td>
-<td>香港特區成立紀念日 (7/1 Thu)</td>
-<td><span class="tier t2">Tier 2 節慶熱點</span></td>
-<td class="hook">7.1 假期留港消費優惠＋盛夏消暑必備清單</td>
-<td>節慶禮遇與促銷</td>
-<td>IG + FB + WhatsApp</td>
-<td class="num">4</td>
-<td class="num">2</td>
-<td class="num">HK$6,500</td>
-<td><span class="status">待策劃</span></td>
-</tr>
-<tr class="notes-row" data-tier="Tier 2 節慶熱點" data-season="Summer 夏" data-month="Jul"><td colspan="12" class="notes">💡 7/1 週四假期；配合本地餐飲/零售聯動優惠　·　主打 SKU：[消暑/人氣爆款SKU]　·　投放：假期促銷廣告</td></tr><tr data-tier="Tier 2 節慶熱點" data-season="Summer 夏" data-month="Jul">
-<td class="w">W28</td>
-<td class="dates">2027-07-05<br><span class="dim">至 2027-07-11</span></td>
-<td><span class="season s-sum">Summer 夏</span></td>
-<td>暑假正式開始 Summer Holiday</td>
-<td><span class="tier t2">Tier 2 節慶熱點</span></td>
-<td class="hook">暑假親子在家 DIY 食譜／戶外防暑必備好物</td>
-<td>場景食譜與用法</td>
-<td>IG + FB + 小紅書</td>
-<td class="num">4</td>
-<td class="num">2</td>
-<td class="num">HK$8,500</td>
-<td><span class="status">待策劃</span></td>
-</tr>
-<tr class="notes-row" data-tier="Tier 2 節慶熱點" data-season="Summer 夏" data-month="Jul"><td colspan="12" class="notes">💡 香港中小學及幼稚園陸續放暑假，家庭高頻消費期　·　主打 SKU：[夏季主力/親子SKU]　·　投放：親子 KOL 合作</td></tr><tr data-tier="Tier 2 節慶熱點" data-season="Summer 夏" data-month="Jul">
-<td class="w">W29</td>
-<td class="dates">2027-07-12<br><span class="dim">至 2027-07-18</span></td>
-<td><span class="season s-sum">Summer 夏</span></td>
-<td>盛夏酷暑高峰 + 香港書展檔期</td>
-<td><span class="tier t2">Tier 2 節慶熱點</span></td>
-<td class="hook">酷熱天氣降溫秘笈＋書展逛展能量補給</td>
-<td>產品種草與賣點</td>
-<td>IG + FB + Threads</td>
-<td class="num">4</td>
-<td class="num">2</td>
-<td class="num">HK$7,000</td>
-<td><span class="status">待策劃</span></td>
-</tr>
-<tr class="notes-row" data-tier="Tier 2 節慶熱點" data-season="Summer 夏" data-month="Jul"><td colspan="12" class="notes">💡 配合 7 月中香港書展及動漫節人流熱度　·　主打 SKU：[清涼/即飲即食SKU]　·　投放：夏季轉換廣告</td></tr><tr data-tier="Tier 3 日常種草" data-season="Summer 夏" data-month="Jul">
-<td class="w">W30</td>
-<td class="dates">2027-07-19<br><span class="dim">至 2027-07-25</span></td>
-<td><span class="season s-sum">Summer 夏</span></td>
-<td>夏日戶外／沙灘／水上活動週</td>
-<td><span class="tier t3">Tier 3 日常種草</span></td>
-<td class="hook">沙灘/船P 打卡必備＋UGC 用家實拍徵集</td>
-<td>品牌信任與UGC</td>
-<td>IG + Threads</td>
-<td class="num">3</td>
-<td class="num">2</td>
-<td class="num">HK$4,500</td>
-<td><span class="status">待策劃</span></td>
-</tr>
-<tr class="notes-row" data-tier="Tier 3 日常種草" data-season="Summer 夏" data-month="Jul"><td colspan="12" class="notes">💡 提前啟動 8 月 Back to School 與中秋禮盒籌備　·　主打 SKU：[夏日顏值擔當SKU]　·　投放：Reels 觸及放大</td></tr><tr data-tier="Tier 3 日常種草" data-season="Summer 夏" data-month="Jul">
-<td class="w">W31</td>
-<td class="dates">2027-07-26<br><span class="dim">至 2027-08-01</span></td>
-<td><span class="season s-sum">Summer 夏</span></td>
-<td>七月底發薪週 Super Wed.＋親子旅遊旺季</td>
-<td><span class="tier t3">Tier 3 日常種草</span></td>
-<td class="hook">Super Wed. 盛夏狂減＋全家外遊行李必帶好物</td>
-<td>節慶禮遇與促銷</td>
-<td>IG + FB + WhatsApp</td>
-<td class="num">4</td>
-<td class="num">1</td>
-<td class="num">HK$5,000</td>
-<td><span class="status">待策劃</span></td>
-</tr>
-<tr class="notes-row" data-tier="Tier 3 日常種草" data-season="Summer 夏" data-month="Jul"><td colspan="12" class="notes">💡 中秋禮盒早鳥頁面及 KOL 寄樣須於下月啟動　·　主打 SKU：[家庭囤貨裝/旅行裝]　·　投放：Retargeting 廣告</td></tr><tr data-tier="Tier 3 日常種草" data-season="Summer 夏" data-month="Aug">
-<td class="w">W32</td>
-<td class="dates">2027-08-02<br><span class="dim">至 2027-08-08</span></td>
-<td><span class="season s-sum">Summer 夏</span></td>
-<td>暑假中段／親子旅遊與宅家娛樂</td>
-<td><span class="tier t3">Tier 3 日常種草</span></td>
-<td class="hook">機艙/車程零嘴推薦＋夏日宅家冰點食譜</td>
-<td>場景食譜與用法</td>
-<td>IG + FB + 小紅書</td>
-<td class="num">3</td>
-<td class="num">1</td>
-<td class="num">HK$3,500</td>
-<td><span class="status">待策劃</span></td>
-</tr>
-<tr class="notes-row" data-tier="Tier 3 日常種草" data-season="Summer 夏" data-month="Aug"><td colspan="12" class="notes">💡 配合港人暑假外遊熱潮　·　主打 SKU：[旅行裝/獨立包裝]　·　投放：Always-On 觸及</td></tr><tr data-tier="Tier 2 節慶熱點" data-season="Summer 夏" data-month="Aug">
-<td class="w">W33</td>
-<td class="dates">2027-08-09<br><span class="dim">至 2027-08-15</span></td>
-<td><span class="season s-sum">Summer 夏</span></td>
-<td>Back to School 開學預備啟動</td>
-<td><span class="tier t2">Tier 2 節慶熱點</span></td>
-<td class="hook">開學採購清單：書包必備健康零食／護眼方案</td>
-<td>產品種草與賣點</td>
-<td>IG + FB</td>
-<td class="num">4</td>
-<td class="num">2</td>
-<td class="num">HK$8,000</td>
-<td><span class="status">待策劃</span></td>
-</tr>
-<tr class="notes-row" data-tier="Tier 2 節慶熱點" data-season="Summer 夏" data-month="Aug"><td colspan="12" class="notes">💡 開學前 3 週，家長採購意願顯著上升　·　主打 SKU：[學生營養/開學組合]　·　投放：家長受眾轉換廣告</td></tr><tr data-tier="Tier 1 旗艦大促" data-season="Summer 夏" data-month="Aug">
-<td class="w">W34</td>
-<td class="dates">2027-08-16<br><span class="dim">至 2027-08-22</span></td>
-<td><span class="season s-sum">Summer 夏</span></td>
-<td>中秋早鳥預購啟動（距中秋 4 週）</td>
-<td><span class="tier t1">Tier 1 旗艦大促</span></td>
-<td class="hook">中秋早鳥禮盒搶先訂＋企業送禮團購優惠</td>
-<td>節慶禮遇與促銷</td>
-<td>IG + FB + 小紅書</td>
-<td class="num">5</td>
-<td class="num">2</td>
-<td class="num">HK$12,000</td>
-<td><span class="status">待策劃</span></td>
-</tr>
-<tr class="notes-row" data-tier="Tier 1 旗艦大促" data-season="Summer 夏" data-month="Aug"><td colspan="12" class="notes">💡 2027 中秋為 9/15 (週三)；提前 4 週打早鳥　·　主打 SKU：[中秋限定禮盒]　·　投放：早鳥轉換 + 企業留資</td></tr><tr data-tier="Tier 2 節慶熱點" data-season="Summer 夏" data-month="Aug">
-<td class="w">W35</td>
-<td class="dates">2027-08-23<br><span class="dim">至 2027-08-29</span></td>
-<td><span class="season s-sum">Summer 夏</span></td>
-<td>八月發薪週 Super Wed.＋開學前最後衝刺</td>
-<td><span class="tier t2">Tier 2 節慶熱點</span></td>
-<td class="hook">開學最後補貨優惠＋Super Wed. 買滿即送贈品</td>
-<td>節慶禮遇與促銷</td>
-<td>IG + FB + WhatsApp</td>
-<td class="num">4</td>
-<td class="num">2</td>
-<td class="num">HK$7,500</td>
-<td><span class="status">待策劃</span></td>
-</tr>
-<tr class="notes-row" data-tier="Tier 2 節慶熱點" data-season="Summer 夏" data-month="Aug"><td colspan="12" class="notes">💡 同步推進中秋 KOL 開箱短片上線　·　主打 SKU：[開學必備/早餐SKU]　·　投放：開學轉換廣告</td></tr><tr data-tier="Tier 2 節慶熱點" data-season="Summer 夏" data-month="Sep">
-<td class="w">W36</td>
-<td class="dates">2027-08-30<br><span class="dim">至 2027-09-05</span></td>
-<td><span class="season s-sum">Summer 夏</span></td>
-<td>開學週 Back to School (9/1 Wed)</td>
-<td><span class="tier t2">Tier 2 節慶熱點</span></td>
-<td class="hook">9 月開學打氣週：5 分鐘快手早餐／放學健康茶點</td>
-<td>場景食譜與用法</td>
-<td>IG + FB + Threads</td>
-<td class="num">4</td>
-<td class="num">2</td>
-<td class="num">HK$6,500</td>
-<td><span class="status">待策劃</span></td>
-</tr>
-<tr class="notes-row" data-tier="Tier 2 節慶熱點" data-season="Summer 夏" data-month="Sep"><td colspan="12" class="notes">💡 9/1 週三開學日；同步進入中秋送禮黃金期　·　主打 SKU：[快手早餐/小包裝SKU]　·　投放：短片種草 + KOC</td></tr><tr data-tier="Tier 1 旗艦大促" data-season="Autumn 秋" data-month="Sep">
-<td class="w">W37</td>
-<td class="dates">2027-09-06<br><span class="dim">至 2027-09-12</span></td>
-<td><span class="season s-aut">Autumn 秋</span></td>
-<td>中秋送禮採購高峰週</td>
-<td><span class="tier t1">Tier 1 旗艦大促</span></td>
-<td class="hook">中秋送禮體面指南＋超市/網店最後現貨搶購</td>
-<td>節慶禮遇與促銷</td>
-<td>IG + FB + 小紅書 + YouTube</td>
-<td class="num">5</td>
-<td class="num">3</td>
-<td class="num">HK$18,000</td>
-<td><span class="status">待策劃</span></td>
-</tr>
-<tr class="notes-row" data-tier="Tier 1 旗艦大促" data-season="Autumn 秋" data-month="Sep"><td colspan="12" class="notes">💡 全年中秋流量最高峰，門市與線上齊發　·　主打 SKU：[中秋禮盒 + 團圓裝]　·　投放：中秋轉換廣告 + 15 KOC</td></tr><tr data-tier="Tier 1 旗艦大促" data-season="Autumn 秋" data-month="Sep">
-<td class="w">W38</td>
-<td class="dates">2027-09-13<br><span class="dim">至 2027-09-19</span></td>
-<td><span class="season s-aut">Autumn 秋</span></td>
-<td>中秋節 (9/15 Wed) &amp; 翌日假期 (9/16 Thu)</td>
-<td><span class="tier t1">Tier 1 旗艦大促</span></td>
-<td class="hook">中秋賞月聚會食譜＋月餅解膩絕配互動抽獎</td>
-<td>互動話題與抽獎</td>
-<td>IG + FB + 小紅書</td>
-<td class="num">5</td>
-<td class="num">2</td>
-<td class="num">HK$11,000</td>
-<td><span class="status">待策劃</span></td>
-</tr>
-<tr class="notes-row" data-tier="Tier 1 旗艦大促" data-season="Autumn 秋" data-month="Sep"><td colspan="12" class="notes">💡 9/15 週三中秋、9/16 週四公眾假期　·　主打 SKU：[茶飲/聚會零食SKU]　·　投放：節慶互動 + 即時觸及</td></tr><tr data-tier="Tier 3 日常種草" data-season="Autumn 秋" data-month="Sep">
-<td class="w">W39</td>
-<td class="dates">2027-09-20<br><span class="dim">至 2027-09-26</span></td>
-<td><span class="season s-aut">Autumn 秋</span></td>
-<td>秋分入秋換季滋潤＋國慶預熱</td>
-<td><span class="tier t3">Tier 3 日常種草</span></td>
-<td class="hook">秋燥轉季潤喉護膚／換季居家必備好物</td>
-<td>產品種草與賣點</td>
-<td>IG + FB</td>
-<td class="num">3</td>
-<td class="num">1</td>
-<td class="num">HK$3,500</td>
-<td><span class="status">待策劃</span></td>
-</tr>
-<tr class="notes-row" data-tier="Tier 3 日常種草" data-season="Autumn 秋" data-month="Sep"><td colspan="12" class="notes">💡 預熱國慶與重陽雙連假　·　主打 SKU：[秋季滋潤/養生SKU]　·　投放：Always-On 觸及</td></tr><tr data-tier="Tier 2 節慶熱點" data-season="Autumn 秋" data-month="Sep">
-<td class="w">W40</td>
-<td class="dates">2027-09-27<br><span class="dim">至 2027-10-03</span></td>
-<td><span class="season s-aut">Autumn 秋</span></td>
-<td>國慶日 (10/1 Fri) 黃金週連假</td>
-<td><span class="tier t2">Tier 2 節慶熱點</span></td>
-<td class="hook">國慶黃金週旅客手信必買＋本地三天連假優惠</td>
-<td>節慶禮遇與促銷</td>
-<td>IG + FB + 小紅書</td>
-<td class="num">4</td>
-<td class="num">2</td>
-<td class="num">HK$9,000</td>
-<td><span class="status">待策劃</span></td>
-</tr>
-<tr class="notes-row" data-tier="Tier 2 節慶熱點" data-season="Autumn 秋" data-month="Sep"><td colspan="12" class="notes">💡 10/1 週五國慶三天連假；旅遊消費旺季　·　主打 SKU：[爆款禮盒/手信裝]　·　投放：小紅書打卡 + 促銷廣告</td></tr><tr data-tier="Tier 2 節慶熱點" data-season="Autumn 秋" data-month="Oct">
-<td class="w">W41</td>
-<td class="dates">2027-10-04<br><span class="dim">至 2027-10-10</span></td>
-<td><span class="season s-aut">Autumn 秋</span></td>
-<td>重陽節 (10/8 Fri) 敬老登高連假</td>
-<td><span class="tier t2">Tier 2 節慶熱點</span></td>
-<td class="hook">重陽行山補給清單＋孝親長輩健康好物推薦</td>
-<td>品牌信任與UGC</td>
-<td>IG + FB</td>
-<td class="num">3</td>
-<td class="num">1</td>
-<td class="num">HK$4,500</td>
-<td><span class="status">待策劃</span></td>
-</tr>
-<tr class="notes-row" data-tier="Tier 2 節慶熱點" data-season="Autumn 秋" data-month="Oct"><td colspan="12" class="notes">💡 10/8 週五重陽節再迎三天連假　·　主打 SKU：[長輩健康/行山補給]　·　投放：精準族群投放</td></tr><tr data-tier="Tier 3 日常種草" data-season="Autumn 秋" data-month="Oct">
-<td class="w">W42</td>
-<td class="dates">2027-10-11<br><span class="dim">至 2027-10-17</span></td>
-<td><span class="season s-aut">Autumn 秋</span></td>
-<td>十月中 Super Wed. + 雙11 預熱籌備</td>
-<td><span class="tier t3">Tier 3 日常種草</span></td>
-<td class="hook">秋日行山露營好物實測＋Super Wed. 會員專屬日</td>
-<td>場景食譜與用法</td>
-<td>IG + FB + WhatsApp</td>
-<td class="num">4</td>
-<td class="num">1</td>
-<td class="num">HK$4,500</td>
-<td><span class="status">待策劃</span></td>
-</tr>
-<tr class="notes-row" data-tier="Tier 3 日常種草" data-season="Autumn 秋" data-month="Oct"><td colspan="12" class="notes">💡 鎖定雙11與聖誕檔期全部優惠機制與主視覺　·　主打 SKU：[戶外/常備SKU]　·　投放：會員私域轉化</td></tr><tr data-tier="Tier 3 日常種草" data-season="Winter 冬" data-month="Oct">
-<td class="w">W43</td>
-<td class="dates">2027-10-18<br><span class="dim">至 2027-10-24</span></td>
-<td><span class="season s-win">Winter 冬</span></td>
-<td>萬聖節前夕預熱＋派對靈感</td>
-<td><span class="tier t3">Tier 3 日常種草</span></td>
-<td class="hook">萬聖節派對創意零食／暗黑系趣味視覺互動</td>
-<td>互動話題與抽獎</td>
-<td>IG + Threads</td>
-<td class="num">3</td>
-<td class="num">2</td>
-<td class="num">HK$4,500</td>
-<td><span class="status">待策劃</span></td>
-</tr>
-<tr class="notes-row" data-tier="Tier 3 日常種草" data-season="Winter 冬" data-month="Oct"><td colspan="12" class="notes">💡 輕量趣味 Reels 提升年輕客群互動　·　主打 SKU：[派對零食/限定味]　·　投放：互動吸粉廣告</td></tr><tr data-tier="Tier 2 節慶熱點" data-season="Winter 冬" data-month="Oct">
-<td class="w">W44</td>
-<td class="dates">2027-10-25<br><span class="dim">至 2027-10-31</span></td>
-<td><span class="season s-win">Winter 冬</span></td>
-<td>萬聖節 (10/31 Sun) + 十月發薪週 + 雙11 早鳥</td>
-<td><span class="tier t2">Tier 2 節慶熱點</span></td>
-<td class="hook">萬聖節週末派對＋雙11 購物車預先加購攻略</td>
-<td>節慶禮遇與促銷</td>
-<td>IG + FB + 小紅書</td>
-<td class="num">4</td>
-<td class="num">2</td>
-<td class="num">HK$8,500</td>
-<td><span class="status">待策劃</span></td>
-</tr>
-<tr class="notes-row" data-tier="Tier 2 節慶熱點" data-season="Winter 冬" data-month="Oct"><td colspan="12" class="notes">💡 10/31 週日萬聖節；同步啟動雙11 蓄水　·　主打 SKU：[主力爆款囤貨組合]　·　投放：雙11 預熱加購廣告</td></tr><tr data-tier="Tier 1 旗艦大促" data-season="Winter 冬" data-month="Nov">
-<td class="w">W45</td>
-<td class="dates">2027-11-01<br><span class="dim">至 2027-11-07</span></td>
-<td><span class="season s-win">Winter 冬</span></td>
-<td>雙11 狂歡前哨戰 (11/1-11/7)</td>
-<td><span class="tier t1">Tier 1 旗艦大促</span></td>
-<td class="hook">雙11 全年最強囤貨清單＋KOL 真實回購推薦</td>
-<td>品牌信任與UGC</td>
-<td>IG + FB + 小紅書</td>
-<td class="num">5</td>
-<td class="num">2</td>
-<td class="num">HK$15,000</td>
-<td><span class="status">待策劃</span></td>
-</tr>
-<tr class="notes-row" data-tier="Tier 1 旗艦大促" data-season="Winter 冬" data-month="Nov"><td colspan="12" class="notes">💡 放大用家好評與多件折上折機制　·　主打 SKU：[全年爆款多件裝]　·　投放：KOL 白名單 + 轉換廣告</td></tr><tr data-tier="Tier 1 旗艦大促" data-season="Winter 冬" data-month="Nov">
-<td class="w">W46</td>
-<td class="dates">2027-11-08<br><span class="dim">至 2027-11-14</span></td>
-<td><span class="season s-win">Winter 冬</span></td>
-<td>雙11 光棍節大促高峰 (11/11 Thu)</td>
-<td><span class="tier t1">Tier 1 旗艦大促</span></td>
-<td class="hook">11.11 限時閃購倒數＋滿額贈禮最後衝刺</td>
-<td>節慶禮遇與促銷</td>
-<td>IG + FB + 小紅書 + YouTube</td>
-<td class="num">6</td>
-<td class="num">3</td>
-<td class="num">HK$20,000</td>
-<td><span class="status">待策劃</span></td>
-</tr>
-<tr class="notes-row" data-tier="Tier 1 旗艦大促" data-season="Winter 冬" data-month="Nov"><td colspan="12" class="notes">💡 全年線上成交核心高峰；即時監控 ROAS 調價　·　主打 SKU：[全線主力囤貨組合]　·　投放：大促高峰全漏斗投放</td></tr><tr data-tier="Tier 3 日常種草" data-season="Winter 冬" data-month="Nov">
-<td class="w">W47</td>
-<td class="dates">2027-11-15<br><span class="dim">至 2027-11-21</span></td>
-<td><span class="season s-win">Winter 冬</span></td>
-<td>深秋轉涼／火鍋與暖身季</td>
-<td><span class="tier t3">Tier 3 日常種草</span></td>
-<td class="hook">入冬打邊爐／暖心熱飲搭配指南</td>
-<td>場景食譜與用法</td>
-<td>IG + FB</td>
-<td class="num">3</td>
-<td class="num">2</td>
-<td class="num">HK$4,000</td>
-<td><span class="status">待策劃</span></td>
-</tr>
-<tr class="notes-row" data-tier="Tier 3 日常種草" data-season="Winter 冬" data-month="Nov"><td colspan="12" class="notes">💡 同步釋出聖誕禮盒預告與企業訂購資訊　·　主打 SKU：[冬季暖身/火鍋配搭]　·　投放：內容種草推廣</td></tr><tr data-tier="Tier 1 旗艦大促" data-season="Winter 冬" data-month="Nov">
-<td class="w">W48</td>
-<td class="dates">2027-11-22<br><span class="dim">至 2027-11-28</span></td>
-<td><span class="season s-win">Winter 冬</span></td>
-<td>Black Friday (11/26 Fri) &amp; Cyber Monday</td>
-<td><span class="tier t1">Tier 1 旗艦大促</span></td>
-<td class="hook">黑色星期五限時下殺＋海外/高端線年終禮遇</td>
-<td>節慶禮遇與促銷</td>
-<td>IG + FB + WhatsApp</td>
-<td class="num">5</td>
-<td class="num">2</td>
-<td class="num">HK$13,000</td>
-<td><span class="status">待策劃</span></td>
-</tr>
-<tr class="notes-row" data-tier="Tier 1 旗艦大促" data-season="Winter 冬" data-month="Nov"><td colspan="12" class="notes">💡 香港高消費力族群極重視 Black Friday 檔期　·　主打 SKU：[高端/禮盒/明星SKU]　·　投放：Black Friday 轉換廣告</td></tr><tr data-tier="Tier 1 旗艦大促" data-season="Winter 冬" data-month="Dec">
-<td class="w">W49</td>
-<td class="dates">2027-11-29<br><span class="dim">至 2027-12-05</span></td>
-<td><span class="season s-win">Winter 冬</span></td>
-<td>十二月聖誕季開跑 + 聖誕禮盒預購</td>
-<td><span class="tier t1">Tier 1 旗艦大促</span></td>
-<td class="hook">聖誕交換禮物 HK$100–$300 預算指南</td>
-<td>節慶禮遇與促銷</td>
-<td>IG + FB + 小紅書</td>
-<td class="num">5</td>
-<td class="num">2</td>
-<td class="num">HK$14,000</td>
-<td><span class="status">待策劃</span></td>
-</tr>
-<tr class="notes-row" data-tier="Tier 1 旗艦大促" data-season="Winter 冬" data-month="Dec"><td colspan="12" class="notes">💡 提前 3 週搶佔聖誕禮物搜尋與清單心智　·　主打 SKU：[聖誕限定禮盒]　·　投放：聖誕送禮搜尋+社媒廣告</td></tr><tr data-tier="Tier 2 節慶熱點" data-season="Winter 冬" data-month="Dec">
-<td class="w">W50</td>
-<td class="dates">2027-12-06<br><span class="dim">至 2027-12-12</span></td>
-<td><span class="season s-win">Winter 冬</span></td>
-<td>雙12 年終加碼 (12/12 Sun) + Super Wed.</td>
-<td><span class="tier t2">Tier 2 節慶熱點</span></td>
-<td class="hook">雙12 聖誕派對採購補單＋Super Wed. 雙重疊加</td>
-<td>節慶禮遇與促銷</td>
-<td>IG + FB + 小紅書</td>
-<td class="num">4</td>
-<td class="num">2</td>
-<td class="num">HK$11,000</td>
-<td><span class="status">待策劃</span></td>
-</tr>
-<tr class="notes-row" data-tier="Tier 2 節慶熱點" data-season="Winter 冬" data-month="Dec"><td colspan="12" class="notes">💡 12/12 週日雙12；推動派對大包裝銷量　·　主打 SKU：[派對分享裝/禮盒]　·　投放：轉換廣告 + KOC 開箱</td></tr><tr data-tier="Tier 1 旗艦大促" data-season="Winter 冬" data-month="Dec">
-<td class="w">W51</td>
-<td class="dates">2027-12-13<br><span class="dim">至 2027-12-19</span></td>
-<td><span class="season s-win">Winter 冬</span></td>
-<td>聖誕派對高峰前週 + 冬至預熱</td>
-<td><span class="tier t1">Tier 1 旗艦大促</span></td>
-<td class="hook">冬至做節加餸＋聖誕派對零食/飲品急救清單</td>
-<td>場景食譜與用法</td>
-<td>IG + FB + YouTube</td>
-<td class="num">5</td>
-<td class="num">3</td>
-<td class="num">HK$16,000</td>
-<td><span class="status">待策劃</span></td>
-</tr>
-<tr class="notes-row" data-tier="Tier 1 旗艦大促" data-season="Winter 冬" data-month="Dec"><td colspan="12" class="notes">💡 門市與網店最後快遞截單日清晰提示　·　主打 SKU：[節慶家庭裝/禮盒]　·　投放：全渠道節慶衝刺投放</td></tr><tr data-tier="Tier 1 旗艦大促" data-season="Winter 冬" data-month="Dec">
-<td class="w">W52</td>
-<td class="dates">2027-12-20<br><span class="dim">至 2027-12-26</span></td>
-<td><span class="season s-win">Winter 冬</span></td>
-<td>冬至 (12/22 Wed) &amp; 聖誕節 (12/25 Sat)</td>
-<td><span class="tier t1">Tier 1 旗艦大促</span></td>
-<td class="hook">冬至團圓溫情帖＋聖誕快樂互動抽獎與門市優惠</td>
-<td>互動話題與抽獎</td>
-<td>IG + FB + 小紅書</td>
-<td class="num">5</td>
-<td class="num">2</td>
-<td class="num">HK$12,000</td>
-<td><span class="status">待策劃</span></td>
-</tr>
-<tr class="notes-row" data-tier="Tier 1 旗艦大促" data-season="Winter 冬" data-month="Dec"><td colspan="12" class="notes">💡 12/22 冬至適逢週三；12/25 聖誕週六　·　主打 SKU：[聖誕禮盒/熱賣SKU]　·　投放：節慶高互動曝光</td></tr><tr data-tier="Tier 2 節慶熱點" data-season="Winter 冬" data-month="Dec">
-<td class="w">W53</td>
-<td class="dates">2027-12-27<br><span class="dim">至 2028-01-02</span></td>
-<td><span class="season s-win">Winter 冬</span></td>
-<td>聖誕補假 (12/27 Mon) + 跨年倒數 (12/31 Fri) + 2028 元旦</td>
-<td><span class="tier t2">Tier 2 節慶熱點</span></td>
-<td class="hook">2027 年度熱賣回顧＋跨年派對特惠與 2028 農曆年預告</td>
-<td>品牌信任與UGC</td>
-<td>IG + FB + WhatsApp</td>
-<td class="num">4</td>
-<td class="num">2</td>
-<td class="num">HK$6,500</td>
-<td><span class="status">待策劃</span></td>
-</tr>
-<tr class="notes-row" data-tier="Tier 2 節慶熱點" data-season="Winter 冬" data-month="Dec"><td colspan="12" class="notes">💡 12/27 補假、12/31 跨年；銜接 2028/1/26 農曆新年超前預熱　·　主打 SKU：[年度 Top 3 爆款]　·　投放：年終回顧＋會員續購</td></tr>
-</tbody></table></div>
-<p class="lead" id="count"></p>
-</section>
-<section>
-<h2>✨ 範例帖文 · 16 Sample Posts</h2>
-<p class="lead">頭 16 條已排程／撰稿中嘅帖文，2026 年 12 月 30 日至 2027 年 2 月 26 日。</p>
-<div class="grid">
-<article class="card">
-<div class="card-top"><span class="pid">P27-001</span><span class="pdate">2026-12-30</span></div>
-<h3>【Super Wed. 限時加碼】跨年派對補貨低至 75 折！</h3>
-<p class="meta">Super Wed. 元旦預告 · Carousel 多圖輪播 · IG + FB</p>
-<p class="visual">🎨 5張高對比產品圖＋醒目價錢牌＋超市貨架實拍</p>
-<p class="cta">👉 點擊 Bio Link 領電子券／門市即買</p>
-<div class="card-foot"><span>預算 HK$1,500</span><span>Content A</span><span class="status">已排程</span></div>
-<div class="metrics">觸及 18,500 · 讚好 420 · 留言 195</div>
-</article><article class="card">
-<div class="card-top"><span class="pid">P27-002</span><span class="pdate">2027-01-01</span></div>
-<h3>2027 第一杯／第一口！30 秒新年健康重啟儀式</h3>
-<p class="meta">2027 元旦新年 · Reels / 短片 · IG + FB</p>
-<p class="visual">🎨 15–20秒快剪開箱＋晨光餐桌 ASMR 聲效</p>
-<p class="cta">👉 留言分享你嘅 2027 健康目標</p>
-<div class="card-foot"><span>預算 HK$2,000</span><span>Video B</span><span class="status">已排程</span></div>
-<div class="metrics">觸及 26,400 · 讚好 680 · 留言 310</div>
-</article><article class="card">
-<div class="card-top"><span class="pid">P27-003</span><span class="pdate">2027-01-06</span></div>
-<h3>返工返學提神必備：零負擔茶點 3 個配搭靈感</h3>
-<p class="meta">開學/復常補給 · Single Image 單圖 · IG + FB + Threads</p>
-<p class="visual">🎨 清爽辦公桌俯拍＋港式貼地金句標題</p>
-<p class="cta">👉 儲存帖文下次買嘢照跟</p>
-<div class="card-foot"><span>預算 HK$0</span><span>Content A</span><span class="status">撰稿中</span></div>
-<div class="metrics">未有數據</div>
-</article><article class="card">
-<div class="card-top"><span class="pid">P27-004</span><span class="pdate">2027-01-08</span></div>
-<h3>揀 FMCG 點解要睇 1+7 營養標籤？3 招避開高糖陷阱</h3>
-<p class="meta">成分透明信任 · Carousel 多圖輪播 · IG + FB + 小紅書</p>
-<p class="visual">🎨 放大香港 CFS 合規標籤＋成分紅黑榜資訊圖</p>
-<p class="cta">👉 Tag 身邊注重健康嘅朋友</p>
-<div class="card-foot"><span>預算 HK$2,500</span><span>Content A</span><span class="status">撰稿中</span></div>
-<div class="metrics">未有數據</div>
-</article><article class="card">
-<div class="card-top"><span class="pid">P27-005</span><span class="pdate">2027-01-13</span></div>
-<h3>【早鳥開搶】2027 拜年送禮不踩雷！體面高質年貨禮盒開箱</h3>
-<p class="meta">CNY 年貨早鳥 · Reels / 短片 · IG + FB + 小紅書</p>
-<p class="visual">🎨 高質感紅金燈光禮盒開箱＋產品特寫慢鏡</p>
-<p class="cta">👉 網店預購輸入【CNY27】即減 HK$30</p>
-<div class="card-foot"><span>預算 HK$5,000</span><span>Video B</span><span class="status">設計/拍攝中</span></div>
-<div class="metrics">未有數據</div>
-</article><article class="card">
-<div class="card-top"><span class="pid">P27-006</span><span class="pdate">2027-01-20</span></div>
-<h3>港媽/生活達人實測：點解今年屋企拜年全盒轉晒呢款？</h3>
-<p class="meta">CNY 10 位 KOC 種草 · KOL 聯乘 / Whitelisting · IG + FB + 小紅書</p>
-<p class="visual">🎨 真實家居開箱＋家人試食自然反應直出</p>
-<p class="cta">👉 點擊下方商品卡直達官方旗艦店</p>
-<div class="card-foot"><span>預算 HK$7,000</span><span>KOL Lead</span><span class="status">設計/拍攝中</span></div>
-<div class="metrics">未有數據</div>
-</article><article class="card">
-<div class="card-top"><span class="pid">P27-007</span><span class="pdate">2027-01-27</span></div>
-<h3>【發薪週 Super Wed.】辦年貨最後早鳥！買 2 送 1 門市同步</h3>
-<p class="meta">發薪週 Super Wed. · Single Image 單圖 · IG + FB + WhatsApp</p>
-<p class="visual">🎨 大字報優惠倒數＋百佳/惠康/HKTVmall 渠道標誌</p>
-<p class="cta">👉 立即截圖憑券到門市／網店選購</p>
-<div class="card-foot"><span>預算 HK$6,000</span><span>Design C</span><span class="status">待策劃</span></div>
-<div class="metrics">未有數據</div>
-</article><article class="card">
-<div class="card-top"><span class="pid">P27-008</span><span class="pdate">2027-01-29</span></div>
-<h3>團年飯點可以冇佢？1 分鐘升級屋企賀年菜＋解膩特飲</h3>
-<p class="meta">團年飯必備 · Reels / 短片 · IG + FB + 小紅書 + YouTube</p>
-<p class="visual">🎨 廚房實拍食譜教學＋清楚步驟字幕</p>
-<p class="cta">👉 儲存食譜年廿九煮俾屋企人食</p>
-<div class="card-foot"><span>預算 HK$8,000</span><span>Video B</span><span class="status">待策劃</span></div>
-<div class="metrics">未有數據</div>
-</article><article class="card">
-<div class="card-top"><span class="pid">P27-009</span><span class="pdate">2027-01-31</span></div>
-<h3>【最後 48 小時】農曆年前送貨截單日＋全港門市銷售點一覽</h3>
-<p class="meta">快遞截單提醒 · Carousel 多圖輪播 · IG + FB</p>
-<p class="visual">🎨 清晰日期時間軸＋分區門市地址懶人包</p>
-<p class="cta">👉 立即下單確保年廿八前送到</p>
-<div class="card-foot"><span>預算 HK$4,000</span><span>Content A</span><span class="status">待策劃</span></div>
-<div class="metrics">未有數據</div>
-</article><article class="card">
-<div class="card-top"><span class="pid">P27-010</span><span class="pdate">2027-02-03</span></div>
-<h3>【賀歲大抽獎】留言寫下你最愛嘅賀年祝福語，贏全年份產品！</h3>
-<p class="meta">丁未羊年賀歲抽獎 · Giveaway 抽獎帖 · IG + FB + 小紅書</p>
-<p class="visual">🎨 喜慶品牌吉祥視覺＋獎品全家福陳列</p>
-<p class="cta">👉 Follow + Like + Tag 2位朋友參加</p>
-<div class="card-foot"><span>預算 HK$5,000</span><span>Content A</span><span class="status">待策劃</span></div>
-<div class="metrics">未有數據</div>
-</article><article class="card">
-<div class="card-top"><span class="pid">P27-011</span><span class="pdate">2027-02-06</span></div>
-<h3>恭賀新禧！2027 羊年大吉，祝大家身體健康、越食越精靈！</h3>
-<p class="meta">大年初一拜年 · Single Image 單圖 · IG + FB</p>
-<p class="visual">🎨 品牌主視覺賀年海報（中英雙語）</p>
-<p class="cta">👉 留言接福氣，初一至初三門市照常優惠</p>
-<div class="card-foot"><span>預算 HK$3,000</span><span>Design C</span><span class="status">待策劃</span></div>
-<div class="metrics">未有數據</div>
-</article><article class="card">
-<div class="card-top"><span class="pid">P27-012</span><span class="pdate">2027-02-10</span></div>
-<h3>年初五開工大吉！辦公室派對小食 8 折同同事分享好運</h3>
-<p class="meta">開工大吉 + Super Wed. · Single Image 單圖 · IG + FB</p>
-<p class="visual">🎨 茶水間分享場景＋醒目開工優惠標籤</p>
-<p class="cta">👉 點擊立即團購直送辦公室</p>
-<div class="card-foot"><span>預算 HK$2,500</span><span>Content A</span><span class="status">待策劃</span></div>
-<div class="metrics">未有數據</div>
-</article><article class="card">
-<div class="card-top"><span class="pid">P27-013</span><span class="pdate">2027-02-12</span></div>
-<h3>情人節唔一定要送花！兩個人宅家煲劇最 Sweet 嘅甜蜜搭配</h3>
-<p class="meta">情人節 (2/14) · Reels / 短片 · IG + FB</p>
-<p class="visual">🎨 暖色調雙人分享短片＋節慶限定貼紙</p>
-<p class="cta">👉 情人節限定雙人套裝限時發售</p>
-<div class="card-foot"><span>預算 HK$3,500</span><span>Video B</span><span class="status">待策劃</span></div>
-<div class="metrics">未有數據</div>
-</article><article class="card">
-<div class="card-top"><span class="pid">P27-014</span><span class="pdate">2027-02-17</span></div>
-<h3>新年食太多蘿蔔糕年糕？7 日輕負擔消滯餐單照住食！</h3>
-<p class="meta">年後消滯輕斷食 · Carousel 多圖輪播 · IG + FB + 小紅書</p>
-<p class="visual">🎨 清爽綠白色系圖文食譜＋每日熱量標註</p>
-<p class="cta">👉 儲存 7 日餐單，留言「餐單」領優惠碼</p>
-<div class="card-foot"><span>預算 HK$4,000</span><span>Content A</span><span class="status">待策劃</span></div>
-<div class="metrics">未有數據</div>
-</article><article class="card">
-<div class="card-top"><span class="pid">P27-015</span><span class="pdate">2027-02-24</span></div>
-<h3>回購率 Top 1！真實顧客點解連續回購 5 次？月底補貨優惠</h3>
-<p class="meta">二月發薪 Super Wed. · Carousel 多圖輪播 · IG + FB + WhatsApp</p>
-<p class="visual">🎨 5星好評截圖排版＋實拍產品大圖</p>
-<p class="cta">👉 今日 Super Wed. 滿 $250 即免運</p>
-<div class="card-foot"><span>預算 HK$4,500</span><span>Design C</span><span class="status">待策劃</span></div>
-<div class="metrics">未有數據</div>
-</article><article class="card">
-<div class="card-top"><span class="pid">P27-016</span><span class="pdate">2027-02-26</span></div>
-<h3>下一季新口味由你話事！A vs B 你最想試邊款？</h3>
-<p class="meta">新品口味票選 · IG Story 互動 · IG + Threads</p>
-<p class="visual">🎨 雙選項 Poll 互動投票模板</p>
-<p class="cta">👉 投票即解鎖神秘新品優先試用名單</p>
-<div class="card-foot"><span>預算 HK$0</span><span>Content A</span><span class="status">待策劃</span></div>
-<div class="metrics">未有數據</div>
-</article>
+
+<!-- ==================== MODAL: RESET CONFIRM ==================== -->
+<div class="modal-wrap" id="reset-modal">
+  <div class="modal-box" style="max-width:420px;">
+    <div class="modal-head">
+      <div style="font-weight:800;font-size:0.94rem;">確認重設所有資料為示範範本？</div>
+      <button class="close-x" onclick="closeResetModal()">&times;</button>
+    </div>
+    <div class="modal-body">
+      <p style="font-size:0.8rem;color:#475569;">此操作將清除瀏覽器儲存的修改，並還原為 QQ Noodle World 7 款 Hero SKU、12 個月全渠道預算（HK$720,000 示範）與 53 週日曆。</p>
+    </div>
+    <div class="modal-foot">
+      <button class="btn btn-outline" onclick="closeResetModal()">取消</button>
+      <button class="btn btn-danger" onclick="confirmReset()">確認重設</button>
+    </div>
+  </div>
 </div>
-</section>
-<footer>資料來源：FMCG_2027_Social_Media_Plan.json · 品牌為標準示範品牌 · XHealth Solution</footer>
+
+<div class="svg-tooltip" id="svg-tooltip"></div>
+<div class="toast" id="toast">已自動儲存</div>
+
 <script>
-const btns=document.querySelectorAll('#filters button');
-const rows=document.querySelectorAll('#tbody tr');
-const count=document.getElementById('count');
-function apply(f){
-  let shown=0;
-  rows.forEach(r=>{
-    let ok=true;
-    if(f!=='all'){const[k,v]=f.split(':');ok=r.dataset[k]===v;}
-    r.classList.toggle('hidden',!ok);
-    if(ok&&r.classList.contains('notes-row')===false)shown++;
+// ======================== CONSTANTS ========================
+const FX = {
+  HKD: { sym: 'HK$', rate: 1.0 },
+  MYR: { sym: 'RM ', rate: 0.5345 },
+  SGD: { sym: 'S$', rate: 0.1654 },
+  THB: { sym: '฿', rate: 4.3368 },
+  USD: { sym: 'US$', rate: 0.1276 }
+};
+const CHANNELS = [
+  { key:'meta',     name:'社交媒體 Meta (IG/FB)', short:'Meta (IG/FB)', color:'#1877F2', isOnline:true },
+  { key:'google',   name:'Google Ads (SEM/YT)',   short:'Google Ads',   color:'#EA4335', isOnline:true },
+  { key:'linkedin', name:'LinkedIn (B2B/團購)',    short:'LinkedIn',     color:'#0A66C2', isOnline:true },
+  { key:'xhs',      name:'小紅書 (華語種草)',      short:'小紅書',        color:'#FF2442', isOnline:true },
+  { key:'tiktok',   name:'TikTok (短視頻/Shop)',  short:'TikTok',       color:'#111827', isOnline:true },
+  { key:'offline',  name:'線下渠道 (商超/試食/展會)', short:'線下渠道',   color:'#0F766E', isOnline:false }
+];
+const PRESETS = {
+  balanced: { meta:25, google:15, linkedin:5,  xhs:15, tiktok:20, offline:20 },
+  sea:      { meta:20, google:12, linkedin:3,  xhs:10, tiktok:35, offline:20 },
+  hksg:     { meta:25, google:15, linkedin:5,  xhs:25, tiktok:5,  offline:25 },
+  b2b:      { meta:10, google:15, linkedin:25, xhs:5,  tiktok:5,  offline:40 }
+};
+const MARKET_META = {
+  HK: { code:'HK', flag:'🇭🇰', name:'香港', cls:'b-hk', color:'#BE123C' },
+  SG: { code:'SG', flag:'🇸🇬', name:'新加坡', cls:'b-sg', color:'#1D4ED8' },
+  MY: { code:'MY', flag:'🇲🇾', name:'馬來西亞', cls:'b-my', color:'#0F766E' },
+  TH: { code:'TH', flag:'🇹🇭', name:'泰國', cls:'b-th', color:'#C2410C' }
+};
+const MONTHS = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const MONTH_CN = ['1月','2月','3月','4月','5月','6月','7月','8月','9月','10月','11月','12月'];
+const MONTH_FEST_LABEL = [
+  'CNY 辦年貨預熱', 'CNY 初一＋齋戒月', '開齋節＋復活節', '泰國宋干節＋4.4',
+  '母親節＋哈芝節', '端午節＋6.18大促', '7.1假期＋7.7大促', '新馬國慶＋泰母節',
+  '9.9大促＋中秋節', '國慶＋屠妖節', '11.11＋水燈節', '12.12＋冬至聖誕'
+];
+const SEASONAL_WEIGHTS = [1.3, 1.4, 1.2, 1.3, 0.8, 1.0, 0.75, 0.9, 1.25, 0.8, 1.5, 1.3]; // sum = 13.5
+const PILLARS = ['產品種草與賣點','節慶禮遇與促銷','場景食譜與用法','互動話題與抽獎','品牌信任與UGC'];
+const STATUS_LIST = ['待策劃','撰稿中','設計/拍攝中','已排程','已發佈'];
+const STATUS_COLORS = { '待策劃':'#94A3B8', '撰稿中':'#D97706', '設計/拍攝中':'#7C3AED', '已排程':'#189CCC', '已發佈':'#0F766E' };
+
+// ======================== DEFAULT DATA ========================
+const DEFAULT_SKUS = [
+  { code:'QQ Mee Kolok - Classic', cn:'經典古晉乾撈麵', mkts:'MY / SG / HK', hook:'非油炸・清真友善・家庭/早餐主力' },
+  { code:'QQ Mee Kolok - Black Chili', cn:'黑椒辣味乾撈麵', mkts:'MY / TH / SG', hook:'重口味微辣・開胃宵夜/上班族' },
+  { code:'QQ Knife-Slice - Mala', cn:'麻辣刀削麵', mkts:'TH / HK / SG', hook:'寬彈口感・泰國/港新年輕嗜辣客群' },
+  { code:'QQ Knife-Slice - Classic', cn:'經典刀削麵', mkts:'HK / SG / MY', hook:'非油炸輕負擔・親子/長輩/健康餐' },
+  { code:'QQ Mee - Mala', cn:'麻辣幼麵', mkts:'MY / TH / HK', hook:'快煮宵夜・齋戒月封齋飯/追劇爆款' },
+  { code:'QQ Mee - Classic', cn:'經典乾撈幼麵', mkts:'MY / SG / HK', hook:'日常回購囤貨・性價比家庭多包裝' },
+  { code:'QQ Mee - Black Chili', cn:'黑椒辣乾撈幼麵', mkts:'MY / SG / TH', hook:'星馬地道風味・商超試食吸客款' }
+];
+
+// Realistic ~HK$720,000/yr QQ Noodle World Omnichannel Budget (stored in HKD)
+function buildDefaultBudget() {
+  const targets = [70000, 76000, 62000, 68000, 44000, 56000, 42000, 50000, 66000, 44000, 78000, 64000]; // sum = 720,000
+  const pct = PRESETS.balanced;
+  return MONTHS.map((m, i) => {
+    const cap = targets[i];
+    const meta = Math.round(cap * pct.meta / 100 / 500) * 500;
+    const google = Math.round(cap * pct.google / 100 / 500) * 500;
+    const linkedin = Math.round(cap * pct.linkedin / 100 / 500) * 500;
+    const xhs = Math.round(cap * pct.xhs / 100 / 500) * 500;
+    const tiktok = Math.round(cap * pct.tiktok / 100 / 500) * 500;
+    const offline = cap - (meta + google + linkedin + xhs + tiktok);
+    return { month: m, target: cap, meta, google, linkedin, xhs, tiktok, offline };
   });
-  count.textContent='顯示 '+shown+' 週';
 }
-btns.forEach(b=>b.addEventListener('click',()=>{btns.forEach(x=>x.classList.remove('on'));b.classList.add('on');apply(b.dataset.f);}));
-apply('all');
+
+function buildDefaultWeeks() {
+  const start = new Date('2026-12-28T00:00:00');
+  const fmtD = d => d.toISOString().slice(0, 10);
+  const specials = {
+    1:  { mkts:['HK','SG','MY','TH'], sw:'Y', tier:'Tier 2 節慶熱點', fest:'元旦新年 (1/1)', hook:'新年零負擔非油炸重啟：4分鐘健康開年', sku:'QQ Knife-Slice - Classic', pil:'節慶禮遇與促銷', plat:'IG/FB + TikTok', p:4, r:2, b:6000, st:'已排程', note:'四地同步元旦祝福；預告 CNY 禮盒' },
+    3:  { mkts:['HK','SG','MY'], sw:'Y', tier:'Tier 1 旗艦大促', fest:'農曆新年辦年貨早鳥', hook:'拜年送禮／家庭囤貨：經典古晉乾撈麵多袋箱', sku:'QQ Mee Kolok - Classic', pil:'節慶禮遇與促銷', plat:'IG/FB + 小紅書', p:5, r:2, b:14000, st:'設計/拍攝中', note:'超市端架與電商同步上線' },
+    5:  { mkts:['HK','SG','MY'], sw:'Y', tier:'Tier 1 旗艦大促', fest:'團年飯採購高峰 + Super Wed.', hook:'團圓加菜＋發薪囤貨！提醒快遞截單日', sku:'QQ Knife-Slice - Classic', pil:'節慶禮遇與促銷', plat:'IG/FB + 小紅書', p:6, r:3, b:16000, st:'待策劃', note:'百佳/惠康/FairPrice 最後衝刺' },
+    6:  { mkts:['HK','SG','MY'], sw:'N', tier:'Tier 1 旗艦大促', fest:'農曆初一 CNY (2/6) × 齋戒月預熱', hook:'賀歲抽獎＋預告馬來西亞齋戒月 Sahur 封齋快手麵', sku:'QQ Mee Kolok - Classic', pil:'互動話題與抽獎', plat:'IG/FB + TikTok', p:5, r:2, b:12000, st:'待策劃', note:'切換馬來語 JAKIM Halal 齋戒月素材' },
+    7:  { mkts:['MY','SG','HK'], sw:'Y', tier:'Tier 1 旗艦大促', fest:'馬新齋戒月 Ramadan (~2/8) + 情人節', hook:'封齋 Sahur 4分鐘快手非油炸熱麵，高飽腹不油膩', sku:'QQ Mee - Mala', pil:'場景食譜與用法', plat:'TikTok + IG/FB', p:5, r:3, b:15000, st:'待策劃', note:'MY 廣告須計 8% 數字服務稅' },
+    11: { mkts:['MY','SG'], sw:'Y', tier:'Tier 1 旗艦大促', fest:'開齋節 Hari Raya (~3/10)', hook:'Balik Kampung 回鄉分享箱 & Open House 創意撈麵', sku:'QQ Mee Kolok - Classic', pil:'節慶禮遇與促銷', plat:'TikTok + IG/FB', p:5, r:3, b:15000, st:'待策劃', note:'MY/SG 穆斯林全年最高消費峰值' },
+    13: { mkts:['HK','SG'], sw:'Y', tier:'Tier 2 節慶熱點', fest:'復活節長假 (3/26–29)', hook:'親子宅家 DIY 非油炸刀削麵：小朋友都食得安心', sku:'QQ Knife-Slice - Classic', pil:'場景食譜與用法', plat:'IG/FB', p:4, r:2, b:8000, st:'待策劃', note:'HK 4天連假親子高流量期' },
+    16: { mkts:['TH','MY'], sw:'Y', tier:'Tier 1 旗艦大促', fest:'泰國宋干節 Songkran (4/13–15)', hook:'潑水節狂歡後 4 分鐘快手麻辣刀削麵＋青檸溏心蛋', sku:'QQ Knife-Slice - Mala', pil:'場景食譜與用法', plat:'TikTok + LINE OA', p:6, r:3, b:16000, st:'待策劃', note:'須預先審核 Thai FDA 廣告用語' },
+    19: { mkts:['HK','SG','MY'], sw:'Y', tier:'Tier 2 節慶熱點', fest:'5.5 大促 + 母親節 (5/9)', hook:'給媽媽的零油炸健康麵食：減油不減彈牙口感', sku:'QQ Knife-Slice - Classic', pil:'節慶禮遇與促銷', plat:'IG/FB + YouTube', p:4, r:2, b:9000, st:'待策劃', note:'主打長輩健康與母親節溫情短片' },
+    24: { mkts:['HK','SG','MY','TH'], sw:'Y', tier:'Tier 2 節慶熱點', fest:'6.6 + 端午節 (6/9)', hook:'端午 Super Wed. 雙重熱點＋新加坡大熱賣多袋優惠', sku:'QQ Mee - Mala', pil:'節慶禮遇與促銷', plat:'IG/FB + TikTok', p:4, r:2, b:9500, st:'待策劃', note:'6/9 週三端午節放大 Super Wed.' },
+    25: { mkts:['HK','SG','MY','TH'], sw:'Y', tier:'Tier 1 旗艦大促', fest:'6.18 年中大促 + 父親節 (6/20)', hook:'618 全年中最大囤貨＋爸爸的深夜黑椒辣乾撈麵', sku:'QQ Mee Kolok - Black Chili', pil:'節慶禮遇與促銷', plat:'IG/FB + TikTok + 小紅書', p:6, r:3, b:15000, st:'待策劃', note:'四地年中電商大促最高峰' },
+    33: { mkts:['SG','TH','MY'], sw:'Y', tier:'Tier 1 旗艦大促', fest:'8.8 + 新加坡國慶 (8/9) + 泰母節 (8/12)', hook:'SG 國慶限定組＋泰國母親節送健康非油炸麵食禮盒', sku:'QQ Knife-Slice - Classic', pil:'節慶禮遇與促銷', plat:'IG/FB + TikTok', p:5, r:3, b:14000, st:'待策劃', note:'新泰兩大國家級節日同週爆發' },
+    36: { mkts:['MY','HK'], sw:'Y', tier:'Tier 1 旗艦大促', fest:'馬來西亞國慶 (8/31) + 香港開學週', hook:'Merdeka 國民哥羅麵驕傲＋香港開學 5 分鐘快手餐', sku:'QQ Mee Kolok - Classic', pil:'產品種草與賣點', plat:'TikTok + IG/FB', p:5, r:2, b:12000, st:'待策劃', note:'MY 國慶情懷＋HK 學生健康' },
+    37: { mkts:['SG','MY','TH'], sw:'Y', tier:'Tier 1 旗艦大促', fest:'9.9 超級購物節 (9/9)', hook:'東南亞下半年度首波大促！非油炸乾撈麵整箱下殺', sku:'QQ Mee - Mala', pil:'節慶禮遇與促銷', plat:'TikTok + FB', p:6, r:3, b:15000, st:'待策劃', note:'Shopee / TikTok Shop 9.9 衝量' },
+    38: { mkts:['HK','SG','MY'], sw:'Y', tier:'Tier 1 旗艦大促', fest:'中秋節 (9/15) + 馬來西亞日 (9/16)', hook:'食完月餅太膩？一碗爽辣非油炸黑椒乾撈麵解膩消夜', sku:'QQ Mee Kolok - Black Chili', pil:'互動話題與抽獎', plat:'IG/FB + 小紅書', p:5, r:2, b:12000, st:'待策劃', note:'9/15 中秋適逢週三 Super Wed.' },
+    44: { mkts:['SG','MY','HK'], sw:'Y', tier:'Tier 1 旗艦大促', fest:'屠妖節 Deepavali (~10/29) + 雙11 早鳥', hook:'無豬肉香料聯名吃法＋雙11 購物車預先加購攻略', sku:'QQ Mee - Black Chili', pil:'節慶禮遇與促銷', plat:'TikTok + IG/FB', p:5, r:2, b:12000, st:'待策劃', note:'SG/MY 屠妖節公眾假期' },
+    46: { mkts:['HK','SG','MY','TH'], sw:'Y', tier:'Tier 1 旗艦大促', fest:'11.11 雙11 大促 + 泰國水燈節 (11/13)', hook:'全年最強囤貨箱！11.11 限時閃購＋水燈節夜市創意麵', sku:'QQ Knife-Slice - Mala', pil:'節慶禮遇與促銷', plat:'TikTok + IG/FB + 小紅書', p:6, r:3, b:20000, st:'待策劃', note:'四地全年最高成交高峰' },
+    48: { mkts:['HK','SG'], sw:'Y', tier:'Tier 1 旗艦大促', fest:'Black Friday (11/26) & Cyber Monday', hook:'黑色星期五多袋家庭箱限時下殺＋高端線年終禮遇', sku:'QQ Knife-Slice - Classic', pil:'節慶禮遇與促銷', plat:'IG/FB + Google Ads', p:5, r:2, b:12000, st:'待策劃', note:'港新中產客群重視 Black Friday' },
+    50: { mkts:['SG','MY','TH','HK'], sw:'Y', tier:'Tier 1 旗艦大促', fest:'12.12 年終生日大促 (12/12)', hook:'12.12 聖誕派對囤貨最後機會＋Super Wed. 疊加優惠', sku:'QQ Mee - Black Chili', pil:'節慶禮遇與促銷', plat:'TikTok + IG/FB', p:5, r:3, b:15000, st:'待策劃', note:'東南亞 12.12 年終壓軸大促' },
+    52: { mkts:['HK','SG','MY','TH'], sw:'Y', tier:'Tier 1 旗艦大促', fest:'冬至 (12/22) & 聖誕節 (12/25)', hook:'冬至團圓加菜＋聖誕派對創意乾撈麵 DIY 吧檯抽獎', sku:'QQ Mee Kolok - Classic', pil:'互動話題與抽獎', plat:'IG/FB + TikTok + 小紅書', p:5, r:2, b:12000, st:'待策劃', note:'12/22 冬至適逢週三' }
+  };
+  const regs = [
+    { mkts:['HK','SG'], sw:'N', fest:'上班族快手午餐週', hook:'4 分鐘非油炸乾撈麵＋溏心蛋省時又省錢', sku:'QQ Mee - Classic', pil:'場景食譜與用法', plat:'IG/FB', p:3, r:1, b:3500 },
+    { mkts:['HK','SG','MY'], sw:'N', fest:'非油炸 1+7 營養實測週', hook:'一圖睇清！點解非油炸麵食完唔覺油膩？', sku:'QQ Knife-Slice - Classic', pil:'產品種草與賣點', plat:'小紅書 + IG/FB', p:3, r:2, b:4500 },
+    { mkts:['MY','TH'], sw:'Y', fest:'發薪日 Payday Sale', hook:'TikTok 爆紅黑椒辣乾撈麵 5 分鐘升級芝士溫泉蛋', sku:'QQ Mee - Black Chili', pil:'節慶禮遇與促銷', plat:'TikTok + IG/FB', p:4, r:2, b:5500 },
+    { mkts:['HK','SG','TH'], sw:'N', fest:'熬夜宵夜充電補給週', hook:'加班溫書救星：非油炸零罪惡感麻辣幼麵', sku:'QQ Mee - Mala', pil:'互動話題與抽獎', plat:'IG/FB + TikTok', p:3, r:1, b:4000 },
+    { mkts:['MY','SG','HK'], sw:'Y', fest:'Super Wed. 會員回購週', hook:'真實顧客 5 星實評：回購 5 次都係揀經典古晉乾撈麵', sku:'QQ Mee Kolok - Classic', pil:'品牌信任與UGC', plat:'IG/FB + WhatsApp', p:4, r:1, b:4500 }
+  ];
+  const arr = [];
+  for (let i = 1; i <= 53; i++) {
+    const d1 = new Date(start.getTime() + (i - 1) * 7 * 86400000);
+    const d2 = new Date(d1.getTime() + 6 * 86400000);
+    const mid = new Date(d1.getTime() + 3 * 86400000);
+    const month = MONTHS[mid.getMonth()];
+    const sp = specials[i];
+    if (sp) {
+      arr.push({
+        w:'W'+String(i).padStart(2,'0'), month, from:fmtD(d1), to:fmtD(d2),
+        mkts:[...sp.mkts], sw:sp.sw, tier:sp.tier, festival:sp.fest, hook:sp.hook,
+        sku:sp.sku, pillar:sp.pil, platform:sp.plat, posts:sp.p, reels:sp.r,
+        budget:sp.b, status:sp.st || '待策劃', notes:sp.note
+      });
+    } else {
+      const r = regs[i % regs.length];
+      arr.push({
+        w:'W'+String(i).padStart(2,'0'), month, from:fmtD(d1), to:fmtD(d2),
+        mkts:[...r.mkts], sw:r.sw, tier:'Tier 3 日常種草', festival:r.fest, hook:r.hook,
+        sku:r.sku, pillar:r.pil, platform:r.plat, posts:r.p, reels:r.r,
+        budget:r.b, status:'待策劃', notes:'常規補貨與品牌滲透週'
+      });
+    }
+  }
+  return arr;
+}
+
+const DEFAULT_POSTS = [
+  { id:'QQ-001', date:'2027-01-01', mkts:['HK','SG','MY','TH'], platform:'IG/FB', format:'Reels / 短片', sku:'QQ Knife-Slice - Classic', pillar:'節慶禮遇與促銷', hook:'2027 第一碗零負擔非油炸刀削麵！4 分鐘健康開年', visual:'晨光餐桌快剪＋非油炸麵餅特寫', cta:'點擊領新年首單券', paid:'Y', budget:2500, owner:'Video B', status:'已排程', reach:28400, likes:810, css:340 },
+  { id:'QQ-002', date:'2027-01-06', mkts:['HK'], platform:'小紅書', format:'Carousel 多圖', sku:'QQ Knife-Slice - Classic', pillar:'產品種草與賣點', hook:'香港 1+7 營養標籤大拆解：點解非油炸麵食完唔覺油膩？', visual:'油炸 vs 非油炸脂肪對比資訊圖', cta:'儲存帖文去超市照買', paid:'Y', budget:2000, owner:'Content A', status:'已排程', reach:19200, likes:540, css:290 },
+  { id:'QQ-003', date:'2027-01-13', mkts:['HK','SG','MY'], platform:'IG/FB', format:'Reels / 短片', sku:'QQ Mee Kolok - Classic', pillar:'節慶禮遇與促銷', hook:'【CNY 早鳥】拜年全盒以外最實用囤貨：經典古晉乾撈麵多袋箱', visual:'紅金節慶擺盤＋彈牙拉絲慢鏡', cta:'網店輸入【QQCNY27】減 $30', paid:'Y', budget:4500, owner:'Video B', status:'設計/拍攝中', reach:'', likes:'', css:'' },
+  { id:'QQ-004', date:'2027-01-18', mkts:['HK','SG','MY'], platform:'LinkedIn', format:'Single Image', sku:'QQ Mee Kolok - Classic', pillar:'品牌信任與UGC', hook:'企業新年員工禮盒／茶水間團購方案：非油炸健康即食麵批發', visual:'B2B 企業團購報價與認證標誌', cta:'私訊領取 B2B 批發目錄', paid:'Y', budget:2500, owner:'B2B Lead', status:'撰稿中', reach:'', likes:'', css:'' },
+  { id:'QQ-005', date:'2027-01-24', mkts:['HK','SG','MY'], platform:'Offline 線下', format:'線下試食 / POSM', sku:'QQ Mee - Black Chili', pillar:'節慶禮遇與促銷', hook:'週末百佳／FairPrice 門市免費試食派樣＋現場買 2 送 1', visual:'超市端架 POSM 陳列＋現煮試食攤位', cta:'到指定門市憑券換購', paid:'Y', budget:8000, owner:'Trade Mkt', status:'已排程', reach:'', likes:'', css:'' },
+  { id:'QQ-006', date:'2027-02-03', mkts:['HK','SG','MY'], platform:'IG/FB', format:'Giveaway 抽獎', sku:'QQ Mee Kolok - Classic', pillar:'互動話題與抽獎', hook:'【羊年賀歲大抽獎】留言寫下賀年祝福，贏全年份 QQ 非油炸麵！', visual:'7 款產品全家福陳列', cta:'Follow + Tag 2 位朋友', paid:'Y', budget:4000, owner:'Content A', status:'待策劃', reach:'', likes:'', css:'' },
+  { id:'QQ-007', date:'2027-02-06', mkts:['HK','SG','MY'], platform:'IG/FB', format:'Single Image', sku:'QQ Knife-Slice - Classic', pillar:'互動話題與抽獎', hook:'大年初一恭賀新禧！祝大家 2027 越食越健康、彈牙好運來', visual:'中英雙語賀年主視覺海報', cta:'初一至初三網店照常下單', paid:'N', budget:0, owner:'Design C', status:'待策劃', reach:'', likes:'', css:'' },
+  { id:'QQ-008', date:'2027-02-08', mkts:['MY','SG'], platform:'TikTok', format:'Reels / 短片', sku:'QQ Mee - Mala', pillar:'場景食譜與用法', hook:'Selamat Berpuasa! 封齋 Sahur 4 分鐘快手熱騰騰非油炸撈麵', visual:'馬來語字幕＋凌晨 5 點快煮配溏心蛋', cta:'點擊領取 Ramadan 家庭箱優惠', paid:'Y', budget:6500, owner:'MY Team', status:'待策劃', reach:'', likes:'', css:'' },
+  { id:'QQ-009', date:'2027-02-14', mkts:['HK','SG'], platform:'IG/FB', format:'Reels / 短片', sku:'QQ Knife-Slice - Mala', pillar:'節慶禮遇與促銷', hook:'情人節宅家煲劇最 Sweet 宵夜：經典＋麻辣刀削麵雙人組', visual:'雙人分食暖色調短片', cta:'情人節雙人套裝 85 折', paid:'Y', budget:3500, owner:'Video B', status:'待策劃', reach:'', likes:'', css:'' },
+  { id:'QQ-010', date:'2027-02-18', mkts:['MY','SG'], platform:'TikTok', format:'KOL 聯乘', sku:'QQ Mee Kolok - Black Chili', pillar:'場景食譜與用法', hook:'Buka Puasa 開齋食乜好？黑椒辣乾撈麵配香脆炸雞食譜大公開', visual:'馬來家庭開齋餐桌＋Halal 標誌', cta:'上 TikTok Shop 立即入手', paid:'Y', budget:6000, owner:'MY Team', status:'待策劃', reach:'', likes:'', css:'' },
+  { id:'QQ-011', date:'2027-02-24', mkts:['HK','MY'], platform:'Google Ads/YT', format:'Reels / 短片', sku:'QQ Mee - Classic', pillar:'產品種草與賣點', hook:'YouTube 6 秒 Bumper 廣告：非油炸 4 分鐘快煮乾撈麵', visual:'快節奏沸水撈麵＋醬汁特寫', cta:'點擊搜尋附近銷售點', paid:'Y', budget:4000, owner:'Media Lead', status:'待策劃', reach:'', likes:'', css:'' },
+  { id:'QQ-012', date:'2027-03-03', mkts:['MY','SG','TH'], platform:'TikTok', format:'Reels / 短片', sku:'QQ Knife-Slice - Mala', pillar:'節慶禮遇與促銷', hook:'【3.3 大促閃購】全系列任選 3 袋即減！直播間再送限量碗', visual:'倒數特效＋多口味切換', cta:'領取 3.3 平台免運券', paid:'Y', budget:5500, owner:'Media Lead', status:'待策劃', reach:'', likes:'', css:'' },
+  { id:'QQ-013', date:'2027-03-10', mkts:['MY','SG'], platform:'TikTok', format:'Reels / 短片', sku:'QQ Mee Kolok - Classic', pillar:'節慶禮遇與促銷', hook:'Selamat Hari Raya! Balik Kampung 回鄉必備家庭分享箱', visual:'開齋節溫馨團聚＋Open House 擺盤', cta:'門市與網店同步推出 Raya 禮盒', paid:'Y', budget:8000, owner:'MY Team', status:'待策劃', reach:'', likes:'', css:'' },
+  { id:'QQ-014', date:'2027-03-26', mkts:['HK','SG'], platform:'IG/FB', format:'Carousel 多圖', sku:'QQ Knife-Slice - Classic', pillar:'場景食譜與用法', hook:'復活節 4 天連假親子廚房：零油炸刀削麵 3 款小朋友最愛食譜', visual:'可愛便當擺盤教學圖卡', cta:'儲存食譜週末一齊整', paid:'Y', budget:3500, owner:'Content A', status:'待策劃', reach:'', likes:'', css:'' },
+  { id:'QQ-015', date:'2027-04-04', mkts:['TH','MY','SG'], platform:'TikTok', format:'Single Image', sku:'QQ Mee - Black Chili', pillar:'節慶禮遇與促銷', hook:'【4.4 囤貨日】預先備好宋干節連假宵夜！黑椒辣幼麵買 3 送 1', visual:'泰英雙語促銷卡', cta:'立即領取 4.4 專屬碼', paid:'Y', budget:4500, owner:'TH Team', status:'待策劃', reach:'', likes:'', css:'' },
+  { id:'QQ-016', date:'2027-04-13', mkts:['TH'], platform:'TikTok', format:'Reels / 短片', sku:'QQ Knife-Slice - Mala', pillar:'場景食譜與用法', hook:'สุขสันต์วันสงกรานต์! 潑水節狂歡完 4 分鐘麻辣刀削麵＋青檸溏心蛋', visual:'泰式高飽和熱鬧剪輯＋擠青檸特寫', cta:'點擊 TikTok Shop 下單', paid:'Y', budget:8500, owner:'TH Team', status:'待策劃', reach:'', likes:'', css:'' },
+  { id:'QQ-017', date:'2027-04-15', mkts:['TH','MY'], platform:'TikTok', format:'KOL 聯乘', sku:'QQ Mee - Black Chili', pillar:'互動話題與抽獎', hook:'泰國 TikTok 達人 #QQSongkranChallenge 創意吃法挑戰', visual:'5 位泰國吃播 KOL 合拍挑戰', cta:'留言投票抽 10 位送整箱', paid:'Y', budget:6500, owner:'TH Team', status:'待策劃', reach:'', likes:'', css:'' },
+  { id:'QQ-018', date:'2027-05-09', mkts:['HK','SG','MY'], platform:'IG/FB', format:'Reels / 短片', sku:'QQ Knife-Slice - Classic', pillar:'節慶禮遇與促銷', hook:'母親節送媽媽零油炸健康心意：煮一碗暖心寬麵報答佢', visual:'溫情家庭煮麵短片', cta:'母親節健康禮盒 88 折', paid:'Y', budget:4500, owner:'Video B', status:'待策劃', reach:'', likes:'', css:'' },
+  { id:'QQ-019', date:'2027-06-09', mkts:['HK','SG'], platform:'小紅書', format:'Carousel 多圖', sku:'QQ Mee - Mala', pillar:'場景食譜與用法', hook:'端午節食完糭太膩？3 分鐘爽辣非油炸幼麵解膩搭配', visual:'清新綠白色系圖文食譜', cta:'留言領 Super Wed. 優惠碼', paid:'Y', budget:3500, owner:'Content A', status:'待策劃', reach:'', likes:'', css:'' },
+  { id:'QQ-020', date:'2027-06-18', mkts:['HK','SG','MY','TH'], platform:'TikTok', format:'Reels / 短片', sku:'QQ Mee Kolok - Black Chili', pillar:'節慶禮遇與促銷', hook:'【618 年中大促】全年最抵多袋箱＋父親節深夜黑椒辣首選', visual:'開箱狂潮＋限時閃購倒數', cta:'立即領券結帳免運', paid:'Y', budget:8000, owner:'Media Lead', status:'待策劃', reach:'', likes:'', css:'' },
+  { id:'QQ-021', date:'2027-08-09', mkts:['SG'], platform:'IG/FB', format:'Reels / 短片', sku:'QQ Knife-Slice - Classic', pillar:'節慶禮遇與促銷', hook:'Happy National Day Singapore! 國慶限定 S$8.90 非油炸雙袋組', visual:'紅白國慶視覺＋本地風味配料', cta:'FairPrice Online & RedMart 發售', paid:'Y', budget:6000, owner:'SG Team', status:'待策劃', reach:'', likes:'', css:'' },
+  { id:'QQ-022', date:'2027-08-31', mkts:['MY'], platform:'TikTok', format:'Reels / 短片', sku:'QQ Mee Kolok - Classic', pillar:'產品種草與賣點', hook:'Selamat Hari Merdeka! 馬來西亞人嘅驕傲：非油炸古晉哥羅麵', visual:'馬來西亞多元族群分享一碗麵', cta:'Merdeka 週整箱特惠', paid:'Y', budget:6500, owner:'MY Team', status:'待策劃', reach:'', likes:'', css:'' },
+  { id:'QQ-023', date:'2027-09-15', mkts:['HK','SG','MY'], platform:'小紅書', format:'Giveaway 抽獎', sku:'QQ Mee Kolok - Black Chili', pillar:'互動話題與抽獎', hook:'中秋賞月食完月餅太滯？留言票選最解膩 QQ 乾撈麵贏禮盒！', visual:'中秋燈籠與熱氣騰騰乾撈麵', cta:'Follow + 留言投票抽獎', paid:'Y', budget:5000, owner:'Content A', status:'待策劃', reach:'', likes:'', css:'' },
+  { id:'QQ-024', date:'2027-10-29', mkts:['SG','MY'], platform:'IG/FB', format:'Carousel 多圖', sku:'QQ Mee - Black Chili', pillar:'節慶禮遇與促銷', hook:'Happy Deepavali! 無豬肉香料聯名吃法＋連假家庭囤貨優惠', visual:'節慶金光擺盤＋創意香料配搭', cta:'立即搶購連假組合', paid:'Y', budget:5000, owner:'MY Team', status:'待策劃', reach:'', likes:'', css:'' },
+  { id:'QQ-025', date:'2027-11-11', mkts:['HK','SG','MY','TH'], platform:'TikTok', format:'Reels / 短片', sku:'QQ Knife-Slice - Mala', pillar:'節慶禮遇與促銷', hook:'【11.11 全年最強囤貨】7 款非油炸乾撈麵任砌家庭箱低至 68 折！', visual:'全系列開箱大陣仗＋限時倒數', cta:'立即領取雙11 疊加券', paid:'Y', budget:12000, owner:'Media Lead', status:'待策劃', reach:'', likes:'', css:'' },
+  { id:'QQ-026', date:'2027-11-13', mkts:['TH'], platform:'TikTok', format:'Reels / 短片', sku:'QQ Mee - Black Chili', pillar:'場景食譜與用法', hook:'Loy Krathong 水燈節夜市靈感：在家 4 分鐘整出泰式街頭黑椒撈麵', visual:'水燈節暖金夜景＋街頭小吃食譜', cta:'LINE OA 領水燈節免運券', paid:'Y', budget:5500, owner:'TH Team', status:'待策劃', reach:'', likes:'', css:'' },
+  { id:'QQ-027', date:'2027-12-12', mkts:['SG','MY','TH','HK'], platform:'Google Ads/YT', format:'Reels / 短片', sku:'QQ Mee - Black Chili', pillar:'節慶禮遇與促銷', hook:'【12.12 年終生日大促】PMax 全網再營銷＋聖誕派對備糧衝刺', visual:'派對倒數＋多袋組合開箱', cta:'12.12 限時 24 小時免運', paid:'Y', budget:8500, owner:'Media Lead', status:'待策劃', reach:'', likes:'', css:'' },
+  { id:'QQ-028', date:'2027-12-25', mkts:['HK','SG','MY','TH'], platform:'Offline 線下', format:'線下試食 / POSM', sku:'QQ Mee Kolok - Classic', pillar:'互動話題與抽獎', hook:'聖誕商超快閃試食＋派對創意乾撈麵 DIY 吧檯活動', visual:'聖誕紅綠配料吧檯與打卡牆', cta:'現場掃碼抽新年禮盒', paid:'Y', budget:9000, owner:'Trade Mkt', status:'待策劃', reach:'', likes:'', css:'' }
+];
+
+// ======================== STATE ========================
+const STORAGE_KEY = 'xh_fmcg_omnichannel_2027_v2';
+let state = {
+  brandTitle: 'QQ Noodle World 非油炸乾撈麵｜2027 亞洲四地 FMCG 社媒與營銷預算工作台',
+  activeMarkets: ['HK', 'SG', 'MY', 'TH'],
+  currency: 'HKD',
+  calMonth: 1, // Feb 2027 default
+  sliderPct: { ...PRESETS.balanced },
+  tdMonthlyHKD: 60000,
+  budget: buildDefaultBudget(), // 12 months in HKD
+  skus: JSON.parse(JSON.stringify(DEFAULT_SKUS)),
+  weeks: buildDefaultWeeks(),
+  posts: JSON.parse(JSON.stringify(DEFAULT_POSTS))
+};
+
+function loadState() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (raw) {
+      const p = JSON.parse(raw);
+      if (p.brandTitle) state.brandTitle = p.brandTitle;
+      if (Array.isArray(p.activeMarkets) && p.activeMarkets.length) state.activeMarkets = p.activeMarkets;
+      if (p.currency && FX[p.currency]) state.currency = p.currency;
+      if (p.sliderPct) state.sliderPct = p.sliderPct;
+      if (p.tdMonthlyHKD) state.tdMonthlyHKD = p.tdMonthlyHKD;
+      if (Array.isArray(p.budget) && p.budget.length === 12) state.budget = p.budget;
+      if (Array.isArray(p.skus) && p.skus.length) state.skus = p.skus;
+      if (Array.isArray(p.weeks) && p.weeks.length === 53) state.weeks = p.weeks;
+      if (Array.isArray(p.posts)) state.posts = p.posts;
+    }
+  } catch (e) { console.error(e); }
+}
+
+function saveState(msg = '已自動儲存') {
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    if (msg) showToast(msg);
+  } catch (e) { console.error(e); }
+}
+
+// ======================== HELPERS ========================
+function esc(s) { return String(s == null ? '' : s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+function toCur(hkd) { return Math.round((Number(hkd) || 0) * FX[state.currency].rate); }
+function fromCur(curVal) { return Math.round((Number(curVal) || 0) / FX[state.currency].rate); }
+function fmtCur(hkd) { return FX[state.currency].sym + toCur(hkd).toLocaleString('en-US'); }
+function hasActiveMarket(mkts) { return (mkts || []).some(m => state.activeMarkets.includes(m)); }
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg; t.classList.add('show');
+  clearTimeout(window._tTimer);
+  window._tTimer = setTimeout(() => t.classList.remove('show'), 2100);
+}
+function showTip(e, html) {
+  const el = document.getElementById('svg-tooltip');
+  el.innerHTML = html;
+  el.style.left = Math.min(window.innerWidth - 220, e.clientX + 12) + 'px';
+  el.style.top = (e.clientY - 12) + 'px';
+  el.style.opacity = '1';
+}
+function hideTip() { document.getElementById('svg-tooltip').style.opacity = '0'; }
+function renderMarketBadges(mkts) {
+  return (mkts || []).map(m => MARKET_META[m] ? `<span class="badge ${MARKET_META[m].cls}">${MARKET_META[m].flag} ${m}</span>` : '').join(' ');
+}
+function getTierCls(t) { return t.includes('Tier 1') ? 'b-t1' : (t.includes('Tier 2') ? 'b-t2' : 'b-t3'); }
+
+// ======================== BUDGET AGGREGATION ========================
+function getBudgetStats() {
+  const chTotals = { meta:0, google:0, linkedin:0, xhs:0, tiktok:0, offline:0 };
+  let totalTarget = 0, totalActual = 0;
+  const rows = state.budget.map(b => {
+    const actual = (b.meta||0) + (b.google||0) + (b.linkedin||0) + (b.xhs||0) + (b.tiktok||0) + (b.offline||0);
+    const variance = (b.target||0) - actual;
+    totalTarget += (b.target||0);
+    totalActual += actual;
+    CHANNELS.forEach(c => chTotals[c.key] += (b[c.key]||0));
+    return { ...b, actual, variance };
+  });
+  const onlineTotal = chTotals.meta + chTotals.google + chTotals.linkedin + chTotals.xhs + chTotals.tiktok;
+  const offlineTotal = chTotals.offline;
+  const social3Total = chTotals.meta + chTotals.xhs + chTotals.tiktok;
+  return { rows, chTotals, totalTarget, totalActual, totalVariance: totalTarget - totalActual, onlineTotal, offlineTotal, social3Total };
+}
+
+// ======================== HEADER & NAVIGATION ========================
+function renderTopControls() {
+  document.getElementById('brand-title-input').value = state.brandTitle;
+  document.getElementById('top-brand-sub').textContent = `${state.activeMarkets.join(' · ')} 跨國整合排期｜全渠道營銷預算 × 社媒月曆 × 53 週執行工作台`;
+  document.getElementById('cur-select').value = state.currency;
+  document.querySelectorAll('.cur-lbl').forEach(el => el.textContent = state.currency);
+  document.getElementById('dash-cur-1').textContent = state.currency;
+  document.getElementById('dash-cur-2').textContent = state.currency;
+
+  document.getElementById('top-market-toggles').innerHTML = Object.values(MARKET_META).map(m => {
+    const active = state.activeMarkets.includes(m.code);
+    return `<button type="button" class="mkt-btn ${active ? 'active' : ''}" onclick="toggleGlobalMarket('${m.code}')">${m.flag} ${m.code}</button>`;
+  }).join('');
+}
+
+function toggleGlobalMarket(code) {
+  const idx = state.activeMarkets.indexOf(code);
+  if (idx >= 0) {
+    if (state.activeMarkets.length === 1) { showToast('至少須保留 1 個目標市場'); return; }
+    state.activeMarkets.splice(idx, 1);
+  } else { state.activeMarkets.push(code); }
+  saveState(`已切換目標市場：${state.activeMarkets.join(' · ')}`);
+  renderAll();
+}
+function setCurrency(cur) { state.currency = cur; saveState(`已切換幣種：${cur}`); renderAll(); }
+function updateBrandTitle(val) { state.brandTitle = val; saveState(null); }
+function switchTab(id) {
+  document.querySelectorAll('.nav-tab').forEach(b => b.classList.toggle('active', b.dataset.tab === id));
+  document.querySelectorAll('.tab-panel').forEach(p => p.classList.toggle('active', p.id === 'tab-' + id));
+  if (id === 'dashboard') renderDashboard();
+  if (id === 'budget') renderBudgetTab();
+  if (id === 'calendar') renderCalendarGrid();
+  if (id === 'weekly') { renderWeeklyTable(); renderPostTable(); }
+  if (id === 'studio') renderSkuStudio();
+}
+function switchSubTab(sub) {
+  document.getElementById('st-weekly').classList.toggle('active', sub === 'weekly');
+  document.getElementById('st-posts').classList.toggle('active', sub === 'posts');
+  document.getElementById('subpanel-weekly').style.display = sub === 'weekly' ? 'block' : 'none';
+  document.getElementById('subpanel-posts').style.display = sub === 'posts' ? 'block' : 'none';
+}
+
+// ======================== SHARED SVG: 12-MONTH 6-CHANNEL STACKED BAR ========================
+function buildStackedBudgetSVG(stats) {
+  const W = 580, H = 235, pL = 54, pR = 14, pT = 18, pB = 28;
+  const plotW = W - pL - pR, plotH = H - pT - pB;
+  const maxVal = Math.max(10000, ...stats.rows.map(r => Math.max(r.actual, r.target))) * 1.15;
+  const stepX = plotW / 12, barW = stepX * 0.56;
+  let grid = '', bars = '', linePts = [];
+
+  for (let i = 0; i <= 4; i++) {
+    const val = maxVal / 4 * i, y = pT + plotH - (plotH / 4 * i);
+    grid += `<line x1="${pL}" y1="${y}" x2="${W-pR}" y2="${y}" stroke="#E2E8F0" stroke-dasharray="3,3"/>`;
+    grid += `<text x="${pL-6}" y="${y+3}" text-anchor="end" font-size="9.5" fill="#64748B">${toCur(val) >= 1000 ? Math.round(toCur(val)/1000)+'K' : toCur(val)}</text>`;
+  }
+
+  stats.rows.forEach((r, i) => {
+    const cx = pL + i * stepX + stepX / 2;
+    const x0 = cx - barW / 2;
+    let cumY = pT + plotH;
+    const tipLines = [
+      `<b>${r.month} 2027（${MONTH_FEST_LABEL[i]}）</b>`,
+      `目標上限：<b>${fmtCur(r.target)}</b>｜實際：<b>${fmtCur(r.actual)}</b>`,
+      ...CHANNELS.map(c => `<span style="color:#E2E8F0;">${c.short}：</span><b>${fmtCur(r[c.key])}</b>`)
+    ].join('<br>');
+
+    CHANNELS.forEach(c => {
+      const h = (r[c.key] / maxVal) * plotH;
+      if (h > 0) {
+        cumY -= h;
+        bars += `<rect x="${x0}" y="${cumY}" width="${barW}" height="${h}" fill="${c.color}" style="cursor:pointer" onmousemove="showTip(event,'${tipLines}')" onmouseleave="hideTip()"/>`;
+      }
+    });
+    const ty = pT + plotH - (r.target / maxVal) * plotH;
+    linePts.push(`${cx},${ty}`);
+    bars += `<text x="${cx}" y="${H-8}" text-anchor="middle" font-size="10" font-weight="700" fill="#334155">${r.month}</text>`;
+  });
+
+  const capLine = `<polyline points="${linePts.join(' ')}" fill="none" stroke="#C88A14" stroke-width="2.2" stroke-dasharray="5,3"/>` +
+    linePts.map(pt => { const [x,y] = pt.split(','); return `<circle cx="${x}" cy="${y}" r="3" fill="#C88A14" stroke="#FFF" stroke-width="1"/>`; }).join('');
+
+  return `<svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;">${grid}${bars}${capLine}</svg>`;
+}
+
+// ======================== TAB 1: DASHBOARD ========================
+function renderDashboard() {
+  const stats = getBudgetStats();
+  const activeWeeks = state.weeks.filter(w => hasActiveMarket(w.mkts));
+  let totPosts = 0, totReels = 0, totT1 = 0, weeklySpend = 0;
+  const monthlyPosts = {};
+  MONTHS.forEach(m => monthlyPosts[m] = { p:0, r:0 });
+
+  activeWeeks.forEach(w => {
+    totPosts += (Number(w.posts)||0);
+    totReels += (Number(w.reels)||0);
+    weeklySpend += (Number(w.budget)||0);
+    if (w.tier.includes('Tier 1')) totT1++;
+    if (monthlyPosts[w.month]) { monthlyPosts[w.month].p += (Number(w.posts)||0); monthlyPosts[w.month].r += (Number(w.reels)||0); }
+  });
+
+  // 6 KPI Cards
+  const onPct = stats.totalActual > 0 ? Math.round(stats.onlineTotal / stats.totalActual * 100) : 0;
+  const offPct = stats.totalActual > 0 ? (100 - onPct) : 0;
+  document.getElementById('kpi-total-budget').textContent = fmtCur(stats.totalActual);
+  document.getElementById('kpi-total-budget-sub').textContent = `目標上限 ${fmtCur(stats.totalTarget)}`;
+  document.getElementById('kpi-on-off').textContent = `${onPct}% / ${offPct}%`;
+  document.getElementById('kpi-on-off-sub').textContent = `線上 ${fmtCur(stats.onlineTotal)} / 線下 ${fmtCur(stats.offlineTotal)}`;
+  document.getElementById('kpi-avg-budget').textContent = fmtCur(stats.totalActual / 12);
+  const vEl = document.getElementById('kpi-var-note');
+  if (stats.totalVariance > 0) { vEl.innerHTML = `<span style="color:#166534;font-weight:700;">尚餘 ${fmtCur(stats.totalVariance)}</span>`; }
+  else if (stats.totalVariance < 0) { vEl.innerHTML = `<span style="color:#B91C1C;font-weight:700;">超支 ${fmtCur(Math.abs(stats.totalVariance))}</span>`; }
+  else { vEl.innerHTML = `<span style="color:#0F766E;font-weight:700;">與目標上限完全吻合</span>`; }
+
+  document.getElementById('kpi-weeks-t1').textContent = `${activeWeeks.length} / ${totT1} 週`;
+  document.getElementById('kpi-posts-reels').textContent = `${totPosts} / ${totReels}`;
+  document.getElementById('kpi-posts-sub').textContent = `平均每週 ${activeWeeks.length ? (totPosts/activeWeeks.length).toFixed(1) : 0} 篇`;
+  document.getElementById('kpi-mkt-sku').textContent = `${state.activeMarkets.length} 地 / ${state.skus.length} 款`;
+  document.getElementById('kpi-mkt-list').textContent = state.activeMarkets.join(' · ');
+
+  // Alignment Checker
+  const diff = stats.social3Total - weeklySpend;
+  const alignText = diff >= 0
+    ? `全渠道社媒預算（Meta + 小紅書 + TikTok）合計 <strong>${fmtCur(stats.social3Total)}</strong>，對比 53 週日曆推廣費 <strong>${fmtCur(weeklySpend)}</strong>，尚保留 <strong style="color:#166534;">${fmtCur(diff)}</strong> 彈性備用金（可用於加碼大促或 KOL）。`
+    : `⚠️ 53 週日曆社媒推廣費（<strong>${fmtCur(weeklySpend)}</strong>）高於全渠道社媒預算（<strong>${fmtCur(stats.social3Total)}</strong>）約 <strong style="color:#B91C1C;">${fmtCur(Math.abs(diff))}</strong>，建議調高 Meta/TikTok/小紅書預算或精簡常規週投放。`;
+  document.getElementById('alignment-text').innerHTML = alignText;
+
+  // Chart 1: Stacked Bar
+  document.getElementById('dash-svg-stacked').innerHTML = buildStackedBudgetSVG(stats);
+  document.getElementById('dash-stacked-legend').innerHTML = CHANNELS.map(c =>
+    `<span><span class="ch-dot" style="background:${c.color};"></span>${c.short}</span>`
+  ).join('') + `<span style="color:var(--gold);">--- 目標上限</span>`;
+
+  // Chart 2: 6-Channel Donut
+  const tot = stats.totalActual || 1, rOut = 74, circ = 2 * Math.PI * rOut;
+  let offset = 0, segs = '', leg = '';
+  CHANNELS.forEach(c => {
+    const val = stats.chTotals[c.key] || 0, pct = val / tot, dash = pct * circ;
+    const tip = `${c.name}<br>全年預算：<b>${fmtCur(val)}</b> (${(pct*100).toFixed(1)}%)`;
+    segs += `<circle cx="95" cy="95" r="${rOut}" fill="transparent" stroke="${c.color}" stroke-width="24"
+      stroke-dasharray="${dash} ${circ - dash}" stroke-dashoffset="${-offset}" transform="rotate(-90 95 95)"
+      style="cursor:pointer" onmousemove="showTip(event,'${tip}')" onmouseleave="hideTip()"/>`;
+    offset += dash;
+    leg += `<div style="display:flex;align-items:center;justify-content:space-between;gap:10px;padding:4px 0;border-bottom:1px dashed #E2E8F0;font-size:0.74rem;">
+      <span><span class="ch-dot" style="background:${c.color};"></span><strong>${c.short}</strong></span>
+      <span><strong>${fmtCur(val)}</strong> <span style="color:var(--muted);">(${(pct*100).toFixed(1)}%)</span></span>
+    </div>`;
+  });
+  document.getElementById('dash-svg-donut').innerHTML = `
+    <svg width="190" height="190" viewBox="0 0 190 190">
+      <circle cx="95" cy="95" r="${rOut}" fill="transparent" stroke="#F1F5F9" stroke-width="24"/>
+      ${segs}
+      <text x="95" y="90" text-anchor="middle" font-size="10.5" fill="#64748B" font-weight="700">全渠道總預算</text>
+      <text x="95" y="108" text-anchor="middle" font-size="12.5" fill="#0F3A6B" font-weight="800">${fmtCur(stats.totalActual)}</text>
+    </svg>
+    <div style="flex:1;min-width:210px;">${leg}</div>
+  `;
+
+  // Chart 3: Clustered Posts vs Reels
+  const W = 560, H = 215, pL = 32, pR = 10, pT = 14, pB = 26, plotW = W-pL-pR, plotH = H-pT-pB;
+  const maxP = Math.max(16, ...MONTHS.map(m => monthlyPosts[m].p)) * 1.15, stepX = plotW / 12;
+  let g3 = '', b3 = '';
+  for (let i = 0; i <= 4; i++) {
+    const val = Math.round(maxP/4*i), y = pT + plotH - (plotH/4*i);
+    g3 += `<line x1="${pL}" y1="${y}" x2="${W-pR}" y2="${y}" stroke="#E2E8F0" stroke-dasharray="3,3"/>`;
+    g3 += `<text x="${pL-5}" y="${y+3}" text-anchor="end" font-size="9.5" fill="#64748B">${val}</text>`;
+  }
+  MONTHS.forEach((m, i) => {
+    const d = monthlyPosts[m], x0 = pL + i * stepX + stepX * 0.14, bw = stepX * 0.34;
+    const hP = (d.p / maxP) * plotH, hR = (d.r / maxP) * plotH;
+    const tip = `${m} 2027<br>貼文：<b>${d.p} 篇</b><br>Reels：<b>${d.r} 條</b>`;
+    b3 += `<rect x="${x0}" y="${pT+plotH-hP}" width="${bw}" height="${hP}" rx="3" fill="#18549C" style="cursor:pointer" onmousemove="showTip(event,'${tip}')" onmouseleave="hideTip()"/>`;
+    b3 += `<rect x="${x0+bw+2}" y="${pT+plotH-hR}" width="${bw}" height="${hR}" rx="3" fill="#189CCC" style="cursor:pointer" onmousemove="showTip(event,'${tip}')" onmouseleave="hideTip()"/>`;
+    b3 += `<text x="${pL+i*stepX+stepX/2}" y="${H-7}" text-anchor="middle" font-size="10" font-weight="700" fill="#334155">${m}</text>`;
+  });
+  document.getElementById('dash-svg-posts').innerHTML = `<svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;">${g3}${b3}</svg>`;
+
+  // Chart 4: Festival Ribbon
+  const ribbonData = [
+    [{m:'HK',t:'元旦'},{m:'HK',t:'CNY早鳥'}],
+    [{m:'HK',t:'初一 2/6'},{m:'MY',t:'齋戒月 2/8'}],
+    [{m:'MY',t:'開齋節 3/10'},{m:'HK',t:'復活節'}],
+    [{m:'TH',t:'宋干節 4/13'},{m:'TH',t:'4.4'}],
+    [{m:'HK',t:'母親節'},{m:'MY',t:'哈芝節'}],
+    [{m:'HK',t:'端午 6/9'},{m:'SG',t:'6.18'}],
+    [{m:'HK',t:'7.1假'},{m:'SG',t:'7.7'}],
+    [{m:'SG',t:'國慶 8/9'},{m:'MY',t:'國慶 8/31'}],
+    [{m:'MY',t:'9.9'},{m:'HK',t:'中秋 9/15'}],
+    [{m:'HK',t:'國慶'},{m:'SG',t:'屠妖 10/29'}],
+    [{m:'HK',t:'11.11'},{m:'TH',t:'水燈 11/13'}],
+    [{m:'MY',t:'12.12'},{m:'HK',t:'冬至聖誕'}]
+  ];
+  document.getElementById('festival-ribbon').innerHTML = MONTHS.map((m, i) => {
+    const pills = ribbonData[i].filter(x => state.activeMarkets.includes(x.m));
+    return `
+      <div class="ribbon-month" onclick="jumpToCalMonth(${i})">
+        <div class="rm-head"><span>${m} ${MONTH_CN[i]}</span><span style="color:var(--cyan);">→</span></div>
+        <div class="rm-pills">${pills.length ? pills.map(x => `<span class="badge ${MARKET_META[x.m].cls}">${x.t}</span>`).join('') : '<span class="card-sub">日常種草</span>'}</div>
+      </div>
+    `;
+  }).join('');
+}
+
+// ======================== TAB 2: OMNICHANNEL BUDGET PLANNER ========================
+function renderBudgetTab() {
+  // Sync Top-Down inputs
+  document.getElementById('td-monthly').value = toCur(state.tdMonthlyHKD);
+  document.getElementById('td-annual').value = toCur(state.tdMonthlyHKD * 12);
+
+  // Render 6 Channel Sliders
+  const sumPct = CHANNELS.reduce((acc, c) => acc + (Number(state.sliderPct[c.key]) || 0), 0);
+  const badge = document.getElementById('slider-sum-badge');
+  badge.textContent = `渠道總比例：${sumPct}%`;
+  badge.className = 'badge ' + (sumPct === 100 ? 'b-exact' : 'b-over');
+
+  document.getElementById('channel-sliders').innerHTML = CHANNELS.map(c => {
+    const val = state.sliderPct[c.key] || 0;
+    const estMonthly = state.tdMonthlyHKD * val / 100;
+    return `
+      <div class="slider-card" style="border-top:3px solid ${c.color};">
+        <div class="slider-head">
+          <span><span class="ch-dot" style="background:${c.color};"></span>${c.name}</span>
+          <strong style="color:${c.color};">${val}%</strong>
+        </div>
+        <input type="range" min="0" max="60" step="1" value="${val}" oninput="updateSlider('${c.key}', Number(this.value))">
+        <div style="font-size:0.69rem;color:var(--muted);margin-top:3px;">基準月額參考：<strong>${fmtCur(estMonthly)}</strong></div>
+      </div>
+    `;
+  }).join('');
+
+  // Render Section B: 12-Month Matrix
+  const stats = getBudgetStats();
+  document.getElementById('budget-matrix-tbody').innerHTML = stats.rows.map((r, i) => {
+    let varBadge = `<span class="badge b-exact">剛好吻合</span>`;
+    if (r.variance > 0) varBadge = `<span class="badge b-ok">餘額 ${fmtCur(r.variance)}</span>`;
+    else if (r.variance < 0) varBadge = `<span class="badge b-over">超支 ${fmtCur(Math.abs(r.variance))}</span>`;
+    return `
+      <tr>
+        <td>
+          <strong style="color:var(--navy);">${r.month} ${MONTH_CN[i]}</strong>
+          <div style="font-size:0.66rem;color:var(--muted);">${MONTH_FEST_LABEL[i]}</div>
+        </td>
+        <td style="text-align:right;"><input type="number" min="0" step="500" class="b-input cap" value="${toCur(r.target)}" onchange="editBudgetCell(${i},'target',this.value)"></td>
+        ${CHANNELS.map(c => `
+          <td style="text-align:right;"><input type="number" min="0" step="500" class="b-input" value="${toCur(r[c.key])}" onchange="editBudgetCell(${i},'${c.key}',this.value)"></td>
+        `).join('')}
+        <td style="text-align:right;font-weight:800;color:var(--navy);white-space:nowrap;">${fmtCur(r.actual)}</td>
+        <td style="text-align:center;">${varBadge}</td>
+      </tr>
+    `;
+  }).join('');
+
+  // Footer Summary & % Share Row
+  const tot = stats.totalActual || 1;
+  let totVarBadge = `<span class="badge b-exact">吻合</span>`;
+  if (stats.totalVariance > 0) totVarBadge = `<span class="badge b-ok">餘 ${fmtCur(stats.totalVariance)}</span>`;
+  else if (stats.totalVariance < 0) totVarBadge = `<span class="badge b-over">超 ${fmtCur(Math.abs(stats.totalVariance))}</span>`;
+
+  document.getElementById('budget-matrix-tfoot').innerHTML = `
+    <tr>
+      <td>全年合計 (Annual)</td>
+      <td style="text-align:right;">${fmtCur(stats.totalTarget)}</td>
+      ${CHANNELS.map(c => `<td style="text-align:right;">${fmtCur(stats.chTotals[c.key])}</td>`).join('')}
+      <td style="text-align:right;">${fmtCur(stats.totalActual)}</td>
+      <td style="text-align:center;">${totVarBadge}</td>
+    </tr>
+    <tr style="background:#F8FAFC;font-size:0.71rem;color:#475569;">
+      <td>各渠道佔比 (%)</td>
+      <td style="text-align:right;">100%</td>
+      ${CHANNELS.map(c => `<td style="text-align:right;">${(stats.chTotals[c.key] / tot * 100).toFixed(1)}%</td>`).join('')}
+      <td style="text-align:right;">100%</td>
+      <td style="text-align:center;">—</td>
+    </tr>
+  `;
+
+  // Section C: SVG Chart & Online/Offline Cards + Smart Advisory
+  document.getElementById('budget-svg-stacked').innerHTML = buildStackedBudgetSVG(stats);
+  const onPct = (stats.onlineTotal / tot * 100).toFixed(1), offPct = (stats.offlineTotal / tot * 100).toFixed(1);
+  document.getElementById('budget-online-offline-cards').innerHTML = `
+    <div class="kpi-card c-blue" style="margin:0;">
+      <div class="kpi-label">線上數字渠道合計 (5 大平台)</div>
+      <div class="kpi-val">${fmtCur(stats.onlineTotal)}</div>
+      <div class="kpi-note">佔整體預算 <strong>${onPct}%</strong></div>
+    </div>
+    <div class="kpi-card c-teal" style="margin:0;">
+      <div class="kpi-label">線下實體渠道合計 (商超/試食/展會)</div>
+      <div class="kpi-val">${fmtCur(stats.offlineTotal)}</div>
+      <div class="kpi-note">佔整體預算 <strong>${offPct}%</strong></div>
+    </div>
+  `;
+
+  const adv = [];
+  if (state.activeMarkets.includes('MY')) adv.push(`<div class="callout teal"><strong>🇲🇾 馬來西亞投放提示：</strong>當地數碼廣告費（Meta/Google/TikTok）須另計 <strong>8% 數字服務稅（Digital Service Tax）</strong>，建議在預算中預留稅負空間並重點佈局 TikTok（滲透率 86.8%）。</div>`);
+  if (state.activeMarkets.includes('HK')) adv.push(`<div class="callout gold"><strong>🇭🇰 香港投放提示：</strong>香港 TikTok 廣告觸達偏低，建議將香港社媒預算集中於 <strong>IG/FB + 小紅書</strong>，線下預算則優先配置百佳／惠康／HKTVmall 試食與端架陳列。</div>`);
+  if (state.activeMarkets.includes('TH')) adv.push(`<div class="callout"><strong>🇹🇭 泰國投放提示：</strong>泰國高度依賴 <strong>TikTok 紅人與 LINE OA 私域</strong>，食品類付費廣告須預先備妥 Thai FDA 批文（Khor Or）。</div>`);
+  if (state.activeMarkets.includes('SG')) adv.push(`<div class="callout"><strong>🇸🇬 新加坡投放提示：</strong>新加坡 CPM 較東南亞高約 2.5 倍，建議以 <strong>Google Ads + IG/TikTok</strong> 精準打通 FairPrice Online / RedMart 轉換。</div>`);
+  document.getElementById('budget-advisory-box').innerHTML = adv.join('');
+}
+
+function syncTopDown(src) {
+  if (src === 'monthly') {
+    state.tdMonthlyHKD = Math.max(0, fromCur(document.getElementById('td-monthly').value));
+    document.getElementById('td-annual').value = toCur(state.tdMonthlyHKD * 12);
+  } else {
+    state.tdMonthlyHKD = Math.max(0, Math.round(fromCur(document.getElementById('td-annual').value) / 12));
+    document.getElementById('td-monthly').value = toCur(state.tdMonthlyHKD);
+  }
+  renderBudgetTab();
+}
+
+function updateSlider(key, val) {
+  state.sliderPct[key] = val;
+  renderBudgetTab();
+}
+
+function normalizeSliders() {
+  const sum = CHANNELS.reduce((a, c) => a + (state.sliderPct[c.key] || 0), 0) || 1;
+  let running = 0;
+  CHANNELS.forEach((c, idx) => {
+    if (idx === CHANNELS.length - 1) state.sliderPct[c.key] = Math.max(0, 100 - running);
+    else {
+      const v = Math.round((state.sliderPct[c.key] || 0) / sum * 100);
+      state.sliderPct[c.key] = v;
+      running += v;
+    }
+  });
+  saveState('已自動歸一化渠道比例至 100%');
+  renderBudgetTab();
+}
+
+function applyPreset(name) {
+  state.sliderPct = { ...PRESETS[name] };
+  saveState('已套用行業渠道配比範本');
+  renderBudgetTab();
+}
+
+function applyTopDownToMatrix() {
+  const annualHKD = state.tdMonthlyHKD * 12;
+  const mode = document.getElementById('td-season-mode').value;
+  const sumW = SEASONAL_WEIGHTS.reduce((a, b) => a + b, 0);
+  const sumPct = CHANNELS.reduce((a, c) => a + (state.sliderPct[c.key] || 0), 0) || 1;
+
+  state.budget = MONTHS.map((m, i) => {
+    const cap = mode === 'weighted'
+      ? Math.round((annualHKD * SEASONAL_WEIGHTS[i] / sumW) / 500) * 500
+      : Math.round((annualHKD / 12) / 500) * 500;
+    const row = { month: m, target: cap };
+    let used = 0;
+    CHANNELS.forEach((c, idx) => {
+      if (idx === CHANNELS.length - 1) row[c.key] = Math.max(0, cap - used);
+      else {
+        const amt = Math.round((cap * (state.sliderPct[c.key] || 0) / sumPct) / 100) * 100;
+        row[c.key] = amt;
+        used += amt;
+      }
+    });
+    return row;
+  });
+  saveState('已依比例生成 12 個月全渠道預算表');
+  renderBudgetTab();
+  renderDashboard();
+}
+
+function clearBudgetMatrix() {
+  state.budget = MONTHS.map(m => ({ month: m, target: 0, meta: 0, google: 0, linkedin: 0, xhs: 0, tiktok: 0, offline: 0 }));
+  saveState('已清空 12 個月預算表，可自由重填');
+  renderBudgetTab();
+  renderDashboard();
+}
+
+function editBudgetCell(mIdx, field, valCur) {
+  state.budget[mIdx][field] = Math.max(0, fromCur(valCur));
+  saveState(`已更新 ${state.budget[mIdx].month} 預算`);
+  renderBudgetTab();
+  renderDashboard();
+}
+
+// ======================== TAB 3: CALENDAR GRID ========================
+const FEST_BY_DATE = {
+  '2027-01-01':{m:'HK',t:'元旦新年'}, '2027-02-06':{m:'HK',t:'農曆初一 CNY'}, '2027-02-08':{m:'MY',t:'齋戒月 Ramadan'},
+  '2027-02-14':{m:'SG',t:'情人節'}, '2027-03-03':{m:'MY',t:'3.3 大促'}, '2027-03-10':{m:'MY',t:'開齋節 Hari Raya'},
+  '2027-03-26':{m:'HK',t:'復活節長假'}, '2027-04-04':{m:'TH',t:'4.4 大促'}, '2027-04-05':{m:'HK',t:'清明節'},
+  '2027-04-13':{m:'TH',t:'宋干節 Songkran'}, '2027-04-14':{m:'TH',t:'宋干節 Day 2'}, '2027-04-15':{m:'TH',t:'宋干節 Day 3'},
+  '2027-05-01':{m:'HK',t:'五一勞動節'}, '2027-05-09':{m:'HK',t:'母親節'}, '2027-05-17':{m:'MY',t:'哈芝節'},
+  '2027-05-20':{m:'SG',t:'衛塞節 Vesak'}, '2027-06-09':{m:'HK',t:'端午節'}, '2027-06-18':{m:'SG',t:'6.18 大促'},
+  '2027-07-01':{m:'HK',t:'香港回歸日'}, '2027-07-07':{m:'SG',t:'7.7 大促'}, '2027-08-09':{m:'SG',t:'新加坡國慶'},
+  '2027-08-12':{m:'TH',t:'泰國母親節'}, '2027-08-31':{m:'MY',t:'馬來西亞國慶'}, '2027-09-09':{m:'MY',t:'9.9 大促'},
+  '2027-09-15':{m:'HK',t:'中秋節'}, '2027-09-16':{m:'MY',t:'馬來西亞日'}, '2027-10-01':{m:'HK',t:'國慶黃金週'},
+  '2027-10-29':{m:'SG',t:'屠妖節 Deepavali'}, '2027-11-11':{m:'HK',t:'11.11 雙11'}, '2027-11-13':{m:'TH',t:'泰國水燈節'},
+  '2027-11-26':{m:'SG',t:'Black Friday'}, '2027-12-12':{m:'MY',t:'12.12 大促'}, '2027-12-22':{m:'HK',t:'冬至'}, '2027-12-25':{m:'HK',t:'聖誕節'}
+};
+function jumpToCalMonth(mIdx) { state.calMonth = mIdx; switchTab('calendar'); }
+function setCalMonth(m) { state.calMonth = (m + 12) % 12; renderCalendarGrid(); }
+function changeCalMonth(d) { setCalMonth(state.calMonth + d); }
+function getDefaultDateForCalMonth() { return `2027-${String(state.calMonth + 1).padStart(2,'0')}-15`; }
+
+function renderCalendarGrid() {
+  document.getElementById('cal-month-sel').innerHTML = MONTH_CN.map((cn, i) => `<option value="${i}" ${i===state.calMonth?'selected':''}>2027年 ${cn}</option>`).join('');
+  const mF = document.getElementById('cal-flt-mkt').value;
+  const chF = document.getElementById('cal-flt-ch').value;
+  const pF = document.getElementById('cal-flt-pillar').value;
+
+  const first = new Date(2027, state.calMonth, 1);
+  const start = new Date(2027, state.calMonth, 1 - ((first.getDay() + 6) % 7));
+  const vis = state.posts.map((p, idx) => ({ ...p, _idx: idx })).filter(p => {
+    if (!hasActiveMarket(p.mkts)) return false;
+    if (mF !== 'ALL' && !p.mkts.includes(mF)) return false;
+    if (chF !== 'ALL' && !p.platform.includes(chF)) return false;
+    if (pF !== 'ALL' && p.pillar !== pF) return false;
+    return true;
+  });
+
+  let html = '';
+  for (let i = 0; i < 42; i++) {
+    const d = new Date(start.getFullYear(), start.getMonth(), start.getDate() + i);
+    const iso = `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+    const inM = d.getMonth() === state.calMonth;
+    const fest = FEST_BY_DATE[iso];
+    const dp = vis.filter(p => p.date === iso);
+    html += `
+      <div class="cal-cell ${inM ? '' : 'other-month'}">
+        <div class="cal-cell-top">
+          <span class="cal-day-num">${d.getDate()}</span>
+          <button class="cal-add-btn" onclick="openPostModal(-1,'${iso}')">＋貼文</button>
+        </div>
+        ${fest && state.activeMarkets.includes(fest.m) ? `<div class="badge ${MARKET_META[fest.m].cls}" style="font-size:0.63rem;">${MARKET_META[fest.m].flag} ${fest.t}</div>` : ''}
+        ${dp.map(p => `
+          <div class="cal-post-card" onclick="openPostModal(${p._idx})" title="${esc(p.hook)}">
+            <div class="cpc-meta"><span>${esc(p.platform)}</span><span style="color:${STATUS_COLORS[p.status]||'#94A3B8'};">●</span></div>
+            <div class="cpc-title">${esc(p.hook)}</div>
+            <div class="cpc-sku">🍜 ${esc(p.sku.replace('QQ ',''))}</div>
+          </div>
+        `).join('')}
+      </div>
+    `;
+  }
+  document.getElementById('cal-grid-body').innerHTML = html;
+}
+
+// ======================== TAB 4: 53-WEEK & POSTS ========================
+function populateSkuDropdowns() {
+  const opts = state.skus.map(s => `<option value="${esc(s.code)}">${esc(s.code)}</option>`).join('');
+  const wf = document.getElementById('wk-flt-sku');
+  if (wf) { const c = wf.value || 'ALL'; wf.innerHTML = `<option value="ALL">全部 Hero SKU</option>` + opts; wf.value = c; }
+  ['wd-sku', 'pm-sku'].forEach(id => {
+    const el = document.getElementById(id);
+    if (el) { const c = el.value; el.innerHTML = opts; if (c) el.value = c; }
+  });
+}
+
+function renderWeeklyTable() {
+  populateSkuDropdowns();
+  const q = (document.getElementById('wk-search').value || '').trim().toLowerCase();
+  const mF = document.getElementById('wk-flt-month').value;
+  const mkF = document.getElementById('wk-flt-mkt').value;
+  const tF = document.getElementById('wk-flt-tier').value;
+  const sF = document.getElementById('wk-flt-sku').value;
+  const swOnly = document.getElementById('wk-flt-sw').checked;
+
+  const list = state.weeks.map((w, idx) => ({ ...w, _idx: idx })).filter(w => {
+    if (!hasActiveMarket(w.mkts)) return false;
+    if (mF !== 'ALL' && w.month !== mF) return false;
+    if (mkF !== 'ALL' && !w.mkts.includes(mkF)) return false;
+    if (tF !== 'ALL' && w.tier !== tF) return false;
+    if (sF !== 'ALL' && w.sku !== sF) return false;
+    if (swOnly && w.sw !== 'Y') return false;
+    if (q && !`${w.w} ${w.festival} ${w.hook} ${w.sku} ${w.platform} ${w.notes}`.toLowerCase().includes(q)) return false;
+    return true;
+  });
+  const skuOpts = state.skus.map(s => s.code);
+
+  document.getElementById('weekly-tbody').innerHTML = list.map(w => `
+    <tr>
+      <td style="white-space:nowrap;">
+        <strong style="color:var(--navy);">${w.w}</strong> <span class="badge b-sku">${w.month}</span>
+        ${w.sw==='Y' ? '<span class="badge b-sw">SW</span>' : ''}
+        <div style="font-size:0.66rem;color:var(--muted);">${w.from}<br>~ ${w.to}</div>
+      </td>
+      <td style="white-space:nowrap;">${renderMarketBadges(w.mkts)}</td>
+      <td><strong style="color:var(--navy);">${esc(w.festival)}</strong><div style="color:#475569;margin-top:2px;">${esc(w.hook)}</div></td>
+      <td>
+        <select class="inline-sel" style="max-width:170px;" onchange="inlineWeekEdit(${w._idx},'sku',this.value)">
+          ${skuOpts.map(c => `<option value="${esc(c)}" ${w.sku===c?'selected':''}>${esc(c)}</option>`).join('')}
+        </select>
+      </td>
+      <td>
+        <select class="inline-sel ${getTierCls(w.tier)}" onchange="inlineWeekEdit(${w._idx},'tier',this.value)">
+          <option value="Tier 1 旗艦大促" ${w.tier==='Tier 1 旗艦大促'?'selected':''}>Tier 1 旗艦大促</option>
+          <option value="Tier 2 節慶熱點" ${w.tier==='Tier 2 節慶熱點'?'selected':''}>Tier 2 節慶熱點</option>
+          <option value="Tier 3 日常種草" ${w.tier==='Tier 3 日常種草'?'selected':''}>Tier 3 日常種草</option>
+        </select>
+      </td>
+      <td>
+        <select class="inline-sel" onchange="inlineWeekEdit(${w._idx},'pillar',this.value)">
+          ${PILLARS.map(p => `<option value="${p}" ${w.pillar===p?'selected':''}>${p}</option>`).join('')}
+        </select>
+      </td>
+      <td style="white-space:nowrap;">
+        <input type="number" min="0" class="inline-num" style="width:42px;" value="${w.posts}" onchange="inlineWeekEdit(${w._idx},'posts',Number(this.value))"> /
+        <input type="number" min="0" class="inline-num" style="width:42px;" value="${w.reels}" onchange="inlineWeekEdit(${w._idx},'reels',Number(this.value))">
+      </td>
+      <td><input type="number" min="0" step="500" class="inline-num" style="width:74px;" value="${toCur(w.budget)}" onchange="inlineWeekEdit(${w._idx},'budget',fromCur(this.value))"></td>
+      <td>
+        <select class="inline-sel" onchange="inlineWeekEdit(${w._idx},'status',this.value)">
+          ${STATUS_LIST.map(st => `<option value="${st}" ${w.status===st?'selected':''}>${st}</option>`).join('')}
+        </select>
+      </td>
+      <td><button class="btn btn-outline btn-sm" onclick="openWeekDrawer(${w._idx})">編輯</button></td>
+    </tr>
+  `).join('') || `<tr><td colspan="10" style="text-align:center;padding:22px;color:var(--muted);">沒有符合條件的週次</td></tr>`;
+}
+
+function inlineWeekEdit(idx, field, val) {
+  state.weeks[idx][field] = val;
+  saveState(`已更新 ${state.weeks[idx].w}`);
+  renderDashboard();
+  if (field === 'tier') renderWeeklyTable();
+}
+
+function openWeekDrawer(idx) {
+  const w = state.weeks[idx];
+  populateSkuDropdowns();
+  document.getElementById('wd-idx').value = idx;
+  document.getElementById('wd-title').textContent = `編輯 ${w.w}（${w.month} 2027）`;
+  document.getElementById('wd-sub').textContent = `${w.from} 至 ${w.to}`;
+  ['HK','SG','MY','TH'].forEach(m => document.getElementById('wd-m-'+m).checked = w.mkts.includes(m));
+  document.getElementById('wd-tier').value = w.tier;
+  document.getElementById('wd-sw').value = w.sw;
+  document.getElementById('wd-festival').value = w.festival;
+  document.getElementById('wd-hook').value = w.hook;
+  document.getElementById('wd-sku').value = w.sku;
+  document.getElementById('wd-pillar').value = w.pillar;
+  document.getElementById('wd-posts').value = w.posts;
+  document.getElementById('wd-reels').value = w.reels;
+  document.getElementById('wd-budget').value = w.budget;
+  document.getElementById('wd-platform').value = w.platform;
+  document.getElementById('wd-status').value = w.status;
+  document.getElementById('wd-notes').value = w.notes;
+  document.getElementById('wk-backdrop').classList.add('show');
+  document.getElementById('wk-drawer').classList.add('show');
+}
+function closeWeekDrawer() {
+  document.getElementById('wk-backdrop').classList.remove('show');
+  document.getElementById('wk-drawer').classList.remove('show');
+}
+function saveWeekDrawer() {
+  const w = state.weeks[Number(document.getElementById('wd-idx').value)];
+  const mkts = ['HK','SG','MY','TH'].filter(m => document.getElementById('wd-m-'+m).checked);
+  w.mkts = mkts.length ? mkts : ['HK'];
+  w.tier = document.getElementById('wd-tier').value;
+  w.sw = document.getElementById('wd-sw').value;
+  w.festival = document.getElementById('wd-festival').value.trim();
+  w.hook = document.getElementById('wd-hook').value.trim();
+  w.sku = document.getElementById('wd-sku').value;
+  w.pillar = document.getElementById('wd-pillar').value;
+  w.posts = Math.max(0, Number(document.getElementById('wd-posts').value)||0);
+  w.reels = Math.max(0, Number(document.getElementById('wd-reels').value)||0);
+  w.budget = Math.max(0, Number(document.getElementById('wd-budget').value)||0);
+  w.platform = document.getElementById('wd-platform').value.trim();
+  w.status = document.getElementById('wd-status').value;
+  w.notes = document.getElementById('wd-notes').value.trim();
+  saveState(`已儲存 ${w.w}`);
+  closeWeekDrawer();
+  renderDashboard();
+  renderWeeklyTable();
+}
+
+function renderPostTable() {
+  const list = state.posts.map((p, idx) => ({ ...p, _idx: idx }))
+    .filter(p => hasActiveMarket(p.mkts))
+    .sort((a, b) => a.date.localeCompare(b.date));
+  document.getElementById('post-tbody').innerHTML = list.map(p => {
+    const r = Number(p.reach)||0, eng = (Number(p.likes)||0) + (Number(p.css)||0);
+    const er = r > 0 ? (eng / r * 100).toFixed(2) + '%' : '—';
+    return `
+      <tr>
+        <td style="white-space:nowrap;"><strong style="color:var(--navy);">${esc(p.id)}</strong><div style="font-size:0.68rem;color:var(--muted);">${esc(p.date)}</div></td>
+        <td><div>${renderMarketBadges(p.mkts)}</div><div style="font-size:0.7rem;font-weight:700;margin-top:2px;">${esc(p.platform)}</div></td>
+        <td><span class="badge b-sku">${esc(p.sku)}</span><div style="font-size:0.68rem;color:var(--muted);margin-top:2px;">${esc(p.format)}</div></td>
+        <td><strong style="color:var(--navy);">${esc(p.hook)}</strong><div style="font-size:0.68rem;color:var(--muted);">${esc(p.visual)}</div></td>
+        <td style="white-space:nowrap;font-weight:700;">${fmtCur(p.budget)}</td>
+        <td>
+          <select class="inline-sel" onchange="inlinePostEdit(${p._idx},'status',this.value)">
+            ${STATUS_LIST.map(st => `<option value="${st}" ${p.status===st?'selected':''}>${st}</option>`).join('')}
+          </select>
+        </td>
+        <td style="text-align:right;"><input type="number" min="0" class="inline-num" value="${p.reach}" placeholder="0" onchange="inlinePostEdit(${p._idx},'reach',this.value)"></td>
+        <td style="text-align:right;"><input type="number" min="0" class="inline-num" style="width:54px;" value="${p.likes}" placeholder="0" onchange="inlinePostEdit(${p._idx},'likes',this.value)"></td>
+        <td style="text-align:right;"><input type="number" min="0" class="inline-num" style="width:54px;" value="${p.css}" placeholder="0" onchange="inlinePostEdit(${p._idx},'css',this.value)"></td>
+        <td style="text-align:right;white-space:nowrap;"><strong>${eng > 0 ? eng.toLocaleString() : '—'}</strong><div style="font-size:0.68rem;color:var(--teal);font-weight:800;">${er}</div></td>
+        <td><button class="btn btn-outline btn-sm" onclick="openPostModal(${p._idx})">編輯</button></td>
+      </tr>
+    `;
+  }).join('');
+}
+
+function inlinePostEdit(idx, field, val) {
+  state.posts[idx][field] = (field === 'status') ? val : (val === '' ? '' : Math.max(0, Number(val)||0));
+  saveState('已更新貼文成效');
+  renderPostTable();
+  renderCalendarGrid();
+}
+
+function openPostModal(idx, defDate) {
+  populateSkuDropdowns();
+  document.getElementById('pm-idx').value = idx;
+  const del = document.getElementById('pm-del-btn');
+  if (idx >= 0) {
+    const p = state.posts[idx];
+    document.getElementById('pm-title').textContent = `編輯貼文 ${p.id}`;
+    document.getElementById('pm-id').value = p.id;
+    document.getElementById('pm-date').value = p.date;
+    document.getElementById('pm-owner').value = p.owner;
+    ['HK','SG','MY','TH'].forEach(m => document.getElementById('pm-m-'+m).checked = p.mkts.includes(m));
+    document.getElementById('pm-platform').value = p.platform;
+    document.getElementById('pm-format').value = p.format;
+    document.getElementById('pm-sku').value = p.sku;
+    document.getElementById('pm-pillar').value = p.pillar;
+    document.getElementById('pm-status').value = p.status;
+    document.getElementById('pm-hook').value = p.hook;
+    document.getElementById('pm-visual').value = p.visual;
+    document.getElementById('pm-cta').value = p.cta;
+    document.getElementById('pm-paid').value = p.paid;
+    document.getElementById('pm-budget').value = p.budget;
+    del.style.display = 'inline-flex';
+  } else {
+    document.getElementById('pm-title').textContent = '新增社媒／線下活動貼文';
+    document.getElementById('pm-id').value = 'QQ-' + String(state.posts.length + 1).padStart(3, '0');
+    document.getElementById('pm-date').value = defDate || '2027-02-15';
+    document.getElementById('pm-owner').value = 'Content Team';
+    ['HK','SG','MY','TH'].forEach(m => document.getElementById('pm-m-'+m).checked = state.activeMarkets.includes(m));
+    document.getElementById('pm-platform').value = 'IG/FB';
+    document.getElementById('pm-format').value = 'Reels / 短片';
+    document.getElementById('pm-sku').value = state.skus[0].code;
+    document.getElementById('pm-pillar').value = '產品種草與賣點';
+    document.getElementById('pm-status').value = '待策劃';
+    document.getElementById('pm-hook').value = '';
+    document.getElementById('pm-visual').value = '';
+    document.getElementById('pm-cta').value = '';
+    document.getElementById('pm-paid').value = 'Y';
+    document.getElementById('pm-budget').value = 3000;
+    del.style.display = 'none';
+  }
+  document.getElementById('post-modal').classList.add('show');
+}
+function closePostModal() { document.getElementById('post-modal').classList.remove('show'); }
+function savePostModal() {
+  const idx = Number(document.getElementById('pm-idx').value);
+  const mkts = ['HK','SG','MY','TH'].filter(m => document.getElementById('pm-m-'+m).checked);
+  const obj = {
+    id: document.getElementById('pm-id').value.trim() || 'QQ-NEW',
+    date: document.getElementById('pm-date').value || '2027-02-15',
+    owner: document.getElementById('pm-owner').value.trim() || 'Team',
+    mkts: mkts.length ? mkts : ['HK'],
+    platform: document.getElementById('pm-platform').value,
+    format: document.getElementById('pm-format').value,
+    sku: document.getElementById('pm-sku').value,
+    pillar: document.getElementById('pm-pillar').value,
+    status: document.getElementById('pm-status').value,
+    hook: document.getElementById('pm-hook').value.trim() || '（未命名貼文）',
+    visual: document.getElementById('pm-visual').value.trim(),
+    cta: document.getElementById('pm-cta').value.trim(),
+    paid: document.getElementById('pm-paid').value,
+    budget: Math.max(0, Number(document.getElementById('pm-budget').value)||0),
+    reach: idx >= 0 ? state.posts[idx].reach : '',
+    likes: idx >= 0 ? state.posts[idx].likes : '',
+    css: idx >= 0 ? state.posts[idx].css : ''
+  };
+  if (idx >= 0) state.posts[idx] = obj; else state.posts.push(obj);
+  saveState(idx >= 0 ? `已更新 ${obj.id}` : `已新增 ${obj.id}`);
+  closePostModal();
+  renderCalendarGrid();
+  renderPostTable();
+}
+function deletePostFromModal() {
+  const idx = Number(document.getElementById('pm-idx').value);
+  if (idx >= 0) {
+    state.posts.splice(idx, 1);
+    saveState('已刪除貼文');
+    closePostModal();
+    renderCalendarGrid();
+    renderPostTable();
+  }
+}
+
+// ======================== TAB 5: SKU STUDIO ========================
+function renderSkuStudio() {
+  document.getElementById('sku-grid').innerHTML = state.skus.map((s, idx) => `
+    <div class="sku-card">
+      <div>
+        <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:5px;">
+          <h4>${esc(s.code)}</h4>
+          <span class="badge b-sku">${esc(s.mkts)}</span>
+        </div>
+        <div style="font-size:0.76rem;font-weight:700;color:var(--blue);margin:2px 0 4px;">${esc(s.cn)}</div>
+        <p style="font-size:0.72rem;color:#475569;">${esc(s.hook)}</p>
+      </div>
+      <div style="display:flex;gap:6px;margin-top:6px;">
+        <button class="btn btn-outline btn-sm" onclick="openSkuModal(${idx})">編輯</button>
+        ${state.skus.length > 1 ? `<button class="btn btn-danger btn-sm" onclick="deleteSku(${idx})">刪除</button>` : ''}
+      </div>
+    </div>
+  `).join('');
+}
+function openSkuModal(idx) {
+  document.getElementById('sm-idx').value = idx;
+  if (idx >= 0) {
+    const s = state.skus[idx];
+    document.getElementById('sm-title').textContent = '編輯 Hero SKU';
+    document.getElementById('sm-code').value = s.code;
+    document.getElementById('sm-cn').value = s.cn;
+    document.getElementById('sm-mkts').value = s.mkts;
+    document.getElementById('sm-hook').value = s.hook;
+  } else {
+    document.getElementById('sm-title').textContent = '新增自訂 Hero SKU';
+    document.getElementById('sm-code').value = '';
+    document.getElementById('sm-cn').value = '';
+    document.getElementById('sm-mkts').value = 'HK / SG / MY';
+    document.getElementById('sm-hook').value = '';
+  }
+  document.getElementById('sku-modal').classList.add('show');
+}
+function closeSkuModal() { document.getElementById('sku-modal').classList.remove('show'); }
+function saveSkuModal() {
+  const idx = Number(document.getElementById('sm-idx').value);
+  const code = document.getElementById('sm-code').value.trim();
+  if (!code) { showToast('請輸入 SKU 型號'); return; }
+  const obj = {
+    code, cn: document.getElementById('sm-cn').value.trim() || code,
+    mkts: document.getElementById('sm-mkts').value.trim() || 'HK / SG / MY / TH',
+    hook: document.getElementById('sm-hook').value.trim() || '非油炸乾撈麵主打'
+  };
+  if (idx >= 0) state.skus[idx] = obj; else state.skus.push(obj);
+  saveState('已更新 Hero SKU 庫');
+  closeSkuModal();
+  renderAll();
+}
+function deleteSku(idx) { state.skus.splice(idx, 1); saveState('已刪除 SKU'); renderAll(); }
+
+// ======================== CSV / JSON EXPORT & RESET ========================
+function csvEsc(v) { return '"' + String(v == null ? '' : v).replace(/"/g, '""') + '"'; }
+function dlBlob(content, filename, type) {
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([content], { type }));
+  a.download = filename; a.click();
+}
+function exportBudgetCSV() {
+  const stats = getBudgetStats();
+  const cur = state.currency;
+  const hdr = ['月份','核心節點',`目標上限(${cur})`,`Meta IG/FB(${cur})`,`Google Ads(${cur})`,`LinkedIn(${cur})`,`小紅書(${cur})`,`TikTok(${cur})`,`線下渠道(${cur})`,`實際合計(${cur})`,`預算偏差(${cur})`];
+  const rows = stats.rows.map((r, i) => [
+    r.month + ' ' + MONTH_CN[i], MONTH_FEST_LABEL[i], toCur(r.target),
+    toCur(r.meta), toCur(r.google), toCur(r.linkedin), toCur(r.xhs), toCur(r.tiktok), toCur(r.offline),
+    toCur(r.actual), toCur(r.variance)
+  ].map(csvEsc).join(','));
+  rows.push(['全年合計','12個月', toCur(stats.totalTarget), ...CHANNELS.map(c => toCur(stats.chTotals[c.key])), toCur(stats.totalActual), toCur(stats.totalVariance)].map(csvEsc).join(','));
+  dlBlob('\uFEFF' + hdr.map(csvEsc).join(',') + '\n' + rows.join('\n'), `2027_Omnichannel_Marketing_Budget_${cur}.csv`, 'text/csv;charset=utf-8;');
+  showToast('已匯出全渠道營銷預算 CSV（UTF-8 BOM）');
+}
+function exportWeeklyCSV() {
+  const cur = state.currency;
+  const hdr = ['週次','月份','開始日','結束日','目標市場','Super Wed.','層級','節慶事件','Hook','Hero SKU','內容支柱','平台','貼文','Reels',`推廣預算(${cur})`,'狀態','備註'];
+  const rows = state.weeks.filter(w => hasActiveMarket(w.mkts)).map(w => [
+    w.w, w.month, w.from, w.to, w.mkts.join('/'), w.sw, w.tier, w.festival, w.hook, w.sku, w.pillar, w.platform, w.posts, w.reels, toCur(w.budget), w.status, w.notes
+  ].map(csvEsc).join(','));
+  dlBlob('\uFEFF' + hdr.map(csvEsc).join(',') + '\n' + rows.join('\n'), `2027_53Weeks_Calendar_${cur}.csv`, 'text/csv;charset=utf-8;');
+  showToast('已匯出 53 週日曆 CSV（UTF-8 BOM）');
+}
+function exportPostsCSV() {
+  const cur = state.currency;
+  const hdr = ['編號','日期','市場','渠道','格式','Hero SKU','內容支柱','標題Hook','視覺簡報','CTA','Paid',`預算(${cur})`,'負責人','狀態','Reach','Likes','C+S+Save','總互動','ER%'];
+  const rows = state.posts.filter(p => hasActiveMarket(p.mkts)).map(p => {
+    const r = Number(p.reach)||0, eng = (Number(p.likes)||0)+(Number(p.css)||0);
+    return [p.id, p.date, p.mkts.join('/'), p.platform, p.format, p.sku, p.pillar, p.hook, p.visual, p.cta, p.paid, toCur(p.budget), p.owner, p.status, p.reach, p.likes, p.css, eng||'', r>0?(eng/r*100).toFixed(2)+'%':''].map(csvEsc).join(',');
+  });
+  dlBlob('\uFEFF' + hdr.map(csvEsc).join(',') + '\n' + rows.join('\n'), `2027_Post_Schedule_${cur}.csv`, 'text/csv;charset=utf-8;');
+  showToast('已匯出貼文排程 CSV（UTF-8 BOM）');
+}
+function exportJSON() {
+  dlBlob(JSON.stringify(state, null, 2), '2027_QQ_Noodle_Omnichannel_Plan.json', 'application/json;charset=utf-8;');
+  showToast('已匯出 JSON 專案備份檔');
+}
+function importJSON(e) {
+  const f = e.target.files[0]; if (!f) return;
+  const rd = new FileReader();
+  rd.onload = ev => {
+    try {
+      const p = JSON.parse(ev.target.result);
+      if (p.budget && p.weeks) { state = { ...state, ...p }; saveState('已成功匯入 JSON 備份'); renderAll(); }
+      else showToast('JSON 格式不符');
+    } catch { showToast('讀取 JSON 失敗'); }
+  };
+  rd.readAsText(f); e.target.value = '';
+}
+function openResetModal() { document.getElementById('reset-modal').classList.add('show'); }
+function closeResetModal() { document.getElementById('reset-modal').classList.remove('show'); }
+function confirmReset() {
+  localStorage.removeItem(STORAGE_KEY);
+  state = {
+    brandTitle: 'QQ Noodle World 非油炸乾撈麵｜2027 亞洲四地 FMCG 社媒與營銷預算工作台',
+    activeMarkets: ['HK', 'SG', 'MY', 'TH'],
+    currency: 'HKD', calMonth: 1,
+    sliderPct: { ...PRESETS.balanced }, tdMonthlyHKD: 60000,
+    budget: buildDefaultBudget(),
+    skus: JSON.parse(JSON.stringify(DEFAULT_SKUS)),
+    weeks: buildDefaultWeeks(),
+    posts: JSON.parse(JSON.stringify(DEFAULT_POSTS))
+  };
+  closeResetModal();
+  renderAll();
+  showToast('已重設為 QQ Noodle World 示範資料');
+}
+
+// ======================== INIT ========================
+function renderAll() {
+  renderTopControls();
+  populateSkuDropdowns();
+  renderDashboard();
+  renderBudgetTab();
+  renderCalendarGrid();
+  renderWeeklyTable();
+  renderPostTable();
+  renderSkuStudio();
+}
+loadState();
+renderAll();
 </script>
 </body>
 </html>
