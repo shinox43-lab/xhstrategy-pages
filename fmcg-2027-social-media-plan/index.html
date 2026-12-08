@@ -1,0 +1,983 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-HK">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FMCG 2027 全年社交媒體計劃 · 香港市場標準示範品牌</title>
+<style>
+:root{--ink:#1c2733;--mut:#667085;--line:#e6e9ee;--bg:#f7f8fa;--card:#fff;--red:#c8102e;--gold:#b8860b;--green:#1e7d4d;--blue:#18549c}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,"Segoe UI","PingFang HK","Microsoft JhengHei",sans-serif;color:var(--ink);background:var(--bg);line-height:1.55}
+header{background:linear-gradient(135deg,#101828,#18549c);color:#fff;padding:44px 24px 36px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+header h1{margin:0 0 6px;font-size:30px}
+header p{margin:4px 0;color:#dbe7f5}
+header .sub{font-size:14px;color:#9db8d6}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:14px;margin:-22px auto 24px;max-width:1180px;padding:0 20px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;box-shadow:0 2px 8px rgba(16,24,40,.06)}
+.kpi b{display:block;font-size:26px}
+.kpi span{color:var(--mut);font-size:13px}
+section{max-width:1180px;margin:0 auto 28px;padding:0 20px}
+h2{font-size:20px;margin:0 0 4px}
+.lead{color:var(--mut);margin:0 0 14px;font-size:14px}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
+.filters button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:7px 14px;font-size:13px;cursor:pointer}
+.filters button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.tablewrap{overflow-x:auto;background:#fff;border:1px solid var(--line);border-radius:14px}
+table{border-collapse:collapse;width:100%;font-size:13px;min-width:1050px}
+th{text-align:left;background:#f2f4f7;padding:10px 12px;position:sticky;top:0;white-space:nowrap}
+td{padding:9px 12px;border-top:1px solid var(--line);vertical-align:top}
+tr.notes-row td{background:#fbfbfc;color:var(--mut);font-size:12px;padding:6px 12px;border-top:none}
+.num{text-align:right;white-space:nowrap}
+.w{font-weight:700;white-space:nowrap}
+.dates{white-space:nowrap}
+.dim{color:var(--mut);font-size:12px}
+.tier{border-radius:6px;padding:2px 8px;font-size:12px;white-space:nowrap}
+.t1{background:#fdecec;color:var(--red)}
+.t2{background:#fff4d6;color:#8a6d00}
+.t3{background:#e7f4ec;color:var(--green)}
+.season{white-space:nowrap}
+.status{white-space:nowrap;font-size:12px;color:var(--mut)}
+.hook{min-width:220px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:14px}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.card-top{display:flex;justify-content:space-between;color:var(--mut);font-size:12px}
+.card h3{font-size:16px;margin:8px 0 6px}
+.meta{color:var(--mut);font-size:13px;margin:0 0 8px}
+.visual,.cta{font-size:13px;margin:4px 0}
+.card-foot{display:flex;justify-content:space-between;gap:8px;font-size:13px;border-top:1px solid var(--line);margin-top:10px;padding-top:10px;flex-wrap:wrap}
+.metrics{color:var(--mut);font-size:12px;margin-top:6px}
+footer{color:var(--mut);font-size:12px;text-align:center;padding:20px}
+.hidden{display:none!important}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<p class="sub">FMCG · 2027 全年社交媒體計劃 · Social Media Plan 2027</p>
+<h1>香港市場標準示範品牌</h1>
+<p>2026 年 12 月 28 日 － 2028 年 1 月 2 日 · 53 週 · 香港市場</p>
+</div></header>
+<div class="kpis">
+<div class="kpi"><b>53</b><span>週 Weekly plan</span></div>
+<div class="kpi"><b>210</b><span>帖文 Posts</span></div>
+<div class="kpi"><b>96</b><span>Reels 短片</span></div>
+<div class="kpi"><b>HK$417,500</b><span>全年投放預算 Total budget</span></div>
+<div class="kpi"><b>14 / 19 / 20</b><span>Tier 1 / 2 / 3 週數</span></div>
+</div>
+<section>
+<h2>📅 全年週計劃 · 53 Weeks</h2>
+<p class="lead">按級別或季節篩選；每週第二行係備註、主打 SKU 同投放方式。</p>
+<div class="filters" id="filters">
+<button class="on" data-f="all">全部 53 週</button>
+<button data-f="tier:Tier 1 旗艦大促">Tier 1 旗艦大促（14）</button>
+<button data-f="tier:Tier 2 節慶熱點">Tier 2 節慶熱點（19）</button>
+<button data-f="tier:Tier 3 日常種草">Tier 3 日常種草（20）</button>
+<button data-f="season:Winter 冬">冬</button>
+<button data-f="season:Spring 春">春</button>
+<button data-f="season:Summer 夏">夏</button>
+<button data-f="season:Autumn 秋">秋</button>
+</div>
+<div class="tablewrap"><table>
+<thead><tr><th>週</th><th>日期</th><th>季節</th><th>節日 / 事件</th><th>級別</th><th>內容角度 Hook</th><th>支柱</th><th>平台</th><th>帖文</th><th>Reels</th><th>預算</th><th>狀態</th></tr></thead>
+<tbody id="tbody">
+<tr data-tier="Tier 2 節慶熱點" data-season="Winter 冬" data-month="Jan">
+<td class="w">W01</td>
+<td class="dates">2026-12-28<br><span class="dim">至 2027-01-03</span></td>
+<td><span class="season s-win">Winter 冬</span></td>
+<td>元旦新年 New Year (1/1 Fri)</td>
+<td><span class="tier t2">Tier 2 節慶熱點</span></td>
+<td class="hook">新年健康重啟／元旦聚會零食與家庭補貨</td>
+<td>節慶禮遇與促銷</td>
+<td>IG + FB</td>
+<td class="num">4</td>
+<td class="num">2</td>
+<td class="num">HK$3,500</td>
+<td><span class="status">已排程</span></td>
+</tr>
+<tr class="notes-row" data-tier="Tier 2 節慶熱點" data-season="Winter 冬" data-month="Jan"><td colspan="12" class="notes">💡 1/1 週五元旦公眾假期；提前預告農曆年貨　·　主打 SKU：[冬季/新年主打SKU]　·　投放：Boosted Post</td></tr><tr data-tier="Tier 3 日常種草" data-season="Winter 冬" data-month="Jan">
+<td class="w">W02</td>
+<td class="dates">2027-01-04<br><span class="dim">至 2027-01-10</span></td>
+<td><span class="season s-win">Winter 冬</span></td>
+<td>開學回校 + 年貨預熱</td>
+<td><span class="tier t3">Tier 3 日常種草</span></td>
+<td class="hook">上班族／學生復常早餐與辦公桌充電補給</td>
+<td>場景食譜與用法</td>
+<td>IG + FB + Threads</td>
+<td class="num">3</td>
+<td class="num">1</td>
+<td class="num">HK$2,500</td>
+<td><span class="status">撰稿中</span></td>
+</tr>
+<tr class="notes-row" data-tier="Tier 3 日常種草" data-season="Winter 冬" data-month="Jan"><td colspan="12" class="notes">💡 啟動農曆新年禮盒 KOL 寄樣　·　主打 SKU：[日常回購核心SKU]　·　投放：Always-On 觸及</td></tr><tr data-tier="Tier 1 旗艦大促" data-season="Winter 冬" data-month="Jan">
+<td class="w">W03</td>
+<td class="dates">2027-01-11<br><span class="dim">至 2027-01-17</span></td>
+<td><span class="season s-win">Winter 冬</span></td>
+<td>農曆新年辦年貨早鳥預購（距初一 3 週）</td>
+<td><span class="tier t1">Tier 1 旗艦大促</span></td>
+<td class="hook">年貨禮盒早鳥優惠＋拜年送禮清單攻略</td>
+<td>節慶禮遇與促銷</td>
+<td>IG + FB + 小紅書</td>
+<td class="num">5</td>
+<td class="num">2</td>
+<td class="num">HK$12,000</td>
+<td><span class="status">設計/拍攝中</span></td>
+</tr>
+<tr class="notes-row" data-tier="Tier 1 旗艦大促" data-season="Winter 冬" data-month="Jan"><td colspan="12" class="notes">💡 距大年初一 3 週，超市年貨端架同步曝光　·　主打 SKU：[CNY 限定禮盒]　·　投放：轉換廣告 + 10 KOC</td></tr><tr data-tier="Tier 1 旗艦大促" data-season="Winter 冬" data-month="Jan">
+<td class="w">W04</td>
+<td class="dates">2027-01-18<br><span class="dim">至 2027-01-24</span></td>
+<td><span class="season s-win">Winter 冬</span></td>
+<td>年貨種草升溫＋企業團購衝刺</td>
+<td><span class="tier t1">Tier 1 旗艦大促</span></td>
+<td class="hook">港媽／生活達人實測開箱＋拜年全盒必備</td>
+<td>品牌信任與UGC</td>
+<td>IG + FB + 小紅書</td>
+<td class="num">5</td>
+<td class="num">2</td>
+<td class="num">HK$12,000</td>
+<td><span class="status">待策劃</span></td>
+</tr>
+<tr class="notes-row" data-tier="Tier 1 旗艦大促" data-season="Winter 冬" data-month="Jan"><td colspan="12" class="notes">💡 放大口碑評價與多盒折扣　·　主打 SKU：[CNY 限定禮盒]　·　投放：KOL 白名單 + 轉換廣告</td></tr><tr data-tier="Tier 1 旗艦大促" data-season="Winter 冬" data-month="Jan">
+<td class="w">W05</td>
+<td class="dates">2027-01-25<br><span class="dim">至 2027-01-31</span></td>
+<td><span class="season s-win">Winter 冬</span></td>
+<td>一月發薪週 Super Wed.＋年廿八前團年飯採購高峰</td>
+<td><span class="tier t1">Tier 1 旗艦大促</span></td>
+<td class="hook">團年飯餐桌必備＋超市即買優惠與發薪日加碼</td>
+<td>節慶禮遇與促銷</td>
+<td>IG + FB + 小紅書 + YouTube</td>
+<td class="num">5</td>
+<td class="num">3</td>
+<td class="num">HK$18,000</td>
+<td><span class="status">待策劃</span></td>
+</tr>
+<tr class="notes-row" data-tier="Tier 1 旗艦大促" data-season="Winter 冬" data-month="Jan"><td colspan="12" class="notes">💡 發薪週 Super Wed. 疊加辦年貨高峰，提醒快遞截單　·　主打 SKU：[CNY 限定禮盒 + 家庭裝]　·　投放：大促轉換廣告 + KOL</td></tr><tr data-tier="Tier 1 旗艦大促" data-season="Winter 冬" data-month="Feb">
+<td class="w">W06</td>
+<td class="dates">2027-02-01<br><span class="dim">至 2027-02-07</span></td>
+<td><span class="season s-win">Winter 冬</span></td>
+<td>除夕 (2/5 Fri) &amp; 農曆初一 (2/6 Sat) 丁未羊年</td>
+<td><span class="tier t1">Tier 1 旗艦大促</span></td>
+<td class="hook">拜年賀歲互動短片＋即時門市送禮急救指南</td>
+<td>互動話題與抽獎</td>
+<td>IG + FB + 小紅書</td>
+<td class="num">5</td>
+<td class="num">2</td>
+<td class="num">HK$10,000</td>
+<td><span class="status">待策劃</span></td>
+</tr>
+<tr class="notes-row" data-tier="Tier 1 旗艦大促" data-season="Winter 冬" data-month="Feb"><td colspan="12" class="notes">💡 2027 初一為 2/6 (週六)；提前 1 週鎖定排程　·　主打 SKU：[CNY 禮盒 / 賀年裝]　·　投放：賀歲曝光 + 互動抽獎</td></tr><tr data-tier="Tier 2 節慶熱點" data-season="Spring 春" data-month="Feb">
+<td class="w">W07</td>
+<td class="dates">2027-02-08<br><span class="dim">至 2027-02-14</span></td>
+<td><span class="season s-spr">Spring 春</span></td>
+<td>農曆新年補假 (2/8-2/9) + 情人節 (2/14 Sun)</td>
+<td><span class="tier t2">Tier 2 節慶熱點</span></td>
+<td class="hook">開工利是派對小食＋情人節甜蜜限定搭配</td>
+<td>節慶禮遇與促銷</td>
+<td>IG + FB</td>
+<td class="num">4</td>
+<td class="num">2</td>
+<td class="num">HK$6,000</td>
+<td><span class="status">待策劃</span></td>
+</tr>
+<tr class="notes-row" data-tier="Tier 2 節慶熱點" data-season="Spring 春" data-month="Feb"><td colspan="12" class="notes">💡 2/8-9 補假、2/14 週日情人節；兼顧返工解膩　·　主打 SKU：[情人節/精緻小包裝]　·　投放：情人節精準投放</td></tr><tr data-tier="Tier 3 日常種草" data-season="Spring 春" data-month="Feb">
+<td class="w">W08</td>
+<td class="dates">2027-02-15<br><span class="dim">至 2027-02-21</span></td>
+<td><span class="season s-spr">Spring 春</span></td>
+<td>元宵節 (2/20 Sat) + 年後輕斷食消滯</td>
+<td><span class="tier t3">Tier 3 日常種草</span></td>
+<td class="hook">年後去油解膩／輕負擔健康飲食重啟計畫</td>
+<td>場景食譜與用法</td>
+<td>IG + FB + 小紅書</td>
+<td class="num">3</td>
+<td class="num">2</td>
+<td class="num">HK$4,000</td>
+<td><span class="status">待策劃</span></td>
+</tr>
+<tr class="notes-row" data-tier="Tier 3 日常種草" data-season="Spring 春" data-month="Feb"><td colspan="12" class="notes">💡 切中港人新年後減脂消滯痛點　·　主打 SKU：[低糖/健康機能SKU]　·　投放：成分種草廣告</td></tr><tr data-tier="Tier 3 日常種草" data-season="Spring 春" data-month="Feb">
+<td class="w">W09</td>
+<td class="dates">2027-02-22<br><span class="dim">至 2027-02-28</span></td>
+<td><span class="season s-spr">Spring 春</span></td>
+<td>二月發薪週 Super Wed.＋春季換季預熱</td>
+<td><span class="tier t3">Tier 3 日常種草</span></td>
+<td class="hook">Super Wed. 月底補貨折上折＋用家好評合集</td>
+<td>品牌信任與UGC</td>
+<td>IG + FB + WhatsApp</td>
+<td class="num">4</td>
+<td class="num">1</td>
+<td class="num">HK$4,500</td>
+<td><span class="status">待策劃</span></td>
+</tr>
+<tr class="notes-row" data-tier="Tier 3 日常種草" data-season="Spring 春" data-month="Feb"><td colspan="12" class="notes">💡 WhatsApp 私域派發月底補貨券　·　主打 SKU：[家庭大包裝SKU]　·　投放：再營銷廣告 (Retargeting)</td></tr><tr data-tier="Tier 3 日常種草" data-season="Spring 春" data-month="Mar">
+<td class="w">W10</td>
+<td class="dates">2027-03-01<br><span class="dim">至 2027-03-07</span></td>
+<td><span class="season s-spr">Spring 春</span></td>
+<td>春季回南天／潮濕養生＋三八預熱</td>
+<td><span class="tier t3">Tier 3 日常種草</span></td>
+<td class="hook">春季袪濕養生／換季家居及個人護理貼士</td>
+<td>場景食譜與用法</td>
+<td>IG + FB</td>
+<td class="num">3</td>
+<td class="num">1</td>
+<td class="num">HK$3,000</td>
+<td><span class="status">待策劃</span></td>
+</tr>
+<tr class="notes-row" data-tier="Tier 3 日常種草" data-season="Spring 春" data-month="Mar"><td colspan="12" class="notes">💡 籌備復活節長假與春遊活動素材　·　主打 SKU：[春季適配SKU]　·　投放：Always-On 觸及</td></tr><tr data-tier="Tier 2 節慶熱點" data-season="Spring 春" data-month="Mar">
+<td class="w">W11</td>
+<td class="dates">2027-03-08<br><span class="dim">至 2027-03-14</span></td>
+<td><span class="season s-spr">Spring 春</span></td>
+<td>三八婦女節 (3/8 Mon) 女神節</td>
+<td><span class="tier t2">Tier 2 節慶熱點</span></td>
+<td class="hook">女神節寵愛自己：職場女性 Me-Time 推薦</td>
+<td>產品種草與賣點</td>
+<td>IG + FB + 小紅書</td>
+<td class="num">4</td>
+<td class="num">2</td>
+<td class="num">HK$8,000</td>
+<td><span class="status">待策劃</span></td>
+</tr>
+<tr class="notes-row" data-tier="Tier 2 節慶熱點" data-season="Spring 春" data-month="Mar"><td colspan="12" class="notes">💡 3/8 週一婦女節，主打悅己消費　·　主打 SKU：[女性受眾主打SKU]　·　投放：女性受眾轉換廣告 + KOC</td></tr><tr data-tier="Tier 3 日常種草" data-season="Spring 春" data-month="Mar">
+<td class="w">W12</td>
+<td class="dates">2027-03-15<br><span class="dim">至 2027-03-21</span></td>
+<td><span class="season s-spr">Spring 春</span></td>
+<td>復活節長假前預熱／春遊野餐清單</td>
+<td><span class="tier t3">Tier 3 日常種草</span></td>
+<td class="hook">長假外遊／北上／露營必備輕便攜帶清單</td>
+<td>場景食譜與用法</td>
+<td>IG + FB + Threads</td>
+<td class="num">3</td>
+<td class="num">2</td>
+<td class="num">HK$4,000</td>
+<td><span class="status">待策劃</span></td>
+</tr>
+<tr class="notes-row" data-tier="Tier 3 日常種草" data-season="Spring 春" data-month="Mar"><td colspan="12" class="notes">💡 復活節長假前 1 週預熱　·　主打 SKU：[便攜獨立裝SKU]　·　投放：短片種草推廣</td></tr><tr data-tier="Tier 2 節慶熱點" data-season="Spring 春" data-month="Mar">
+<td class="w">W13</td>
+<td class="dates">2027-03-22<br><span class="dim">至 2027-03-28</span></td>
+<td><span class="season s-spr">Spring 春</span></td>
+<td>復活節長假 (3/26 耶穌受難節 – 3/28 復活節)</td>
+<td><span class="tier t2">Tier 2 節慶熱點</span></td>
+<td class="hook">復活節家庭派對／親子手作食譜＋長假優惠</td>
+<td>節慶禮遇與促銷</td>
+<td>IG + FB</td>
+<td class="num">4</td>
+<td class="num">2</td>
+<td class="num">HK$7,500</td>
+<td><span class="status">待策劃</span></td>
+</tr>
+<tr class="notes-row" data-tier="Tier 2 節慶熱點" data-season="Spring 春" data-month="Mar"><td colspan="12" class="notes">💡 3/26-3/29 四天連假；親子互動高流量期　·　主打 SKU：[親子/分享裝SKU]　·　投放：長假促銷廣告</td></tr><tr data-tier="Tier 3 日常種草" data-season="Spring 春" data-month="Apr">
+<td class="w">W14</td>
+<td class="dates">2027-03-29<br><span class="dim">至 2027-04-04</span></td>
+<td><span class="season s-spr">Spring 春</span></td>
+<td>復活節週一 (3/29 Mon) 連假尾聲＋備戰清明</td>
+<td><span class="tier t3">Tier 3 日常種草</span></td>
+<td class="hook">清明踏青／行山補給＋長假後日常補貨</td>
+<td>互動話題與抽獎</td>
+<td>IG + FB</td>
+<td class="num">3</td>
+<td class="num">1</td>
+<td class="num">HK$3,000</td>
+<td><span class="status">待策劃</span></td>
+</tr>
+<tr class="notes-row" data-tier="Tier 3 日常種草" data-season="Spring 春" data-month="Apr"><td colspan="12" class="notes">💡 提前鎖定母親節禮遇 KOL 名單　·　主打 SKU：[戶外/補水能量SKU]　·　投放：互動推廣</td></tr><tr data-tier="Tier 3 日常種草" data-season="Spring 春" data-month="Apr">
+<td class="w">W15</td>
+<td class="dates">2027-04-05<br><span class="dim">至 2027-04-11</span></td>
+<td><span class="season s-spr">Spring 春</span></td>
+<td>清明節 (4/5 Mon) 連假＋春季上新預告</td>
+<td><span class="tier t3">Tier 3 日常種草</span></td>
+<td class="hook">春日郊遊輕食推薦＋清明連假限時閃購</td>
+<td>產品種草與賣點</td>
+<td>IG + FB</td>
+<td class="num">3</td>
+<td class="num">1</td>
+<td class="num">HK$3,000</td>
+<td><span class="status">待策劃</span></td>
+</tr>
+<tr class="notes-row" data-tier="Tier 3 日常種草" data-season="Spring 春" data-month="Apr"><td colspan="12" class="notes">💡 4/5 週一清明節形成三天連假　·　主打 SKU：[隨身便攜SKU]　·　投放：Always-On 觸及</td></tr><tr data-tier="Tier 2 節慶熱點" data-season="Spring 春" data-month="Apr">
+<td class="w">W16</td>
+<td class="dates">2027-04-12<br><span class="dim">至 2027-04-18</span></td>
+<td><span class="season s-spr">Spring 春</span></td>
+<td>四月中 Super Wed. 春夏新品發布</td>
+<td><span class="tier t2">Tier 2 節慶熱點</span></td>
+<td class="hook">春夏新品／新口味開箱實測＋限時試飲試食</td>
+<td>產品種草與賣點</td>
+<td>IG + FB + 小紅書</td>
+<td class="num">4</td>
+<td class="num">2</td>
+<td class="num">HK$9,500</td>
+<td><span class="status">待策劃</span></td>
+</tr>
+<tr class="notes-row" data-tier="Tier 2 節慶熱點" data-season="Spring 春" data-month="Apr"><td colspan="12" class="notes">💡 配合超市春夏換季上新　·　主打 SKU：[春夏新品SKU]　·　投放：新品試用廣告 + 8 KOC</td></tr><tr data-tier="Tier 3 日常種草" data-season="Summer 夏" data-month="Apr">
+<td class="w">W17</td>
+<td class="dates">2027-04-19<br><span class="dim">至 2027-04-25</span></td>
+<td><span class="season s-sum">Summer 夏</span></td>
+<td>世界地球日 (4/22 Thu) ESG 環保＋大學備考</td>
+<td><span class="tier t3">Tier 3 日常種草</span></td>
+<td class="hook">綠色包裝／減塑理念＋大學生熬夜備考補給</td>
+<td>品牌信任與UGC</td>
+<td>IG + Threads</td>
+<td class="num">3</td>
+<td class="num">1</td>
+<td class="num">HK$3,000</td>
+<td><span class="status">待策劃</span></td>
+</tr>
+<tr class="notes-row" data-tier="Tier 3 日常種草" data-season="Summer 夏" data-month="Apr"><td colspan="12" class="notes">💡 大學進入 Final Exam 季；切入提神/宵夜場景　·　主打 SKU：[環保裝/提神SKU]　·　投放：品牌形象推廣</td></tr><tr data-tier="Tier 2 節慶熱點" data-season="Summer 夏" data-month="Apr">
+<td class="w">W18</td>
+<td class="dates">2027-04-26<br><span class="dim">至 2027-05-02</span></td>
+<td><span class="season s-sum">Summer 夏</span></td>
+<td>五一勞動節 (5/1 Sat) 黃金週＋發薪週 Super Wed.</td>
+<td><span class="tier t2">Tier 2 節慶熱點</span></td>
+<td class="hook">五一黃金週旅客必買手信攻略＋本地消費禮遇</td>
+<td>節慶禮遇與促銷</td>
+<td>IG + FB + 小紅書</td>
+<td class="num">4</td>
+<td class="num">2</td>
+<td class="num">HK$9,000</td>
+<td><span class="status">待策劃</span></td>
+</tr>
+<tr class="notes-row" data-tier="Tier 2 節慶熱點" data-season="Summer 夏" data-month="Apr"><td colspan="12" class="notes">💡 五一黃金週訪港旅客升溫，加強小紅書種草　·　主打 SKU：[港版爆款/手信裝]　·　投放：小紅書打卡 + 轉換廣告</td></tr><tr data-tier="Tier 2 節慶熱點" data-season="Summer 夏" data-month="May">
+<td class="w">W19</td>
+<td class="dates">2027-05-03<br><span class="dim">至 2027-05-09</span></td>
+<td><span class="season s-sum">Summer 夏</span></td>
+<td>母親節 (5/9 Sun) 禮遇高峰</td>
+<td><span class="tier t2">Tier 2 節慶熱點</span></td>
+<td class="hook">寵愛媽媽心意提案：健康禮盒＋親子溫馨短片</td>
+<td>節慶禮遇與促銷</td>
+<td>IG + FB + YouTube</td>
+<td class="num">4</td>
+<td class="num">2</td>
+<td class="num">HK$10,000</td>
+<td><span class="status">待策劃</span></td>
+</tr>
+<tr class="notes-row" data-tier="Tier 2 節慶熱點" data-season="Summer 夏" data-month="May"><td colspan="12" class="notes">💡 5/9 週日母親節；情感敘事易獲高分享　·　主打 SKU：[保健/美肌/高階SKU]　·　投放：節慶轉換廣告 + 親子KOL</td></tr><tr data-tier="Tier 3 日常種草" data-season="Summer 夏" data-month="May">
+<td class="w">W20</td>
+<td class="dates">2027-05-10<br><span class="dim">至 2027-05-16</span></td>
+<td><span class="season s-sum">Summer 夏</span></td>
+<td>佛誕 (5/13 Thu) 假期＋初夏升溫</td>
+<td><span class="tier t3">Tier 3 日常種草</span></td>
+<td class="hook">佛誕素食／清淡養生食譜＋離島週末樂</td>
+<td>場景食譜與用法</td>
+<td>IG + FB</td>
+<td class="num">3</td>
+<td class="num">1</td>
+<td class="num">HK$3,000</td>
+<td><span class="status">待策劃</span></td>
+</tr>
+<tr class="notes-row" data-tier="Tier 3 日常種草" data-season="Summer 夏" data-month="May"><td colspan="12" class="notes">💡 5/13 週四佛誕，不少上班族請週五自製四連假　·　主打 SKU：[天然植物/清淡SKU]　·　投放：Always-On 觸及</td></tr><tr data-tier="Tier 3 日常種草" data-season="Summer 夏" data-month="May">
+<td class="w">W21</td>
+<td class="dates">2027-05-17<br><span class="dim">至 2027-05-23</span></td>
+<td><span class="season s-sum">Summer 夏</span></td>
+<td>520 輕話題＋中小學期終考預熱</td>
+<td><span class="tier t3">Tier 3 日常種草</span></td>
+<td class="hook">初夏降溫冰飲 DIY＋520 情侶買一送一互動</td>
+<td>互動話題與抽獎</td>
+<td>IG + FB + Threads</td>
+<td class="num">3</td>
+<td class="num">2</td>
+<td class="num">HK$4,000</td>
+<td><span class="status">待策劃</span></td>
+</tr>
+<tr class="notes-row" data-tier="Tier 3 日常種草" data-season="Summer 夏" data-month="May"><td colspan="12" class="notes">💡 開始啟動 618 與端午節促銷素材製作　·　主打 SKU：[消暑/冷飲搭配SKU]　·　投放：互動抽獎推廣</td></tr><tr data-tier="Tier 3 日常種草" data-season="Summer 夏" data-month="May">
+<td class="w">W22</td>
+<td class="dates">2027-05-24<br><span class="dim">至 2027-05-30</span></td>
+<td><span class="season s-sum">Summer 夏</span></td>
+<td>五月發薪週 Super Wed.＋備考補給</td>
+<td><span class="tier t3">Tier 3 日常種草</span></td>
+<td class="hook">學生備考護眼／補腦零食＋月底家庭囤貨促銷</td>
+<td>產品種草與賣點</td>
+<td>IG + FB + WhatsApp</td>
+<td class="num">4</td>
+<td class="num">1</td>
+<td class="num">HK$4,500</td>
+<td><span class="status">待策劃</span></td>
+</tr>
+<tr class="notes-row" data-tier="Tier 3 日常種草" data-season="Summer 夏" data-month="May"><td colspan="12" class="notes">💡 針對家長群體切入溫書補給痛點　·　主打 SKU：[健康零食/飲品SKU]　·　投放：Retargeting 補貨廣告</td></tr><tr data-tier="Tier 3 日常種草" data-season="Summer 夏" data-month="Jun">
+<td class="w">W23</td>
+<td class="dates">2027-05-31<br><span class="dim">至 2027-06-06</span></td>
+<td><span class="season s-sum">Summer 夏</span></td>
+<td>兒童節 (6/1)＋端午食糭消滯預熱</td>
+<td><span class="tier t3">Tier 3 日常種草</span></td>
+<td class="hook">食糭消滯搭配推薦＋親子解壓小食</td>
+<td>場景食譜與用法</td>
+<td>IG + FB</td>
+<td class="num">3</td>
+<td class="num">1</td>
+<td class="num">HK$3,500</td>
+<td><span class="status">待策劃</span></td>
+</tr>
+<tr class="notes-row" data-tier="Tier 3 日常種草" data-season="Summer 夏" data-month="Jun"><td colspan="12" class="notes">💡 中學進入期終大考週　·　主打 SKU：[解膩茶飲/輕食SKU]　·　投放：Always-On 觸及</td></tr><tr data-tier="Tier 2 節慶熱點" data-season="Summer 夏" data-month="Jun">
+<td class="w">W24</td>
+<td class="dates">2027-06-07<br><span class="dim">至 2027-06-13</span></td>
+<td><span class="season s-sum">Summer 夏</span></td>
+<td>端午節 (6/9 Wed) Super Wed. 雙重熱點</td>
+<td><span class="tier t2">Tier 2 節慶熱點</span></td>
+<td class="hook">端午龍舟消暑攻略＋食糭絕配特飲限時優惠</td>
+<td>節慶禮遇與促銷</td>
+<td>IG + FB + 小紅書</td>
+<td class="num">4</td>
+<td class="num">2</td>
+<td class="num">HK$7,500</td>
+<td><span class="status">待策劃</span></td>
+</tr>
+<tr class="notes-row" data-tier="Tier 2 節慶熱點" data-season="Summer 夏" data-month="Jun"><td colspan="12" class="notes">💡 6/9 端午節適逢週三，順勢放大 Super Wed. 聲量　·　主打 SKU：[解膩/冰爽主打SKU]　·　投放：節慶轉換廣告</td></tr><tr data-tier="Tier 1 旗艦大促" data-season="Summer 夏" data-month="Jun">
+<td class="w">W25</td>
+<td class="dates">2027-06-14<br><span class="dim">至 2027-06-20</span></td>
+<td><span class="season s-sum">Summer 夏</span></td>
+<td>618 年中電商大促 (6/18 Fri) + 父親節 (6/20 Sun)</td>
+<td><span class="tier t1">Tier 1 旗艦大促</span></td>
+<td class="hook">618 網店年中最大折扣＋父親節實用好禮推薦</td>
+<td>節慶禮遇與促銷</td>
+<td>IG + FB + 小紅書 + YouTube</td>
+<td class="num">5</td>
+<td class="num">2</td>
+<td class="num">HK$14,000</td>
+<td><span class="status">待策劃</span></td>
+</tr>
+<tr class="notes-row" data-tier="Tier 1 旗艦大促" data-season="Summer 夏" data-month="Jun"><td colspan="12" class="notes">💡 6/18 週五 + 6/20 父親節，線上線下雙重轉化　·　主打 SKU：[網店組合裝/男士SKU]　·　投放：618 全漏斗轉換廣告</td></tr><tr data-tier="Tier 3 日常種草" data-season="Summer 夏" data-month="Jun">
+<td class="w">W26</td>
+<td class="dates">2027-06-21<br><span class="dim">至 2027-06-27</span></td>
+<td><span class="season s-sum">Summer 夏</span></td>
+<td>六月底發薪週 Super Wed. + 暑假前奏</td>
+<td><span class="tier t3">Tier 3 日常種草</span></td>
+<td class="hook">試後活動／暑假派對清單＋發薪日限時搶購</td>
+<td>互動話題與抽獎</td>
+<td>IG + FB</td>
+<td class="num">3</td>
+<td class="num">2</td>
+<td class="num">HK$4,500</td>
+<td><span class="status">待策劃</span></td>
+</tr>
+<tr class="notes-row" data-tier="Tier 3 日常種草" data-season="Summer 夏" data-month="Jun"><td colspan="12" class="notes">💡 中小學陸續考完試進入試後輕鬆期　·　主打 SKU：[大包裝分享裝SKU]　·　投放：短片種草推廣</td></tr><tr data-tier="Tier 2 節慶熱點" data-season="Summer 夏" data-month="Jul">
+<td class="w">W27</td>
+<td class="dates">2027-06-28<br><span class="dim">至 2027-07-04</span></td>
+<td><span class="season s-sum">Summer 夏</span></td>
+<td>香港特區成立紀念日 (7/1 Thu)</td>
+<td><span class="tier t2">Tier 2 節慶熱點</span></td>
+<td class="hook">7.1 假期留港消費優惠＋盛夏消暑必備清單</td>
+<td>節慶禮遇與促銷</td>
+<td>IG + FB + WhatsApp</td>
+<td class="num">4</td>
+<td class="num">2</td>
+<td class="num">HK$6,500</td>
+<td><span class="status">待策劃</span></td>
+</tr>
+<tr class="notes-row" data-tier="Tier 2 節慶熱點" data-season="Summer 夏" data-month="Jul"><td colspan="12" class="notes">💡 7/1 週四假期；配合本地餐飲/零售聯動優惠　·　主打 SKU：[消暑/人氣爆款SKU]　·　投放：假期促銷廣告</td></tr><tr data-tier="Tier 2 節慶熱點" data-season="Summer 夏" data-month="Jul">
+<td class="w">W28</td>
+<td class="dates">2027-07-05<br><span class="dim">至 2027-07-11</span></td>
+<td><span class="season s-sum">Summer 夏</span></td>
+<td>暑假正式開始 Summer Holiday</td>
+<td><span class="tier t2">Tier 2 節慶熱點</span></td>
+<td class="hook">暑假親子在家 DIY 食譜／戶外防暑必備好物</td>
+<td>場景食譜與用法</td>
+<td>IG + FB + 小紅書</td>
+<td class="num">4</td>
+<td class="num">2</td>
+<td class="num">HK$8,500</td>
+<td><span class="status">待策劃</span></td>
+</tr>
+<tr class="notes-row" data-tier="Tier 2 節慶熱點" data-season="Summer 夏" data-month="Jul"><td colspan="12" class="notes">💡 香港中小學及幼稚園陸續放暑假，家庭高頻消費期　·　主打 SKU：[夏季主力/親子SKU]　·　投放：親子 KOL 合作</td></tr><tr data-tier="Tier 2 節慶熱點" data-season="Summer 夏" data-month="Jul">
+<td class="w">W29</td>
+<td class="dates">2027-07-12<br><span class="dim">至 2027-07-18</span></td>
+<td><span class="season s-sum">Summer 夏</span></td>
+<td>盛夏酷暑高峰 + 香港書展檔期</td>
+<td><span class="tier t2">Tier 2 節慶熱點</span></td>
+<td class="hook">酷熱天氣降溫秘笈＋書展逛展能量補給</td>
+<td>產品種草與賣點</td>
+<td>IG + FB + Threads</td>
+<td class="num">4</td>
+<td class="num">2</td>
+<td class="num">HK$7,000</td>
+<td><span class="status">待策劃</span></td>
+</tr>
+<tr class="notes-row" data-tier="Tier 2 節慶熱點" data-season="Summer 夏" data-month="Jul"><td colspan="12" class="notes">💡 配合 7 月中香港書展及動漫節人流熱度　·　主打 SKU：[清涼/即飲即食SKU]　·　投放：夏季轉換廣告</td></tr><tr data-tier="Tier 3 日常種草" data-season="Summer 夏" data-month="Jul">
+<td class="w">W30</td>
+<td class="dates">2027-07-19<br><span class="dim">至 2027-07-25</span></td>
+<td><span class="season s-sum">Summer 夏</span></td>
+<td>夏日戶外／沙灘／水上活動週</td>
+<td><span class="tier t3">Tier 3 日常種草</span></td>
+<td class="hook">沙灘/船P 打卡必備＋UGC 用家實拍徵集</td>
+<td>品牌信任與UGC</td>
+<td>IG + Threads</td>
+<td class="num">3</td>
+<td class="num">2</td>
+<td class="num">HK$4,500</td>
+<td><span class="status">待策劃</span></td>
+</tr>
+<tr class="notes-row" data-tier="Tier 3 日常種草" data-season="Summer 夏" data-month="Jul"><td colspan="12" class="notes">💡 提前啟動 8 月 Back to School 與中秋禮盒籌備　·　主打 SKU：[夏日顏值擔當SKU]　·　投放：Reels 觸及放大</td></tr><tr data-tier="Tier 3 日常種草" data-season="Summer 夏" data-month="Jul">
+<td class="w">W31</td>
+<td class="dates">2027-07-26<br><span class="dim">至 2027-08-01</span></td>
+<td><span class="season s-sum">Summer 夏</span></td>
+<td>七月底發薪週 Super Wed.＋親子旅遊旺季</td>
+<td><span class="tier t3">Tier 3 日常種草</span></td>
+<td class="hook">Super Wed. 盛夏狂減＋全家外遊行李必帶好物</td>
+<td>節慶禮遇與促銷</td>
+<td>IG + FB + WhatsApp</td>
+<td class="num">4</td>
+<td class="num">1</td>
+<td class="num">HK$5,000</td>
+<td><span class="status">待策劃</span></td>
+</tr>
+<tr class="notes-row" data-tier="Tier 3 日常種草" data-season="Summer 夏" data-month="Jul"><td colspan="12" class="notes">💡 中秋禮盒早鳥頁面及 KOL 寄樣須於下月啟動　·　主打 SKU：[家庭囤貨裝/旅行裝]　·　投放：Retargeting 廣告</td></tr><tr data-tier="Tier 3 日常種草" data-season="Summer 夏" data-month="Aug">
+<td class="w">W32</td>
+<td class="dates">2027-08-02<br><span class="dim">至 2027-08-08</span></td>
+<td><span class="season s-sum">Summer 夏</span></td>
+<td>暑假中段／親子旅遊與宅家娛樂</td>
+<td><span class="tier t3">Tier 3 日常種草</span></td>
+<td class="hook">機艙/車程零嘴推薦＋夏日宅家冰點食譜</td>
+<td>場景食譜與用法</td>
+<td>IG + FB + 小紅書</td>
+<td class="num">3</td>
+<td class="num">1</td>
+<td class="num">HK$3,500</td>
+<td><span class="status">待策劃</span></td>
+</tr>
+<tr class="notes-row" data-tier="Tier 3 日常種草" data-season="Summer 夏" data-month="Aug"><td colspan="12" class="notes">💡 配合港人暑假外遊熱潮　·　主打 SKU：[旅行裝/獨立包裝]　·　投放：Always-On 觸及</td></tr><tr data-tier="Tier 2 節慶熱點" data-season="Summer 夏" data-month="Aug">
+<td class="w">W33</td>
+<td class="dates">2027-08-09<br><span class="dim">至 2027-08-15</span></td>
+<td><span class="season s-sum">Summer 夏</span></td>
+<td>Back to School 開學預備啟動</td>
+<td><span class="tier t2">Tier 2 節慶熱點</span></td>
+<td class="hook">開學採購清單：書包必備健康零食／護眼方案</td>
+<td>產品種草與賣點</td>
+<td>IG + FB</td>
+<td class="num">4</td>
+<td class="num">2</td>
+<td class="num">HK$8,000</td>
+<td><span class="status">待策劃</span></td>
+</tr>
+<tr class="notes-row" data-tier="Tier 2 節慶熱點" data-season="Summer 夏" data-month="Aug"><td colspan="12" class="notes">💡 開學前 3 週，家長採購意願顯著上升　·　主打 SKU：[學生營養/開學組合]　·　投放：家長受眾轉換廣告</td></tr><tr data-tier="Tier 1 旗艦大促" data-season="Summer 夏" data-month="Aug">
+<td class="w">W34</td>
+<td class="dates">2027-08-16<br><span class="dim">至 2027-08-22</span></td>
+<td><span class="season s-sum">Summer 夏</span></td>
+<td>中秋早鳥預購啟動（距中秋 4 週）</td>
+<td><span class="tier t1">Tier 1 旗艦大促</span></td>
+<td class="hook">中秋早鳥禮盒搶先訂＋企業送禮團購優惠</td>
+<td>節慶禮遇與促銷</td>
+<td>IG + FB + 小紅書</td>
+<td class="num">5</td>
+<td class="num">2</td>
+<td class="num">HK$12,000</td>
+<td><span class="status">待策劃</span></td>
+</tr>
+<tr class="notes-row" data-tier="Tier 1 旗艦大促" data-season="Summer 夏" data-month="Aug"><td colspan="12" class="notes">💡 2027 中秋為 9/15 (週三)；提前 4 週打早鳥　·　主打 SKU：[中秋限定禮盒]　·　投放：早鳥轉換 + 企業留資</td></tr><tr data-tier="Tier 2 節慶熱點" data-season="Summer 夏" data-month="Aug">
+<td class="w">W35</td>
+<td class="dates">2027-08-23<br><span class="dim">至 2027-08-29</span></td>
+<td><span class="season s-sum">Summer 夏</span></td>
+<td>八月發薪週 Super Wed.＋開學前最後衝刺</td>
+<td><span class="tier t2">Tier 2 節慶熱點</span></td>
+<td class="hook">開學最後補貨優惠＋Super Wed. 買滿即送贈品</td>
+<td>節慶禮遇與促銷</td>
+<td>IG + FB + WhatsApp</td>
+<td class="num">4</td>
+<td class="num">2</td>
+<td class="num">HK$7,500</td>
+<td><span class="status">待策劃</span></td>
+</tr>
+<tr class="notes-row" data-tier="Tier 2 節慶熱點" data-season="Summer 夏" data-month="Aug"><td colspan="12" class="notes">💡 同步推進中秋 KOL 開箱短片上線　·　主打 SKU：[開學必備/早餐SKU]　·　投放：開學轉換廣告</td></tr><tr data-tier="Tier 2 節慶熱點" data-season="Summer 夏" data-month="Sep">
+<td class="w">W36</td>
+<td class="dates">2027-08-30<br><span class="dim">至 2027-09-05</span></td>
+<td><span class="season s-sum">Summer 夏</span></td>
+<td>開學週 Back to School (9/1 Wed)</td>
+<td><span class="tier t2">Tier 2 節慶熱點</span></td>
+<td class="hook">9 月開學打氣週：5 分鐘快手早餐／放學健康茶點</td>
+<td>場景食譜與用法</td>
+<td>IG + FB + Threads</td>
+<td class="num">4</td>
+<td class="num">2</td>
+<td class="num">HK$6,500</td>
+<td><span class="status">待策劃</span></td>
+</tr>
+<tr class="notes-row" data-tier="Tier 2 節慶熱點" data-season="Summer 夏" data-month="Sep"><td colspan="12" class="notes">💡 9/1 週三開學日；同步進入中秋送禮黃金期　·　主打 SKU：[快手早餐/小包裝SKU]　·　投放：短片種草 + KOC</td></tr><tr data-tier="Tier 1 旗艦大促" data-season="Autumn 秋" data-month="Sep">
+<td class="w">W37</td>
+<td class="dates">2027-09-06<br><span class="dim">至 2027-09-12</span></td>
+<td><span class="season s-aut">Autumn 秋</span></td>
+<td>中秋送禮採購高峰週</td>
+<td><span class="tier t1">Tier 1 旗艦大促</span></td>
+<td class="hook">中秋送禮體面指南＋超市/網店最後現貨搶購</td>
+<td>節慶禮遇與促銷</td>
+<td>IG + FB + 小紅書 + YouTube</td>
+<td class="num">5</td>
+<td class="num">3</td>
+<td class="num">HK$18,000</td>
+<td><span class="status">待策劃</span></td>
+</tr>
+<tr class="notes-row" data-tier="Tier 1 旗艦大促" data-season="Autumn 秋" data-month="Sep"><td colspan="12" class="notes">💡 全年中秋流量最高峰，門市與線上齊發　·　主打 SKU：[中秋禮盒 + 團圓裝]　·　投放：中秋轉換廣告 + 15 KOC</td></tr><tr data-tier="Tier 1 旗艦大促" data-season="Autumn 秋" data-month="Sep">
+<td class="w">W38</td>
+<td class="dates">2027-09-13<br><span class="dim">至 2027-09-19</span></td>
+<td><span class="season s-aut">Autumn 秋</span></td>
+<td>中秋節 (9/15 Wed) &amp; 翌日假期 (9/16 Thu)</td>
+<td><span class="tier t1">Tier 1 旗艦大促</span></td>
+<td class="hook">中秋賞月聚會食譜＋月餅解膩絕配互動抽獎</td>
+<td>互動話題與抽獎</td>
+<td>IG + FB + 小紅書</td>
+<td class="num">5</td>
+<td class="num">2</td>
+<td class="num">HK$11,000</td>
+<td><span class="status">待策劃</span></td>
+</tr>
+<tr class="notes-row" data-tier="Tier 1 旗艦大促" data-season="Autumn 秋" data-month="Sep"><td colspan="12" class="notes">💡 9/15 週三中秋、9/16 週四公眾假期　·　主打 SKU：[茶飲/聚會零食SKU]　·　投放：節慶互動 + 即時觸及</td></tr><tr data-tier="Tier 3 日常種草" data-season="Autumn 秋" data-month="Sep">
+<td class="w">W39</td>
+<td class="dates">2027-09-20<br><span class="dim">至 2027-09-26</span></td>
+<td><span class="season s-aut">Autumn 秋</span></td>
+<td>秋分入秋換季滋潤＋國慶預熱</td>
+<td><span class="tier t3">Tier 3 日常種草</span></td>
+<td class="hook">秋燥轉季潤喉護膚／換季居家必備好物</td>
+<td>產品種草與賣點</td>
+<td>IG + FB</td>
+<td class="num">3</td>
+<td class="num">1</td>
+<td class="num">HK$3,500</td>
+<td><span class="status">待策劃</span></td>
+</tr>
+<tr class="notes-row" data-tier="Tier 3 日常種草" data-season="Autumn 秋" data-month="Sep"><td colspan="12" class="notes">💡 預熱國慶與重陽雙連假　·　主打 SKU：[秋季滋潤/養生SKU]　·　投放：Always-On 觸及</td></tr><tr data-tier="Tier 2 節慶熱點" data-season="Autumn 秋" data-month="Sep">
+<td class="w">W40</td>
+<td class="dates">2027-09-27<br><span class="dim">至 2027-10-03</span></td>
+<td><span class="season s-aut">Autumn 秋</span></td>
+<td>國慶日 (10/1 Fri) 黃金週連假</td>
+<td><span class="tier t2">Tier 2 節慶熱點</span></td>
+<td class="hook">國慶黃金週旅客手信必買＋本地三天連假優惠</td>
+<td>節慶禮遇與促銷</td>
+<td>IG + FB + 小紅書</td>
+<td class="num">4</td>
+<td class="num">2</td>
+<td class="num">HK$9,000</td>
+<td><span class="status">待策劃</span></td>
+</tr>
+<tr class="notes-row" data-tier="Tier 2 節慶熱點" data-season="Autumn 秋" data-month="Sep"><td colspan="12" class="notes">💡 10/1 週五國慶三天連假；旅遊消費旺季　·　主打 SKU：[爆款禮盒/手信裝]　·　投放：小紅書打卡 + 促銷廣告</td></tr><tr data-tier="Tier 2 節慶熱點" data-season="Autumn 秋" data-month="Oct">
+<td class="w">W41</td>
+<td class="dates">2027-10-04<br><span class="dim">至 2027-10-10</span></td>
+<td><span class="season s-aut">Autumn 秋</span></td>
+<td>重陽節 (10/8 Fri) 敬老登高連假</td>
+<td><span class="tier t2">Tier 2 節慶熱點</span></td>
+<td class="hook">重陽行山補給清單＋孝親長輩健康好物推薦</td>
+<td>品牌信任與UGC</td>
+<td>IG + FB</td>
+<td class="num">3</td>
+<td class="num">1</td>
+<td class="num">HK$4,500</td>
+<td><span class="status">待策劃</span></td>
+</tr>
+<tr class="notes-row" data-tier="Tier 2 節慶熱點" data-season="Autumn 秋" data-month="Oct"><td colspan="12" class="notes">💡 10/8 週五重陽節再迎三天連假　·　主打 SKU：[長輩健康/行山補給]　·　投放：精準族群投放</td></tr><tr data-tier="Tier 3 日常種草" data-season="Autumn 秋" data-month="Oct">
+<td class="w">W42</td>
+<td class="dates">2027-10-11<br><span class="dim">至 2027-10-17</span></td>
+<td><span class="season s-aut">Autumn 秋</span></td>
+<td>十月中 Super Wed. + 雙11 預熱籌備</td>
+<td><span class="tier t3">Tier 3 日常種草</span></td>
+<td class="hook">秋日行山露營好物實測＋Super Wed. 會員專屬日</td>
+<td>場景食譜與用法</td>
+<td>IG + FB + WhatsApp</td>
+<td class="num">4</td>
+<td class="num">1</td>
+<td class="num">HK$4,500</td>
+<td><span class="status">待策劃</span></td>
+</tr>
+<tr class="notes-row" data-tier="Tier 3 日常種草" data-season="Autumn 秋" data-month="Oct"><td colspan="12" class="notes">💡 鎖定雙11與聖誕檔期全部優惠機制與主視覺　·　主打 SKU：[戶外/常備SKU]　·　投放：會員私域轉化</td></tr><tr data-tier="Tier 3 日常種草" data-season="Winter 冬" data-month="Oct">
+<td class="w">W43</td>
+<td class="dates">2027-10-18<br><span class="dim">至 2027-10-24</span></td>
+<td><span class="season s-win">Winter 冬</span></td>
+<td>萬聖節前夕預熱＋派對靈感</td>
+<td><span class="tier t3">Tier 3 日常種草</span></td>
+<td class="hook">萬聖節派對創意零食／暗黑系趣味視覺互動</td>
+<td>互動話題與抽獎</td>
+<td>IG + Threads</td>
+<td class="num">3</td>
+<td class="num">2</td>
+<td class="num">HK$4,500</td>
+<td><span class="status">待策劃</span></td>
+</tr>
+<tr class="notes-row" data-tier="Tier 3 日常種草" data-season="Winter 冬" data-month="Oct"><td colspan="12" class="notes">💡 輕量趣味 Reels 提升年輕客群互動　·　主打 SKU：[派對零食/限定味]　·　投放：互動吸粉廣告</td></tr><tr data-tier="Tier 2 節慶熱點" data-season="Winter 冬" data-month="Oct">
+<td class="w">W44</td>
+<td class="dates">2027-10-25<br><span class="dim">至 2027-10-31</span></td>
+<td><span class="season s-win">Winter 冬</span></td>
+<td>萬聖節 (10/31 Sun) + 十月發薪週 + 雙11 早鳥</td>
+<td><span class="tier t2">Tier 2 節慶熱點</span></td>
+<td class="hook">萬聖節週末派對＋雙11 購物車預先加購攻略</td>
+<td>節慶禮遇與促銷</td>
+<td>IG + FB + 小紅書</td>
+<td class="num">4</td>
+<td class="num">2</td>
+<td class="num">HK$8,500</td>
+<td><span class="status">待策劃</span></td>
+</tr>
+<tr class="notes-row" data-tier="Tier 2 節慶熱點" data-season="Winter 冬" data-month="Oct"><td colspan="12" class="notes">💡 10/31 週日萬聖節；同步啟動雙11 蓄水　·　主打 SKU：[主力爆款囤貨組合]　·　投放：雙11 預熱加購廣告</td></tr><tr data-tier="Tier 1 旗艦大促" data-season="Winter 冬" data-month="Nov">
+<td class="w">W45</td>
+<td class="dates">2027-11-01<br><span class="dim">至 2027-11-07</span></td>
+<td><span class="season s-win">Winter 冬</span></td>
+<td>雙11 狂歡前哨戰 (11/1-11/7)</td>
+<td><span class="tier t1">Tier 1 旗艦大促</span></td>
+<td class="hook">雙11 全年最強囤貨清單＋KOL 真實回購推薦</td>
+<td>品牌信任與UGC</td>
+<td>IG + FB + 小紅書</td>
+<td class="num">5</td>
+<td class="num">2</td>
+<td class="num">HK$15,000</td>
+<td><span class="status">待策劃</span></td>
+</tr>
+<tr class="notes-row" data-tier="Tier 1 旗艦大促" data-season="Winter 冬" data-month="Nov"><td colspan="12" class="notes">💡 放大用家好評與多件折上折機制　·　主打 SKU：[全年爆款多件裝]　·　投放：KOL 白名單 + 轉換廣告</td></tr><tr data-tier="Tier 1 旗艦大促" data-season="Winter 冬" data-month="Nov">
+<td class="w">W46</td>
+<td class="dates">2027-11-08<br><span class="dim">至 2027-11-14</span></td>
+<td><span class="season s-win">Winter 冬</span></td>
+<td>雙11 光棍節大促高峰 (11/11 Thu)</td>
+<td><span class="tier t1">Tier 1 旗艦大促</span></td>
+<td class="hook">11.11 限時閃購倒數＋滿額贈禮最後衝刺</td>
+<td>節慶禮遇與促銷</td>
+<td>IG + FB + 小紅書 + YouTube</td>
+<td class="num">6</td>
+<td class="num">3</td>
+<td class="num">HK$20,000</td>
+<td><span class="status">待策劃</span></td>
+</tr>
+<tr class="notes-row" data-tier="Tier 1 旗艦大促" data-season="Winter 冬" data-month="Nov"><td colspan="12" class="notes">💡 全年線上成交核心高峰；即時監控 ROAS 調價　·　主打 SKU：[全線主力囤貨組合]　·　投放：大促高峰全漏斗投放</td></tr><tr data-tier="Tier 3 日常種草" data-season="Winter 冬" data-month="Nov">
+<td class="w">W47</td>
+<td class="dates">2027-11-15<br><span class="dim">至 2027-11-21</span></td>
+<td><span class="season s-win">Winter 冬</span></td>
+<td>深秋轉涼／火鍋與暖身季</td>
+<td><span class="tier t3">Tier 3 日常種草</span></td>
+<td class="hook">入冬打邊爐／暖心熱飲搭配指南</td>
+<td>場景食譜與用法</td>
+<td>IG + FB</td>
+<td class="num">3</td>
+<td class="num">2</td>
+<td class="num">HK$4,000</td>
+<td><span class="status">待策劃</span></td>
+</tr>
+<tr class="notes-row" data-tier="Tier 3 日常種草" data-season="Winter 冬" data-month="Nov"><td colspan="12" class="notes">💡 同步釋出聖誕禮盒預告與企業訂購資訊　·　主打 SKU：[冬季暖身/火鍋配搭]　·　投放：內容種草推廣</td></tr><tr data-tier="Tier 1 旗艦大促" data-season="Winter 冬" data-month="Nov">
+<td class="w">W48</td>
+<td class="dates">2027-11-22<br><span class="dim">至 2027-11-28</span></td>
+<td><span class="season s-win">Winter 冬</span></td>
+<td>Black Friday (11/26 Fri) &amp; Cyber Monday</td>
+<td><span class="tier t1">Tier 1 旗艦大促</span></td>
+<td class="hook">黑色星期五限時下殺＋海外/高端線年終禮遇</td>
+<td>節慶禮遇與促銷</td>
+<td>IG + FB + WhatsApp</td>
+<td class="num">5</td>
+<td class="num">2</td>
+<td class="num">HK$13,000</td>
+<td><span class="status">待策劃</span></td>
+</tr>
+<tr class="notes-row" data-tier="Tier 1 旗艦大促" data-season="Winter 冬" data-month="Nov"><td colspan="12" class="notes">💡 香港高消費力族群極重視 Black Friday 檔期　·　主打 SKU：[高端/禮盒/明星SKU]　·　投放：Black Friday 轉換廣告</td></tr><tr data-tier="Tier 1 旗艦大促" data-season="Winter 冬" data-month="Dec">
+<td class="w">W49</td>
+<td class="dates">2027-11-29<br><span class="dim">至 2027-12-05</span></td>
+<td><span class="season s-win">Winter 冬</span></td>
+<td>十二月聖誕季開跑 + 聖誕禮盒預購</td>
+<td><span class="tier t1">Tier 1 旗艦大促</span></td>
+<td class="hook">聖誕交換禮物 HK$100–$300 預算指南</td>
+<td>節慶禮遇與促銷</td>
+<td>IG + FB + 小紅書</td>
+<td class="num">5</td>
+<td class="num">2</td>
+<td class="num">HK$14,000</td>
+<td><span class="status">待策劃</span></td>
+</tr>
+<tr class="notes-row" data-tier="Tier 1 旗艦大促" data-season="Winter 冬" data-month="Dec"><td colspan="12" class="notes">💡 提前 3 週搶佔聖誕禮物搜尋與清單心智　·　主打 SKU：[聖誕限定禮盒]　·　投放：聖誕送禮搜尋+社媒廣告</td></tr><tr data-tier="Tier 2 節慶熱點" data-season="Winter 冬" data-month="Dec">
+<td class="w">W50</td>
+<td class="dates">2027-12-06<br><span class="dim">至 2027-12-12</span></td>
+<td><span class="season s-win">Winter 冬</span></td>
+<td>雙12 年終加碼 (12/12 Sun) + Super Wed.</td>
+<td><span class="tier t2">Tier 2 節慶熱點</span></td>
+<td class="hook">雙12 聖誕派對採購補單＋Super Wed. 雙重疊加</td>
+<td>節慶禮遇與促銷</td>
+<td>IG + FB + 小紅書</td>
+<td class="num">4</td>
+<td class="num">2</td>
+<td class="num">HK$11,000</td>
+<td><span class="status">待策劃</span></td>
+</tr>
+<tr class="notes-row" data-tier="Tier 2 節慶熱點" data-season="Winter 冬" data-month="Dec"><td colspan="12" class="notes">💡 12/12 週日雙12；推動派對大包裝銷量　·　主打 SKU：[派對分享裝/禮盒]　·　投放：轉換廣告 + KOC 開箱</td></tr><tr data-tier="Tier 1 旗艦大促" data-season="Winter 冬" data-month="Dec">
+<td class="w">W51</td>
+<td class="dates">2027-12-13<br><span class="dim">至 2027-12-19</span></td>
+<td><span class="season s-win">Winter 冬</span></td>
+<td>聖誕派對高峰前週 + 冬至預熱</td>
+<td><span class="tier t1">Tier 1 旗艦大促</span></td>
+<td class="hook">冬至做節加餸＋聖誕派對零食/飲品急救清單</td>
+<td>場景食譜與用法</td>
+<td>IG + FB + YouTube</td>
+<td class="num">5</td>
+<td class="num">3</td>
+<td class="num">HK$16,000</td>
+<td><span class="status">待策劃</span></td>
+</tr>
+<tr class="notes-row" data-tier="Tier 1 旗艦大促" data-season="Winter 冬" data-month="Dec"><td colspan="12" class="notes">💡 門市與網店最後快遞截單日清晰提示　·　主打 SKU：[節慶家庭裝/禮盒]　·　投放：全渠道節慶衝刺投放</td></tr><tr data-tier="Tier 1 旗艦大促" data-season="Winter 冬" data-month="Dec">
+<td class="w">W52</td>
+<td class="dates">2027-12-20<br><span class="dim">至 2027-12-26</span></td>
+<td><span class="season s-win">Winter 冬</span></td>
+<td>冬至 (12/22 Wed) &amp; 聖誕節 (12/25 Sat)</td>
+<td><span class="tier t1">Tier 1 旗艦大促</span></td>
+<td class="hook">冬至團圓溫情帖＋聖誕快樂互動抽獎與門市優惠</td>
+<td>互動話題與抽獎</td>
+<td>IG + FB + 小紅書</td>
+<td class="num">5</td>
+<td class="num">2</td>
+<td class="num">HK$12,000</td>
+<td><span class="status">待策劃</span></td>
+</tr>
+<tr class="notes-row" data-tier="Tier 1 旗艦大促" data-season="Winter 冬" data-month="Dec"><td colspan="12" class="notes">💡 12/22 冬至適逢週三；12/25 聖誕週六　·　主打 SKU：[聖誕禮盒/熱賣SKU]　·　投放：節慶高互動曝光</td></tr><tr data-tier="Tier 2 節慶熱點" data-season="Winter 冬" data-month="Dec">
+<td class="w">W53</td>
+<td class="dates">2027-12-27<br><span class="dim">至 2028-01-02</span></td>
+<td><span class="season s-win">Winter 冬</span></td>
+<td>聖誕補假 (12/27 Mon) + 跨年倒數 (12/31 Fri) + 2028 元旦</td>
+<td><span class="tier t2">Tier 2 節慶熱點</span></td>
+<td class="hook">2027 年度熱賣回顧＋跨年派對特惠與 2028 農曆年預告</td>
+<td>品牌信任與UGC</td>
+<td>IG + FB + WhatsApp</td>
+<td class="num">4</td>
+<td class="num">2</td>
+<td class="num">HK$6,500</td>
+<td><span class="status">待策劃</span></td>
+</tr>
+<tr class="notes-row" data-tier="Tier 2 節慶熱點" data-season="Winter 冬" data-month="Dec"><td colspan="12" class="notes">💡 12/27 補假、12/31 跨年；銜接 2028/1/26 農曆新年超前預熱　·　主打 SKU：[年度 Top 3 爆款]　·　投放：年終回顧＋會員續購</td></tr>
+</tbody></table></div>
+<p class="lead" id="count"></p>
+</section>
+<section>
+<h2>✨ 範例帖文 · 16 Sample Posts</h2>
+<p class="lead">頭 16 條已排程／撰稿中嘅帖文，2026 年 12 月 30 日至 2027 年 2 月 26 日。</p>
+<div class="grid">
+<article class="card">
+<div class="card-top"><span class="pid">P27-001</span><span class="pdate">2026-12-30</span></div>
+<h3>【Super Wed. 限時加碼】跨年派對補貨低至 75 折！</h3>
+<p class="meta">Super Wed. 元旦預告 · Carousel 多圖輪播 · IG + FB</p>
+<p class="visual">🎨 5張高對比產品圖＋醒目價錢牌＋超市貨架實拍</p>
+<p class="cta">👉 點擊 Bio Link 領電子券／門市即買</p>
+<div class="card-foot"><span>預算 HK$1,500</span><span>Content A</span><span class="status">已排程</span></div>
+<div class="metrics">觸及 18,500 · 讚好 420 · 留言 195</div>
+</article><article class="card">
+<div class="card-top"><span class="pid">P27-002</span><span class="pdate">2027-01-01</span></div>
+<h3>2027 第一杯／第一口！30 秒新年健康重啟儀式</h3>
+<p class="meta">2027 元旦新年 · Reels / 短片 · IG + FB</p>
+<p class="visual">🎨 15–20秒快剪開箱＋晨光餐桌 ASMR 聲效</p>
+<p class="cta">👉 留言分享你嘅 2027 健康目標</p>
+<div class="card-foot"><span>預算 HK$2,000</span><span>Video B</span><span class="status">已排程</span></div>
+<div class="metrics">觸及 26,400 · 讚好 680 · 留言 310</div>
+</article><article class="card">
+<div class="card-top"><span class="pid">P27-003</span><span class="pdate">2027-01-06</span></div>
+<h3>返工返學提神必備：零負擔茶點 3 個配搭靈感</h3>
+<p class="meta">開學/復常補給 · Single Image 單圖 · IG + FB + Threads</p>
+<p class="visual">🎨 清爽辦公桌俯拍＋港式貼地金句標題</p>
+<p class="cta">👉 儲存帖文下次買嘢照跟</p>
+<div class="card-foot"><span>預算 HK$0</span><span>Content A</span><span class="status">撰稿中</span></div>
+<div class="metrics">未有數據</div>
+</article><article class="card">
+<div class="card-top"><span class="pid">P27-004</span><span class="pdate">2027-01-08</span></div>
+<h3>揀 FMCG 點解要睇 1+7 營養標籤？3 招避開高糖陷阱</h3>
+<p class="meta">成分透明信任 · Carousel 多圖輪播 · IG + FB + 小紅書</p>
+<p class="visual">🎨 放大香港 CFS 合規標籤＋成分紅黑榜資訊圖</p>
+<p class="cta">👉 Tag 身邊注重健康嘅朋友</p>
+<div class="card-foot"><span>預算 HK$2,500</span><span>Content A</span><span class="status">撰稿中</span></div>
+<div class="metrics">未有數據</div>
+</article><article class="card">
+<div class="card-top"><span class="pid">P27-005</span><span class="pdate">2027-01-13</span></div>
+<h3>【早鳥開搶】2027 拜年送禮不踩雷！體面高質年貨禮盒開箱</h3>
+<p class="meta">CNY 年貨早鳥 · Reels / 短片 · IG + FB + 小紅書</p>
+<p class="visual">🎨 高質感紅金燈光禮盒開箱＋產品特寫慢鏡</p>
+<p class="cta">👉 網店預購輸入【CNY27】即減 HK$30</p>
+<div class="card-foot"><span>預算 HK$5,000</span><span>Video B</span><span class="status">設計/拍攝中</span></div>
+<div class="metrics">未有數據</div>
+</article><article class="card">
+<div class="card-top"><span class="pid">P27-006</span><span class="pdate">2027-01-20</span></div>
+<h3>港媽/生活達人實測：點解今年屋企拜年全盒轉晒呢款？</h3>
+<p class="meta">CNY 10 位 KOC 種草 · KOL 聯乘 / Whitelisting · IG + FB + 小紅書</p>
+<p class="visual">🎨 真實家居開箱＋家人試食自然反應直出</p>
+<p class="cta">👉 點擊下方商品卡直達官方旗艦店</p>
+<div class="card-foot"><span>預算 HK$7,000</span><span>KOL Lead</span><span class="status">設計/拍攝中</span></div>
+<div class="metrics">未有數據</div>
+</article><article class="card">
+<div class="card-top"><span class="pid">P27-007</span><span class="pdate">2027-01-27</span></div>
+<h3>【發薪週 Super Wed.】辦年貨最後早鳥！買 2 送 1 門市同步</h3>
+<p class="meta">發薪週 Super Wed. · Single Image 單圖 · IG + FB + WhatsApp</p>
+<p class="visual">🎨 大字報優惠倒數＋百佳/惠康/HKTVmall 渠道標誌</p>
+<p class="cta">👉 立即截圖憑券到門市／網店選購</p>
+<div class="card-foot"><span>預算 HK$6,000</span><span>Design C</span><span class="status">待策劃</span></div>
+<div class="metrics">未有數據</div>
+</article><article class="card">
+<div class="card-top"><span class="pid">P27-008</span><span class="pdate">2027-01-29</span></div>
+<h3>團年飯點可以冇佢？1 分鐘升級屋企賀年菜＋解膩特飲</h3>
+<p class="meta">團年飯必備 · Reels / 短片 · IG + FB + 小紅書 + YouTube</p>
+<p class="visual">🎨 廚房實拍食譜教學＋清楚步驟字幕</p>
+<p class="cta">👉 儲存食譜年廿九煮俾屋企人食</p>
+<div class="card-foot"><span>預算 HK$8,000</span><span>Video B</span><span class="status">待策劃</span></div>
+<div class="metrics">未有數據</div>
+</article><article class="card">
+<div class="card-top"><span class="pid">P27-009</span><span class="pdate">2027-01-31</span></div>
+<h3>【最後 48 小時】農曆年前送貨截單日＋全港門市銷售點一覽</h3>
+<p class="meta">快遞截單提醒 · Carousel 多圖輪播 · IG + FB</p>
+<p class="visual">🎨 清晰日期時間軸＋分區門市地址懶人包</p>
+<p class="cta">👉 立即下單確保年廿八前送到</p>
+<div class="card-foot"><span>預算 HK$4,000</span><span>Content A</span><span class="status">待策劃</span></div>
+<div class="metrics">未有數據</div>
+</article><article class="card">
+<div class="card-top"><span class="pid">P27-010</span><span class="pdate">2027-02-03</span></div>
+<h3>【賀歲大抽獎】留言寫下你最愛嘅賀年祝福語，贏全年份產品！</h3>
+<p class="meta">丁未羊年賀歲抽獎 · Giveaway 抽獎帖 · IG + FB + 小紅書</p>
+<p class="visual">🎨 喜慶品牌吉祥視覺＋獎品全家福陳列</p>
+<p class="cta">👉 Follow + Like + Tag 2位朋友參加</p>
+<div class="card-foot"><span>預算 HK$5,000</span><span>Content A</span><span class="status">待策劃</span></div>
+<div class="metrics">未有數據</div>
+</article><article class="card">
+<div class="card-top"><span class="pid">P27-011</span><span class="pdate">2027-02-06</span></div>
+<h3>恭賀新禧！2027 羊年大吉，祝大家身體健康、越食越精靈！</h3>
+<p class="meta">大年初一拜年 · Single Image 單圖 · IG + FB</p>
+<p class="visual">🎨 品牌主視覺賀年海報（中英雙語）</p>
+<p class="cta">👉 留言接福氣，初一至初三門市照常優惠</p>
+<div class="card-foot"><span>預算 HK$3,000</span><span>Design C</span><span class="status">待策劃</span></div>
+<div class="metrics">未有數據</div>
+</article><article class="card">
+<div class="card-top"><span class="pid">P27-012</span><span class="pdate">2027-02-10</span></div>
+<h3>年初五開工大吉！辦公室派對小食 8 折同同事分享好運</h3>
+<p class="meta">開工大吉 + Super Wed. · Single Image 單圖 · IG + FB</p>
+<p class="visual">🎨 茶水間分享場景＋醒目開工優惠標籤</p>
+<p class="cta">👉 點擊立即團購直送辦公室</p>
+<div class="card-foot"><span>預算 HK$2,500</span><span>Content A</span><span class="status">待策劃</span></div>
+<div class="metrics">未有數據</div>
+</article><article class="card">
+<div class="card-top"><span class="pid">P27-013</span><span class="pdate">2027-02-12</span></div>
+<h3>情人節唔一定要送花！兩個人宅家煲劇最 Sweet 嘅甜蜜搭配</h3>
+<p class="meta">情人節 (2/14) · Reels / 短片 · IG + FB</p>
+<p class="visual">🎨 暖色調雙人分享短片＋節慶限定貼紙</p>
+<p class="cta">👉 情人節限定雙人套裝限時發售</p>
+<div class="card-foot"><span>預算 HK$3,500</span><span>Video B</span><span class="status">待策劃</span></div>
+<div class="metrics">未有數據</div>
+</article><article class="card">
+<div class="card-top"><span class="pid">P27-014</span><span class="pdate">2027-02-17</span></div>
+<h3>新年食太多蘿蔔糕年糕？7 日輕負擔消滯餐單照住食！</h3>
+<p class="meta">年後消滯輕斷食 · Carousel 多圖輪播 · IG + FB + 小紅書</p>
+<p class="visual">🎨 清爽綠白色系圖文食譜＋每日熱量標註</p>
+<p class="cta">👉 儲存 7 日餐單，留言「餐單」領優惠碼</p>
+<div class="card-foot"><span>預算 HK$4,000</span><span>Content A</span><span class="status">待策劃</span></div>
+<div class="metrics">未有數據</div>
+</article><article class="card">
+<div class="card-top"><span class="pid">P27-015</span><span class="pdate">2027-02-24</span></div>
+<h3>回購率 Top 1！真實顧客點解連續回購 5 次？月底補貨優惠</h3>
+<p class="meta">二月發薪 Super Wed. · Carousel 多圖輪播 · IG + FB + WhatsApp</p>
+<p class="visual">🎨 5星好評截圖排版＋實拍產品大圖</p>
+<p class="cta">👉 今日 Super Wed. 滿 $250 即免運</p>
+<div class="card-foot"><span>預算 HK$4,500</span><span>Design C</span><span class="status">待策劃</span></div>
+<div class="metrics">未有數據</div>
+</article><article class="card">
+<div class="card-top"><span class="pid">P27-016</span><span class="pdate">2027-02-26</span></div>
+<h3>下一季新口味由你話事！A vs B 你最想試邊款？</h3>
+<p class="meta">新品口味票選 · IG Story 互動 · IG + Threads</p>
+<p class="visual">🎨 雙選項 Poll 互動投票模板</p>
+<p class="cta">👉 投票即解鎖神秘新品優先試用名單</p>
+<div class="card-foot"><span>預算 HK$0</span><span>Content A</span><span class="status">待策劃</span></div>
+<div class="metrics">未有數據</div>
+</article>
+</div>
+</section>
+<footer>資料來源：FMCG_2027_Social_Media_Plan.json · 品牌為標準示範品牌 · XHealth Solution</footer>
+<script>
+const btns=document.querySelectorAll('#filters button');
+const rows=document.querySelectorAll('#tbody tr');
+const count=document.getElementById('count');
+function apply(f){
+  let shown=0;
+  rows.forEach(r=>{
+    let ok=true;
+    if(f!=='all'){const[k,v]=f.split(':');ok=r.dataset[k]===v;}
+    r.classList.toggle('hidden',!ok);
+    if(ok&&r.classList.contains('notes-row')===false)shown++;
+  });
+  count.textContent='顯示 '+shown+' 週';
+}
+btns.forEach(b=>b.addEventListener('click',()=>{btns.forEach(x=>x.classList.remove('on'));b.classList.add('on');apply(b.dataset.f);}));
+apply('all');
+</script>
+</body>
+</html>

@@ -6,3 +6,4 @@ Public pages for XHealth Strategy client deliverables (interactive reports and d
 - [佑和中醫診療中心｜市場調查與品牌轉型策略報告](yau-wo-tcm/)
 - [IL COLPO 港島壹號中心 3/F 旗艦店商業決策與執行控制台](il-colpo/)
 - [中國品牌全球出海中心｜五大亞洲市場報價系統與即時 Proposal 工作台](china-brand-global-expansion-hub/)
+- [FMCG 2027 全年社交媒體計劃｜53 週週計劃與範例帖文互動儀表板](fmcg-2027-social-media-plan/)
