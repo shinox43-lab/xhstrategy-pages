@@ -1,0 +1,1638 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>XH Strategy｜5-Step Closed-Loop Marketing & KPI Master List (繁/簡/EN)</title>
+<style>
+  :root {
+    --navy: #0F3A6B;
+    --navy-dark: #0A274A;
+    --sage: #1E4D3B;
+    --sage-soft: #E9F3EE;
+    --cyan: #189CCC;
+    --cyan-soft: #EBF5FA;
+    --terra: #B85D3B;
+    --terra-soft: #FDF2EE;
+    --bg: #F6F8F7;
+    --card: #FFFFFF;
+    --border: #D8E2EC;
+    --ink: #1E293B;
+    --muted: #64748B;
+    --input-bg: #FFFBEB;
+    --green-bg: #DCFCE7; --green-txt: #166534;
+    --amber-bg: #FEF3C7; --amber-txt: #92400E;
+    --red-bg: #FEE2E2;   --red-txt: #991B1B;
+    --blue-bg: #DBEAFE;  --blue-txt: #1E40AF;
+    --radius: 12px;
+    --shadow: 0 4px 16px rgba(15, 58, 107, 0.06);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'PingFang TC', 'PingFang SC', 'Noto Sans TC', 'Microsoft JhengHei', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+  }
+  /* Header */
+  .topbar {
+    background: linear-gradient(135deg, var(--navy-dark) 0%, var(--navy) 55%, var(--sage) 100%);
+    color: #FFF;
+    padding: 16px 24px 0;
+    border-bottom: 3px solid var(--cyan);
+    position: sticky; top: 0; z-index: 100;
+    box-shadow: 0 4px 20px rgba(10,39,74,0.2);
+  }
+  .topbar-inner { max-width: 1420px; margin: 0 auto; }
+  .brand-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; padding-bottom: 12px; }
+  .brand-title h1 { font-size: 1.22rem; font-weight: 700; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .badge-pill { font-size: 0.72rem; background: rgba(24,156,204,0.25); border: 1px solid #7CD8F5; color: #E0F7FF; padding: 2px 9px; border-radius: 99px; font-weight: 600; }
+  .brand-sub { font-size: 0.79rem; color: #CBD5E1; margin-top: 2px; }
+  .controls-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+  .seg-group { display: inline-flex; background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.22); border-radius: 8px; padding: 3px; }
+  .seg-group button {
+    background: transparent; border: none; color: #E2E8F0; padding: 4px 10px; font-size: 0.78rem; font-weight: 700;
+    border-radius: 6px; cursor: pointer; transition: 0.18s;
+  }
+  .seg-group button.active { background: var(--cyan); color: #FFF; }
+  .top-select {
+    background: rgba(255,255,255,0.14); color: #FFF; border: 1px solid rgba(255,255,255,0.28);
+    border-radius: 8px; padding: 5px 10px; font-size: 0.78rem; font-weight: 600; cursor: pointer;
+  }
+  .top-select option { color: var(--ink); background: #FFF; }
+  .btn-top {
+    background: rgba(255,255,255,0.14); color: #FFF; border: 1px solid rgba(255,255,255,0.28);
+    border-radius: 8px; padding: 5px 11px; font-size: 0.78rem; font-weight: 600; cursor: pointer; transition: 0.18s;
+  }
+  .btn-top:hover { background: rgba(255,255,255,0.25); }
+  .btn-top.accent { background: var(--terra); border-color: #E08A6B; }
+  .btn-top.accent:hover { background: #9C4B2E; }
+
+  /* Tabs */
+  .nav-tabs { display: flex; gap: 4px; overflow-x: auto; scrollbar-width: none; }
+  .nav-tabs::-webkit-scrollbar { display: none; }
+  .nav-tab {
+    background: transparent; border: none; color: #CBD5E1; padding: 10px 15px; font-size: 0.84rem;
+    font-weight: 600; cursor: pointer; border-bottom: 3px solid transparent; white-space: nowrap; transition: 0.18s;
+  }
+  .nav-tab:hover { color: #FFF; background: rgba(255,255,255,0.08); }
+  .nav-tab.active { color: #FFF; border-bottom-color: #7CD8F5; background: rgba(255,255,255,0.12); border-radius: 8px 8px 0 0; }
+
+  /* Layout */
+  .container { max-width: 1420px; margin: 20px auto 60px; padding: 0 20px; }
+  .tab-panel { display: none; animation: fadeIn 0.2s ease; }
+  .tab-panel.active { display: block; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(3px); } to { opacity: 1; transform: translateY(0); } }
+
+  .grid-6 { display: grid; grid-template-columns: repeat(6, 1fr); gap: 12px; }
+  .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+  .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
+  @media (max-width: 1180px) { .grid-6 { grid-template-columns: repeat(3, 1fr); } .grid-4 { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 820px) { .grid-6, .grid-4, .grid-3, .grid-2 { grid-template-columns: 1fr; } .container { padding: 0 12px; } }
+
+  .card {
+    background: var(--card); border: 1px solid var(--border); border-radius: var(--radius);
+    padding: 18px 20px; box-shadow: var(--shadow); margin-bottom: 18px;
+  }
+  .card-header {
+    display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;
+    padding-bottom: 10px; margin-bottom: 14px; border-bottom: 1px solid var(--border);
+  }
+  .card-title { font-size: 1rem; font-weight: 700; color: var(--navy); display: flex; align-items: center; gap: 8px; }
+
+  /* Health Banner */
+  .health-banner {
+    background: linear-gradient(120deg, var(--navy) 0%, var(--sage) 100%);
+    color: #FFF; border-radius: var(--radius); padding: 18px 22px; margin-bottom: 18px;
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px;
+    box-shadow: 0 6px 22px rgba(15,58,107,0.14);
+  }
+  .score-ring {
+    width: 72px; height: 72px; border-radius: 50%; background: rgba(255,255,255,0.16);
+    border: 4px solid #7CD8F5; display: flex; flex-direction: column; align-items: center; justify-content: center; flex-shrink: 0;
+  }
+  .score-ring .num { font-size: 1.55rem; font-weight: 800; line-height: 1; }
+  .score-ring .lbl { font-size: 0.65rem; opacity: 0.85; }
+
+  /* KPI Cards */
+  .kpi-card {
+    background: var(--card); border: 1px solid var(--border); border-radius: 10px;
+    padding: 13px 15px; border-top: 3px solid var(--navy); box-shadow: var(--shadow);
+  }
+  .kpi-card.sage { border-top-color: var(--sage); }
+  .kpi-card.cyan { border-top-color: var(--cyan); }
+  .kpi-card.terra { border-top-color: var(--terra); }
+  .kpi-label { font-size: 0.74rem; font-weight: 700; color: var(--muted); }
+  .kpi-val { font-size: 1.38rem; font-weight: 800; color: var(--navy); margin: 4px 0 2px; font-variant-numeric: tabular-nums; }
+  .kpi-sub { font-size: 0.72rem; color: var(--muted); }
+
+  /* Buttons & Tags */
+  .btn {
+    display: inline-flex; align-items: center; gap: 5px; padding: 7px 13px; border-radius: 8px;
+    font-size: 0.82rem; font-weight: 600; cursor: pointer; border: 1px solid transparent; transition: 0.16s;
+  }
+  .btn-navy { background: var(--navy); color: #FFF; }
+  .btn-navy:hover { background: var(--navy-dark); }
+  .btn-sage { background: var(--sage); color: #FFF; }
+  .btn-sage:hover { background: #14382A; }
+  .btn-outline { background: #FFF; color: var(--navy); border-color: #CBD5E1; }
+  .btn-outline:hover { background: #F1F5F9; border-color: var(--navy); }
+  .btn-sm { padding: 4px 9px; font-size: 0.75rem; }
+
+  .tag { display: inline-block; padding: 2px 8px; border-radius: 6px; font-size: 0.72rem; font-weight: 700; white-space: nowrap; }
+  .tag-g { background: var(--green-bg); color: var(--green-txt); }
+  .tag-y { background: var(--amber-bg); color: var(--amber-txt); }
+  .tag-r { background: var(--red-bg); color: var(--red-txt); }
+  .tag-b { background: var(--blue-bg); color: var(--blue-txt); }
+  .tag-n { background: #E2E8F0; color: var(--ink); }
+
+  /* Tables & Inputs */
+  .table-wrap { overflow-x: auto; }
+  table.dt { width: 100%; border-collapse: collapse; font-size: 0.8rem; }
+  table.dt th {
+    background: var(--navy); color: #FFF; font-weight: 700; text-align: left;
+    padding: 8px 9px; white-space: nowrap; border-bottom: 2px solid var(--cyan);
+  }
+  table.dt td { padding: 7px 8px; border-bottom: 1px solid var(--border); vertical-align: middle; }
+  table.dt tr:nth-child(even) td { background: #FAFCFB; }
+  table.dt tr.tot-row td { background: var(--cyan-soft); font-weight: 800; color: var(--navy); border-top: 2px solid var(--navy); }
+  .num-cell { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .ctr { text-align: center; }
+
+  input.cell-in, select.cell-in, textarea.cell-in {
+    width: 100%; padding: 5px 7px; border: 1px solid #CBD5E1; border-radius: 6px;
+    background: var(--input-bg); font-size: 0.8rem; font-family: inherit; color: var(--ink);
+  }
+  input.cell-in.num { text-align: right; min-width: 78px; font-variant-numeric: tabular-nums; }
+  input.cell-in:focus, select.cell-in:focus, textarea.cell-in:focus {
+    outline: none; border-color: var(--cyan); box-shadow: 0 0 0 2px rgba(24,156,204,0.18); background: #FFF;
+  }
+  .field-box { background: #FAFCFB; border: 1px solid var(--border); border-radius: 10px; padding: 11px 13px; }
+  .field-lbl { display: block; font-size: 0.76rem; font-weight: 700; color: var(--navy); margin-bottom: 4px; }
+
+  /* Guardrail rows */
+  .guard-row {
+    display: flex; justify-content: space-between; align-items: center; padding: 8px 10px;
+    border-bottom: 1px dashed var(--border); font-size: 0.84rem;
+  }
+  .guard-row:last-child { border-bottom: none; }
+  .guard-val { font-weight: 800; font-size: 0.96rem; color: var(--sage); font-variant-numeric: tabular-nums; }
+  .guard-val.red { color: var(--terra); }
+
+  /* Calendar Grid */
+  .cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; }
+  .cal-dow { text-align: center; font-size: 0.76rem; font-weight: 700; color: var(--navy); padding: 6px; background: var(--cyan-soft); border-radius: 6px; }
+  .cal-cell {
+    min-height: 92px; border: 1px solid var(--border); border-radius: 8px; padding: 6px; background: #FFF;
+    display: flex; flex-direction: column; gap: 4px; font-size: 0.73rem;
+  }
+  .cal-cell.empty { background: #F1F5F9; border-style: dashed; opacity: 0.6; }
+  .cal-date { display: flex; justify-content: space-between; align-items: center; font-weight: 700; color: var(--muted); }
+  .cal-chip {
+    background: var(--sage-soft); border-left: 3px solid var(--sage); padding: 3px 5px; border-radius: 4px;
+    font-size: 0.7rem; color: var(--ink); line-height: 1.25; cursor: pointer;
+  }
+  .cal-chip.promo { background: var(--terra-soft); border-left-color: var(--terra); }
+  .cal-chip.live { background: var(--green-bg); border-left-color: var(--green-txt); }
+
+  /* SVG Chart container */
+  .chart-box { width: 100%; overflow-x: auto; }
+  svg.chart-svg { width: 100%; height: auto; display: block; }
+
+  .callout {
+    padding: 11px 14px; border-radius: 9px; font-size: 0.82rem; margin-bottom: 14px;
+    border-left: 4px solid var(--cyan); background: var(--cyan-soft); color: var(--navy);
+  }
+  .toast {
+    position: fixed; bottom: 20px; right: 20px; background: var(--navy); color: #FFF;
+    padding: 10px 16px; border-radius: 9px; font-size: 0.82rem; font-weight: 600;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.22); opacity: 0; transform: translateY(8px);
+    transition: 0.22s; pointer-events: none; z-index: 999;
+  }
+  .toast.show { opacity: 1; transform: translateY(0); }
+
+  @media print {
+    .topbar, .no-print { display: none !important; }
+    body { background: #FFF; }
+    .container { margin: 0; padding: 0; max-width: 100%; }
+    .tab-panel { display: block !important; page-break-after: always; }
+    .card { box-shadow: none; border: 1px solid #CCC; break-inside: avoid; }
+  }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand-row">
+      <div class="brand-title">
+        <h1>
+          <span id="hdr-title">XH Strategy｜5 步閉環營銷日曆與 KPI 總控</span>
+          <span class="badge-pill" id="hdr-badge">繁 / 简 / EN 三語版</span>
+        </h1>
+        <div class="brand-sub" id="hdr-sub">Marketing Calendar × Channel Budget × KPI Result Master List</div>
+      </div>
+      <div class="controls-bar">
+        <!-- Language Switcher -->
+        <div class="seg-group" title="Switch Language">
+          <button id="lang-tc" class="active" onclick="setLang('tc')">繁體</button>
+          <button id="lang-sc" onclick="setLang('sc')">简体</button>
+          <button id="lang-en" onclick="setLang('en')">EN</button>
+        </div>
+        <!-- Currency Switcher -->
+        <select id="cur-select" class="top-select" onchange="setCurrency(this.value)">
+          <option value="HKD">HKD (HK$)</option>
+          <option value="CNY">CNY (¥)</option>
+          <option value="USD">USD ($)</option>
+          <option value="SGD">SGD (S$)</option>
+          <option value="MYR">MYR (RM)</option>
+          <option value="THB">THB (฿)</option>
+        </select>
+        <!-- Mode Toggle: Supermarket Demo vs Blank Template -->
+        <button class="btn-top accent" id="btn-mode" onclick="toggleBlankTemplate()">清空為空白通用版</button>
+        <button class="btn-top" id="btn-reset" onclick="resetDemoData()">重載超市示範</button>
+        <button class="btn-top" id="btn-print" onclick="window.print()">🖨️ PDF</button>
+      </div>
+    </div>
+    <nav class="nav-tabs" id="nav-tabs"></nav>
+  </div>
+</header>
+
+<main class="container">
+  <!-- TAB 0: DASHBOARD -->
+  <section id="tab-0" class="tab-panel active"></section>
+  <!-- TAB 1: STEP 1 BASELINE & GATE -->
+  <section id="tab-1" class="tab-panel"></section>
+  <!-- TAB 2: STEP 2 BUDGET -->
+  <section id="tab-2" class="tab-panel"></section>
+  <!-- TAB 3: STEP 3 CALENDAR & CONTENT OPS -->
+  <section id="tab-3" class="tab-panel"></section>
+  <!-- TAB 4: STEP 4 KPI RESULT -->
+  <section id="tab-4" class="tab-panel"></section>
+  <!-- TAB 5: STEP 5 OP-01 & HANDOVER -->
+  <section id="tab-5" class="tab-panel"></section>
+</main>
+
+<div class="toast" id="toast"></div>
+
+<script>
+// ======================== 1. TRILINGUAL DICTIONARY ========================
+const I18N = {
+  tc: {
+    hdrTitle: 'XH Strategy｜5 步閉環營銷日曆與 KPI 總控 Master List',
+    hdrBadge: '繁 / 简 / EN 三語即時切換',
+    hdrSub: '品牌底盤 × 全渠道預算 (Planned vs Actual) × 內容排程 × KPI 自動裁判 × OP-01 覆盤',
+    btnBlank: '🧹 一鍵清空為空白通用版',
+    btnDemo: '🏪 載入臻品薈超市示範',
+    tabs: [
+      '00 總覽 Dashboard',
+      'Step 1 底盤與門檻',
+      'Step 2 全渠道預算',
+      'Step 3 日曆與短片排程',
+      'Step 4 KPI 結果與裁判',
+      'Step 5 OP-01 覆盤與交接'
+    ],
+    // Dashboard
+    healthTitle: '當期綜合營銷健康度評分（系統自動裁判做得好不好）',
+    healthSub: '依 40% 盈虧平衡達成 ＋ 30% AOV 提單 ＋ 20% 連帶率 UPT ＋ 10% 本地口碑綜合計算',
+    kpiPlan: '全年計劃推廣預算',
+    kpiAct: '累計實際支出 (Actual)',
+    kpiPos: '累計門店 POS 營收',
+    kpiRoas: '全渠道歸因 ROAS',
+    kpiAov: '實測平均客單價 AOV',
+    kpiGate: '開跑前置門檻就緒',
+    chartBudTitle: '12 個月計劃營銷預算 vs 實際支出對照',
+    chartChTitle: '全年六大營銷渠道計劃預算佔比',
+    chartPosTitle: '門店 POS 月營業額 vs 盈虧平衡紅線',
+    dashTblTitle: '12 個月「預算 × POS 營收 × 歸因 ROAS × 健康評級」全閉環總表',
+    // Step 1
+    s1TitleA: '1A. 客戶品牌檔案與商業底盤輸入（淡黃格可直接編輯，即時重算全站紅線）',
+    s1TitleB: '1B. 系統自動鎖定之財務紅線與 KPI 裁判標準',
+    s1TitleC: '1C. SM-04 全渠道取捨與「暫不做負面清單」（先治本、後買量）',
+    s1TitleD: '1D. 開工前置門檻與依賴順延檢核表（資料未齊，時鐘不起行）',
+    s1TitleE: '1E. 跨品類提單套餐矩陣（守穩 ≥26% 折後毛利）',
+    brandName: '客戶公司／品牌名稱',
+    address: '門店地址／業務範圍',
+    contract: '合約編號與週期',
+    fixedCost: '月固定營運成本',
+    gmPct: '綜合加權毛利率 (%)',
+    varPct: '支付與損耗變動費率 (%)',
+    baseAov: '基準客單價 AOV',
+    targetAov: '目標客單價 AOV',
+    baseUpt: '基準連帶率 UPT',
+    targetUpt: '目標連帶率 UPT',
+    maxCpa: '目標 CPA 上限',
+    targetRev: '目標月營業額',
+    gNetMargin: '淨邊際貢獻率 (毛利－變動費)',
+    gBreakeven: '月盈虧平衡營業額 (Breakeven)',
+    gOrders: '日均盈虧平衡訂單數 (按目標 AOV)',
+    gGmRoas: '毛利保本 ROAS 底線',
+    gSafeRoas: '淨邊際安全 ROAS 紅線 (🔴 止損線)',
+    gScaleRoas: '優異加碼 ROAS 門檻 (🟢 加碼線)',
+    gAovLift: 'AOV 目標提單增幅',
+    gBudRatio: '全年預算佔目標年營收比例',
+    // Step 2
+    s2Title: 'Step 2｜全渠道營銷預算中心（12 個月 × 6 大渠道：Planned vs Actual 雙軌）',
+    s2Quick: '⚡ 快速自上而下分配器（輸入全年目標總預算一鍵按月與渠道試算）',
+    s2Apply: '套用至 12 個月計劃',
+    s2Planned: '計劃預算 (Planned)',
+    s2Actual: '實際支出 (Actual)',
+    s2Export: '⬇️ 匯出全渠道預算 CSV',
+    s2Cap: '月上限',
+    s2Total: '合計',
+    s2Rem: '餘額/差異',
+    s2Retainer: '顧問/工具月費 (ASC 606 分帳)',
+    s2TotalCash: '總現金流出',
+    s2Over: '🔴 超支',
+    s2Exact: '🟢 滿配',
+    s2Under: '🔵 受控',
+    // Step 3
+    s3CalTitle: '3A. 12 個月全渠道營銷日曆與互動月曆檢視',
+    s3PostTitle: '3B. 社媒與短視頻執行排程（含 48h 審批 SLA ＋ 5 秒完播／收藏率自動診斷）',
+    s3AddPost: '＋ 新增貼文 / 短片',
+    s3Export: '⬇️ 匯出內容排程 CSV',
+    s3ViewTbl: '📋 12 月總表',
+    s3ViewGrid: '📅 互動月曆網格',
+    vBad: '🔴 前2秒流失重剪',
+    vHot: '🟢 爆款適合投流',
+    vMid: '🟡 穩健常規',
+    // Step 4
+    s4PosTitle: '4A. 門店 POS／業務月度實績與 0–100 健康度計分卡（黃底格可直接輸入）',
+    s4ChTitle: '4B. 分渠道 KPI 成效對帳與自動診斷處方（CPM / CTR / ER% / CPA / ROAS）',
+    s4AddRow: '＋ 新增渠道月份紀錄',
+    s4Export: '⬇️ 匯出 KPI 結果 CSV',
+    grWait: '⚪ 待填實數',
+    grA: '🟢 A 表現優異 (可擴量)',
+    grB: '🔵 B 達標穩健 (續優化)',
+    grC: '🟡 C 爬坡警示 (調提單)',
+    grD: '🔴 D 立即止損重整',
+    cOff: '⚪ 暫停/不做',
+    cOrg1: '🟢 有機高產',
+    cOrg2: '🟡 有機蓄水',
+    cScale: '🟢 優異加碼',
+    cWatch: '🟡 保本觀察',
+    cKill: '🔴 低於紅線止損',
+    pOff: '依 SM-04 負面清單維持暫停',
+    pOrg: '免費自然流量強，維持高頻更新與好評引導',
+    pScale: 'ROAS 超越加碼門檻，建議按 SM-03 增投 20–30%',
+    pKill: '低於安全 ROAS 紅線：檢修前 2 秒 Hook、受眾或套餐誘因',
+    pMid: '達保本線：優化轉化動線與高收藏短片',
+    orgPure: '有機純賺',
+    // Step 5
+    s5OpTitle: '5A. OP-01 月度三問覆盤台賬（每月 30 分鐘月會直接填寫）',
+    s5HoTitle: '5B. 100% 客戶資產交接總表（Handover Checklist）',
+    s5ExportAll: '⬇️ 匯出 OP-01 覆盤 CSV',
+    s5JsonOut: '💾 匯出整份 JSON 備份',
+    s5JsonIn: '📂 匯入 JSON 備份',
+    q1: '① 本月最有效 (Scale)',
+    q2: '② 本月無效項 (Kill)',
+    q3: '③ 下月唯一重點 (Next Focus)',
+    channels: {
+      meta: 'Meta (FB/IG)',
+      ggl: 'Google Ads / GBP',
+      li: 'LinkedIn (B2B)',
+      xhs: '小紅書',
+      yt: 'YT Shorts / TikTok',
+      off: '線下門店活動與物料',
+      seo: '自然搜尋 SEO / GEO'
+    },
+    colMonth: '月份', colPhase: '階段重點', colRev: '月營業額', colOrders: '交易單數', colUnits: '售出件數',
+    colAov: '實測 AOV', colUpt: '連帶率', colRep: '30日回購%', colGbpr: '新增好評', colGbpd: '地圖導航',
+    colWa: 'WhatsApp留貨', colMkt: '營銷實花', colBe: '平衡達成%', colNp: '推算月淨利', colScore: '健康分', colVerdict: '裁判結果',
+    colCh: '渠道', colSpend: '實花', colImp: '曝光/播放', colClk: '點擊/閱讀', colEng: '互動', colConv: '查詢/訂單',
+    colAttr: '歸因營收', colRx: '自動診斷處方',
+    toastSaved: '已自動儲存至瀏覽器',
+    toastBlank: '已切換為「空白通用模板」（可隨時點「載入超市示範」還原）',
+    toastDemo: '已載入「臻品薈」超市 90 天＋全年示範數據'
+  },
+  sc: {
+    hdrTitle: 'XH Strategy｜5 步闭环营销日历与 KPI 总控 Master List',
+    hdrBadge: '繁 / 简 / EN 三语实时切换',
+    hdrSub: '品牌底盘 × 全渠道预算 (Planned vs Actual) × 内容排程 × KPI 自动裁判 × OP-01 复盘',
+    btnBlank: '🧹 一键清空为空白通用版',
+    btnDemo: '🏪 载入臻品荟超市示范',
+    tabs: [
+      '00 总览 Dashboard',
+      'Step 1 底盘与门槛',
+      'Step 2 全渠道预算',
+      'Step 3 日历与短片排程',
+      'Step 4 KPI 结果与裁判',
+      'Step 5 OP-01 复盘与交接'
+    ],
+    healthTitle: '当期综合营销健康度评分（系统自动裁判做得好不好）',
+    healthSub: '依 40% 盈亏平衡达成 ＋ 30% AOV 提单 ＋ 20% 连带率 UPT ＋ 10% 本地口碑综合计算',
+    kpiPlan: '全年计划推广预算',
+    kpiAct: '累计实际支出 (Actual)',
+    kpiPos: '累计门店 POS 营收',
+    kpiRoas: '全渠道归因 ROAS',
+    kpiAov: '实测平均客单价 AOV',
+    kpiGate: '开跑前置门槛就绪',
+    chartBudTitle: '12 个月计划营销预算 vs 实际支出对照',
+    chartChTitle: '全年六大营销渠道计划预算占比',
+    chartPosTitle: '门店 POS 月营业额 vs 盈亏平衡红线',
+    dashTblTitle: '12 个月「预算 × POS 营收 × 归因 ROAS × 健康评级」全闭环总表',
+    s1TitleA: '1A. 客户品牌档案与商业底盘输入（淡黄格可直接编辑，实时重算全站红线）',
+    s1TitleB: '1B. 系统自动锁定之财务红线与 KPI 裁判标准',
+    s1TitleC: '1C. SM-04 全渠道取舍与「暂不做负面清单」（先治本、后买量）',
+    s1TitleD: '1D. 开工前置门槛与依赖顺延检核表（资料未齐，时钟不起行）',
+    s1TitleE: '1E. 跨品类提单套餐矩阵（守稳 ≥26% 折后毛利）',
+    brandName: '客户公司／品牌名称',
+    address: '门店地址／业务范围',
+    contract: '合约编号与周期',
+    fixedCost: '月固定运营成本',
+    gmPct: '综合加权毛利率 (%)',
+    varPct: '支付与损耗变动费率 (%)',
+    baseAov: '基准客单价 AOV',
+    targetAov: '目标客单价 AOV',
+    baseUpt: '基准连带率 UPT',
+    targetUpt: '目标连带率 UPT',
+    maxCpa: '目标 CPA 上限',
+    targetRev: '目标月营业额',
+    gNetMargin: '净边际贡献率 (毛利－变动费)',
+    gBreakeven: '月盈亏平衡营业额 (Breakeven)',
+    gOrders: '日均盈亏平衡订单数 (按目标 AOV)',
+    gGmRoas: '毛利保本 ROAS 底线',
+    gSafeRoas: '净边际安全 ROAS 红线 (🔴 止损线)',
+    gScaleRoas: '优异加码 ROAS 门槛 (🟢 加码线)',
+    gAovLift: 'AOV 目标提单增幅',
+    gBudRatio: '全年预算占目标年营收比例',
+    s2Title: 'Step 2｜全渠道营销预算中心（12 个月 × 6 大渠道：Planned vs Actual 双轨）',
+    s2Quick: '⚡ 快速自上而下分配器（输入全年目标总预算一键按月与渠道试算）',
+    s2Apply: '套用至 12 个月计划',
+    s2Planned: '计划预算 (Planned)',
+    s2Actual: '实际支出 (Actual)',
+    s2Export: '⬇️ 导出全渠道预算 CSV',
+    s2Cap: '月上限',
+    s2Total: '合计',
+    s2Rem: '余额/差异',
+    s2Retainer: '顾问/工具月费 (ASC 606 分账)',
+    s2TotalCash: '总现金流出',
+    s2Over: '🔴 超支',
+    s2Exact: '🟢 满配',
+    s2Under: '🔵 受控',
+    s3CalTitle: '3A. 12 个月全渠道营销日历与互动月历检视',
+    s3PostTitle: '3B. 社媒与短视频执行排程（含 48h 审批 SLA ＋ 5 秒完播／收藏率自动诊断）',
+    s3AddPost: '＋ 新增贴文 / 短片',
+    s3Export: '⬇️ 导出内容排程 CSV',
+    s3ViewTbl: '📋 12 月总表',
+    s3ViewGrid: '📅 互动月历网格',
+    vBad: '🔴 前2秒流失重剪',
+    vHot: '🟢 爆款适合投流',
+    vMid: '🟡 稳健常规',
+    s4PosTitle: '4A. 门店 POS／业务月度实绩与 0–100 健康度计分卡（黄底格可直接输入）',
+    s4ChTitle: '4B. 分渠道 KPI 成效对账与自动诊断处方（CPM / CTR / ER% / CPA / ROAS）',
+    s4AddRow: '＋ 新增渠道月份记录',
+    s4Export: '⬇️ 导出 KPI 结果 CSV',
+    grWait: '⚪ 待填实数',
+    grA: '🟢 A 表现优异 (可扩量)',
+    grB: '🔵 B 达标稳健 (续优化)',
+    grC: '🟡 C 爬坡警示 (调提单)',
+    grD: '🔴 D 立即止损重整',
+    cOff: '⚪ 暂停/不做',
+    cOrg1: '🟢 有机高产',
+    cOrg2: '🟡 有机蓄水',
+    cScale: '🟢 优异加码',
+    cWatch: '🟡 保本观察',
+    cKill: '🔴 低于红线止损',
+    pOff: '依 SM-04 负面清单维持暂停',
+    pOrg: '免费自然流量强，维持高频更新与好评引导',
+    pScale: 'ROAS 超越加码门槛，建议按 SM-03 增投 20–30%',
+    pKill: '低于安全 ROAS 红线：检修前 2 秒 Hook、受众或套餐诱因',
+    pMid: '达保本线：优化转化动线与高收藏短片',
+    orgPure: '有机纯赚',
+    s5OpTitle: '5A. OP-01 月度三问复盘台账（每月 30 分钟月会直接填写）',
+    s5HoTitle: '5B. 100% 客户资产交接总表（Handover Checklist）',
+    s5ExportAll: '⬇️ 导出 OP-01 复盘 CSV',
+    s5JsonOut: '💾 导出整份 JSON 备份',
+    s5JsonIn: '📂 导入 JSON 备份',
+    q1: '① 本月最有效 (Scale)',
+    q2: '② 本月无效项 (Kill)',
+    q3: '③ 下月唯一重点 (Next Focus)',
+    channels: {
+      meta: 'Meta (FB/IG)',
+      ggl: 'Google Ads / GBP',
+      li: 'LinkedIn (B2B)',
+      xhs: '小红书',
+      yt: 'YT Shorts / TikTok',
+      off: '线下门店活动与物料',
+      seo: '自然搜索 SEO / GEO'
+    },
+    colMonth: '月份', colPhase: '阶段重点', colRev: '月营业额', colOrders: '交易单数', colUnits: '售出件数',
+    colAov: '实测 AOV', colUpt: '连带率', colRep: '30日复购%', colGbpr: '新增好评', colGbpd: '地图导航',
+    colWa: 'WhatsApp留货', colMkt: '营销实花', colBe: '平衡达成%', colNp: '推算月净利', colScore: '健康分', colVerdict: '裁判结果',
+    colCh: '渠道', colSpend: '实花', colImp: '曝光/播放', colClk: '点击/阅读', colEng: '互动', colConv: '查询/订单',
+    colAttr: '归因营收', colRx: '自动诊断处方',
+    toastSaved: '已自动保存至浏览器',
+    toastBlank: '已切换为「空白通用模板」（可随时点「载入超市示范」还原）',
+    toastDemo: '已载入「臻品荟」超市 90 天＋全年示范数据'
+  },
+  en: {
+    hdrTitle: 'XH Strategy | 5-Step Closed-Loop Marketing & KPI Master List',
+    hdrBadge: 'TC / SC / EN Live Switcher',
+    hdrSub: 'Unit Economics × Omnichannel Budget (Planned vs Actual) × Content Calendar × KPI Auto-Judge × OP-01 Review',
+    btnBlank: '🧹 Switch to Blank Template',
+    btnDemo: '🏪 Load Grocer Demo',
+    tabs: [
+      '00 Dashboard',
+      'Step 1 Baseline & Gates',
+      'Step 2 Channel Budget',
+      'Step 3 Calendar & Video Ops',
+      'Step 4 KPI Result & Judge',
+      'Step 5 OP-01 & Handover'
+    ],
+    healthTitle: 'Overall Marketing & Store Health Score (Auto-Judged)',
+    healthSub: 'Weighted: 40% Breakeven Attainment + 30% AOV Target + 20% Basket UPT + 10% Local Reviews',
+    kpiPlan: 'Annual Planned Budget',
+    kpiAct: 'YTD Actual Spend',
+    kpiPos: 'YTD Store POS Revenue',
+    kpiRoas: 'Blended Channel ROAS',
+    kpiAov: 'Actual Avg Order (AOV)',
+    kpiGate: 'Pre-flight Gate Ready',
+    chartBudTitle: '12-Month Planned Budget vs. Actual Spend',
+    chartChTitle: '6-Channel Annual Planned Budget Mix',
+    chartPosTitle: 'Monthly POS Revenue vs. Breakeven Redline',
+    dashTblTitle: '12-Month Integrated Master View (Budget × POS × Channel Revenue × Health Grade)',
+    s1TitleA: '1A. Brand Profile & Unit Economics Inputs (Yellow cells editable — redlines auto-update)',
+    s1TitleB: '1B. Auto-Locked Financial Guardrails & KPI Redlines',
+    s1TitleC: '1C. SM-04 Channel Selection & "Not-Doing" Negative List (Fix Fundamentals First)',
+    s1TitleD: '1D. Pre-flight Readiness Gate (Rule: Missing Client Inputs = Clock Does Not Start)',
+    s1TitleE: '1E. Cross-Category Meal Bundle Matrix (Enforcing ≥26% Net Margin)',
+    brandName: 'Client / Brand Name',
+    address: 'Store Address / Scope',
+    contract: 'Contract Code & Term',
+    fixedCost: 'Monthly Fixed OpEx',
+    gmPct: 'Weighted Gross Margin (%)',
+    varPct: 'Payment & Shrinkage (%)',
+    baseAov: 'Baseline AOV',
+    targetAov: 'Target AOV',
+    baseUpt: 'Baseline UPT',
+    targetUpt: 'Target UPT',
+    maxCpa: 'Max Target CPA',
+    targetRev: 'Target Monthly Revenue',
+    gNetMargin: 'Net Contribution Margin (GM - Var)',
+    gBreakeven: 'Monthly Breakeven Revenue',
+    gOrders: 'Daily Breakeven Orders (@ Target AOV)',
+    gGmRoas: 'Gross Margin Breakeven ROAS',
+    gSafeRoas: 'Safe Net ROAS Redline (🔴 Kill Floor)',
+    gScaleRoas: 'Scale-Up ROAS Target (🟢 Scale Trigger)',
+    gAovLift: 'Target AOV Uplift %',
+    gBudRatio: 'Annual Mktg Budget % of Target Rev',
+    s2Title: 'Step 2 | Omnichannel Budget Center (12 Months × 6 Channels: Planned vs Actual)',
+    s2Quick: '⚡ Top-Down Quick Allocator (Set Annual Total & Auto-Distribute by Channel)',
+    s2Apply: 'Apply to 12M Plan',
+    s2Planned: 'Planned Budget',
+    s2Actual: 'Actual Spend',
+    s2Export: '⬇️ Export Budget CSV',
+    s2Cap: 'Mo Cap',
+    s2Total: 'Total',
+    s2Rem: 'Variance',
+    s2Retainer: 'Agency Retainer / Tools (ASC 606)',
+    s2TotalCash: 'Total Cash Out',
+    s2Over: '🔴 Over Cap',
+    s2Exact: '🟢 On Target',
+    s2Under: '🔵 Under Cap',
+    s3CalTitle: '3A. 12-Month Omnichannel Marketing Calendar & Grid View',
+    s3PostTitle: '3B. Social & Short-Video Execution Schedule (48h SLA + 5s Hold / Save Auto-Diagnosis)',
+    s3AddPost: '+ Add Post / Reel',
+    s3Export: '⬇️ Export Content CSV',
+    s3ViewTbl: '📋 12M Master Table',
+    s3ViewGrid: '📅 Calendar Grid',
+    vBad: '🔴 Fix First 2s Hook',
+    vHot: '🟢 Viral / Boost It',
+    vMid: '🟡 Steady Perform',
+    s4PosTitle: '4A. Store POS / Business Actuals & 0–100 Health Scorecard (Edit Yellow Cells)',
+    s4ChTitle: '4B. Channel-by-Channel KPI Log & Auto Prescription (CPM / CTR / ER% / CPA / ROAS)',
+    s4AddRow: '+ Add Channel Month Row',
+    s4Export: '⬇️ Export KPI CSV',
+    grWait: '⚪ Pending',
+    grA: '🟢 Grade A: Scale Up',
+    grB: '🔵 Grade B: On Track',
+    grC: '🟡 Grade C: Optimize',
+    grD: '🔴 Grade D: Fix Now',
+    cOff: '⚪ Paused/Not-Do',
+    cOrg1: '🟢 Strong Organic',
+    cOrg2: '🟡 Organic Seeding',
+    cScale: '🟢 Scale (+20-30%)',
+    cWatch: '🟡 Watch / Tune',
+    cKill: '🔴 Below Redline',
+    pOff: 'Paused per SM-04 Not-Doing list',
+    pOrg: 'Strong free organic reach; keep cadence & review flow',
+    pScale: 'ROAS exceeds Scale trigger; raise budget 20–30% per SM-03',
+    pKill: 'Below Safe ROAS redline: fix first-2s hook, geo-radius or offer',
+    pMid: 'On breakeven: improve bundle offer & high-save tutorials',
+    orgPure: 'Organic',
+    s5OpTitle: '5A. OP-01 Monthly 3-Question Retrospective Log (30-Min Monthly Review)',
+    s5HoTitle: '5B. 100% Client-Owned Asset Handover Checklist',
+    s5ExportAll: '⬇️ Export OP-01 CSV',
+    s5JsonOut: '💾 Export JSON Backup',
+    s5JsonIn: '📂 Import JSON',
+    q1: '1. What Worked (Scale)',
+    q2: '2. What Failed (Kill)',
+    q3: '3. Next Month Single Focus',
+    channels: {
+      meta: 'Meta (FB/IG)',
+      ggl: 'Google Ads / GBP',
+      li: 'LinkedIn (B2B)',
+      xhs: 'Xiaohongshu (RED)',
+      yt: 'YT Shorts / TikTok',
+      off: 'Offline Store & Promo',
+      seo: 'Organic SEO / GEO'
+    },
+    colMonth: 'Month', colPhase: 'Focus', colRev: 'Revenue', colOrders: 'Orders', colUnits: 'Units',
+    colAov: 'AOV', colUpt: 'UPT', colRep: '30d Rep%', colGbpr: 'New Revs', colGbpd: 'Directions',
+    colWa: 'WA Leads', colMkt: 'Mktg Spend', colBe: 'BE %', colNp: 'Est. Profit', colScore: 'Score', colVerdict: 'Verdict',
+    colCh: 'Channel', colSpend: 'Spend', colImp: 'Impr/Views', colClk: 'Clicks', colEng: 'Eng.', colConv: 'Leads/Ord',
+    colAttr: 'Attr. Rev', colRx: 'Auto Prescription',
+    toastSaved: 'Auto-saved to browser',
+    toastBlank: 'Switched to Blank Universal Template',
+    toastDemo: 'Loaded Elite Collection Grocer Demo Data'
+  }
+};
+
+const FX = {
+  HKD: { sym: 'HK$', rate: 1 },
+  CNY: { sym: '¥',   rate: 0.8514 },
+  USD: { sym: '$',   rate: 1 / 7.8352 },
+  SGD: { sym: 'S$',  rate: 1.2958 / 7.8352 },
+  MYR: { sym: 'RM',  rate: 4.1880 / 7.8352 },
+  THB: { sym: '฿',   rate: 33.9800 / 7.8352 }
+};
+
+// ======================== 2. DEFAULT DEMO STATE (ELITE COLLECTION) ========================
+function getDemoState() {
+  return {
+    isBlank: false,
+    profile: {
+      brand: '臻品薈有限公司 (Elite Collection)',
+      address: '九龍大角咀福全街 6 號地舖 A｜牌照 4662802118',
+      contract: 'XHQ-202611-02 (90D HK$80K + Keep Going)',
+      fixedCost: 105000, gmPct: 34.67, varPct: 3.25,
+      baseAov: 145, targetAov: 210, baseUpt: 1.8, targetUpt: 2.8,
+      maxCpa: 45, targetRev: 335000
+    },
+    channelModes: [
+      { key: 'ggl',  m90: 'DO',    m12: 'DO',    note: { tc:'免費高意圖本地地圖首選；M4 解鎖 1.5km SEM', sc:'免费高意图本地地图首选；M4 解锁 1.5km SEM', en:'Top free local intent; unlock 1.5km SEM in M4' } },
+      { key: 'meta', m90: 'DO',    m12: 'DO',    note: { tc:'M1 預埋 Pixel；M2–M3 每週 3 篇 Reels 有機跑通 AOV', sc:'M1 预埋 Pixel；M2–M3 每周 3 篇 Reels 有机跑通 AOV', en:'Install Pixel M1; organic 3x/wk Reels before ads' } },
+      { key: 'yt',   m90: 'DO',    m12: 'LATER', note: { tc:'YT Shorts 零額外成本複用 IG Reels 食譜短片', sc:'YT Shorts 零额外成本复用 IG Reels 食谱短片', en:'Zero-cost YT Shorts repurposing of IG Reels' } },
+      { key: 'xhs',  m90: 'LATER', m12: 'DO',    note: { tc:'M4 啟動大角咀中產生活 KOC 打卡種草', sc:'M4 启动大角咀中产生活 KOC 打卡种草', en:'Activate neighborhood KOC seeding from M4' } },
+      { key: 'off',  m90: 'DO',    m12: 'DO',    note: { tc:'M2 吸新客見面禮 ＋ M3 滿 $220 加購與回購券', sc:'M2 吸新客见面礼 ＋ M3 满 $220 加购与回购券', en:'M2 Welcome Promo + M3 $220 Add-on & Voucher' } },
+      { key: 'li',   m90: 'NOTDO', m12: 'LATER', note: { tc:'B2C 街坊選物店日常暫不做，僅中秋/CNY 接企業禮盒', sc:'B2C 街坊选物店日常暂不做，仅中秋/CNY 接企业礼盒', en:'Not-Do for daily B2C; festive B2B hampers only' } }
+    ],
+    gates: [
+      { id:'GATE-01', code:'MR-01', done:true,  name:{ tc:'近 2 個月 POS 紀錄與成本盤點', sc:'近 2 个月 POS 记录与成本盘点', en:'2-Month POS & COGS Audit' }, owner:'Store' },
+      { id:'GATE-02', code:'132X',  done:false, name:{ tc:'核實牌照 4662802118 與位置 B 4962814002 歸屬', sc:'核实牌照 4662802118 与位置 B 4962814002 归属', en:'Verify FEHD Licences 4662802118 & 4962814002' }, owner:'Client' },
+      { id:'GATE-03', code:'SM-09', done:true,  name:{ tc:'數據基建（GA4 / GSC / Meta Pixel）安裝驗證', sc:'数据基建（GA4 / GSC / Meta Pixel）安装验证', en:'Analytics Setup (GA4 / GSC / Pixel) Verified' }, owner:'XH+Web' },
+      { id:'GATE-04', code:'SM-10', done:true,  name:{ tc:'Google 商家檔案 GBP 認證與社媒權限交接', sc:'Google 商家档案 GBP 认证与社媒权限交接', en:'GBP Verification & Social Admin Access' }, owner:'Joint' },
+      { id:'GATE-05', code:'BS-01', done:false, name:{ tc:'現有設計師 VI 規範、主圖與海報排期對接', sc:'现有设计师 VI 规范、主图与海报排期对接', en:'Existing Designer VI & Packshot Handover' }, owner:'Designer' },
+      { id:'GATE-06', code:'SM-01', done:true,  name:{ tc:'門店實拍窗口與 48 小時稿件審批 SLA 鎖定', sc:'门店实拍窗口与 48 小时稿件审批 SLA 锁定', en:'Store Filming Lead & 48h Approval SLA' }, owner:'Store' }
+    ],
+    bundles: [
+      { code:'B1', name:{ tc:'平日 15 分鐘二人快煮餐', sc:'平日 15 分钟二人快煮餐', en:'Weekday 15-Min Meal Duo' }, orig:139, price:128, cost:93.9 },
+      { code:'B2', name:{ tc:'老火靚湯・無硫海味配肉組', sc:'老火靓汤・无硫海味配肉组', en:'Double-Boiled Soup Combo' }, orig:199, price:185, cost:121.6 },
+      { code:'B3', name:{ tc:'周末在家升級・牛扒海陸餐', sc:'周末在家升级・牛扒海陆餐', en:'Weekend Steak & Scallop' }, orig:280, price:258, cost:184.7 },
+      { code:'B4', name:{ tc:'居家圍爐・日美雙豚肥牛鍋', sc:'居家围炉・日美双豚肥牛锅', en:'Winter Hotpot Duo' }, orig:219, price:205, cost:151.7 },
+      { code:'B5', name:{ tc:'健身高蛋白・一週備餐包', sc:'健身高蛋白・一周备餐包', en:'High-Protein Weekly Prep' }, orig:159, price:148, cost:107.3 }
+    ],
+    months: [
+      { id:'M1', ym:'2026-12', phase:{ tc:'M1基建｜冬至圍爐', sc:'M1基建｜冬至围炉', en:'M1 Setup | Winter Solstice' }, cap:3000,  retainer:40000, p:{ meta:0,    ggl:0,    li:0,    xhs:0,    yt:0,    off:3000 }, a:{ meta:0,    ggl:0,    li:0,    xhs:0,    yt:0,    off:2800 }, pos:{ rev:268000, ord:1595, units:3430, rep:22, gbpr:11, gbpd:185, wa:62 },  op:{ q1:'冬至 B4 圍爐鍋陳列＋GBP 首月上線帶動 185 導航，AOV 由 $145 升至 $168。', q2:'純單品靜態圖互動偏低；位置 B 牌照待確認故暫緩現場醃製。', q3:'啟動第 1 輪「吸新客建優勢」＋每週 3 篇無激素雞翼/100g花膠短片。' } },
+      { id:'M2', ym:'2027-01', phase:{ tc:'M2啟動｜1輪吸新客+年貨', sc:'M2启动｜1轮吸新客+年货', en:'M2 Launch | R1 + CNY Pre' }, cap:8000,  retainer:0,     p:{ meta:1500, ggl:0,    li:0,    xhs:0,    yt:0,    off:6500 }, a:{ meta:1200, ggl:0,    li:0,    xhs:0,    yt:0,    off:6200 }, pos:{ rev:356000, ord:1745, units:4620, rep:31, gbpr:18, gbpd:340, wa:148 }, op:{ q1:'100g 花膠與 B4 Reels 5 秒完播 >60%，AOV 跳升至 $204，首破 $334K 平衡線！', q2:'無腳本開箱花絮 5 秒完播僅 36%，已即時停拍。', q3:'執行第 2 輪「滿 $220 加購＋$20 回購券」，衝刺 AOV $210+。' } },
+      { id:'M3', ym:'2027-02', phase:{ tc:'M3提單｜CNY+2輪復購', sc:'M3提单｜CNY+2轮复购', en:'M3 Upsell | CNY + R2' }, cap:8000,  retainer:40000, p:{ meta:1500, ggl:0,    li:0,    xhs:0,    yt:0,    off:6500 }, a:{ meta:0,    ggl:0,    li:0,    xhs:0,    yt:0,    off:0 },    pos:{ rev:0, ord:0, units:0, rep:0, gbpr:0, gbpd:0, wa:0 }, op:{ q1:'', q2:'', q3:'' } },
+      { id:'M4', ym:'2027-03', phase:{ tc:'M4擴量｜復活節+1.5km首投', sc:'M4扩量｜复活节+1.5km首投', en:'M4 Scale | Easter + 1.5km' }, cap:13000, retainer:12000, p:{ meta:4500, ggl:2500, li:0,    xhs:2000, yt:500,  off:3500 }, a:{ meta:0,    ggl:0,    li:0,    xhs:0,    yt:0,    off:0 },    pos:{ rev:0, ord:0, units:0, rep:0, gbpr:0, gbpd:0, wa:0 }, op:{ q1:'', q2:'', q3:'' } },
+      { id:'M5', ym:'2027-04', phase:{ tc:'M5擴量｜清明+乾淨標籤月', sc:'M5扩量｜清明+干净标签月', en:'M5 Scale | Clean Label' }, cap:13000, retainer:12000, p:{ meta:4500, ggl:2500, li:0,    xhs:2500, yt:500,  off:3000 }, a:{ meta:0,    ggl:0,    li:0,    xhs:0,    yt:0,    off:0 },    pos:{ rev:0, ord:0, units:0, rep:0, gbpr:0, gbpd:0, wa:0 }, op:{ q1:'', q2:'', q3:'' } },
+      { id:'M6', ym:'2027-05', phase:{ tc:'M6擴量｜母親節無硫海味', sc:'M6扩量｜母亲节无硫海味', en:'M6 Scale | Mother’s Day' }, cap:18000, retainer:15000, p:{ meta:6000, ggl:3000, li:0,    xhs:3500, yt:1000, off:4500 }, a:{ meta:0,    ggl:0,    li:0,    xhs:0,    yt:0,    off:0 },    pos:{ rev:0, ord:0, units:0, rep:0, gbpr:0, gbpd:0, wa:0 }, op:{ q1:'', q2:'', q3:'' } },
+      { id:'M7', ym:'2027-06', phase:{ tc:'M7擴量｜端午+618父親節', sc:'M7扩量｜端午+618父亲节', en:'M7 Scale | 6.18 & Father’s' }, cap:16500, retainer:12000, p:{ meta:5500, ggl:3000, li:0,    xhs:3000, yt:1000, off:4000 }, a:{ meta:0,    ggl:0,    li:0,    xhs:0,    yt:0,    off:0 },    pos:{ rev:0, ord:0, units:0, rep:0, gbpr:0, gbpd:0, wa:0 }, op:{ q1:'', q2:'', q3:'' } },
+      { id:'M8', ym:'2027-07', phase:{ tc:'M8擴量｜7.1+暑假親子快煮', sc:'M8扩量｜7.1+暑假亲子快煮', en:'M8 Scale | Summer Kids' }, cap:14500, retainer:12000, p:{ meta:5000, ggl:2500, li:0,    xhs:2500, yt:1000, off:3500 }, a:{ meta:0,    ggl:0,    li:0,    xhs:0,    yt:0,    off:0 },    pos:{ rev:0, ord:0, units:0, rep:0, gbpr:0, gbpd:0, wa:0 }, op:{ q1:'', q2:'', q3:'' } },
+      { id:'M9', ym:'2027-08', phase:{ tc:'M9擴量｜開學+中秋早鳥', sc:'M9扩量｜开学+中秋早鸟', en:'M9 Scale | BTS + Mooncake' }, cap:21500, retainer:15000, p:{ meta:6500, ggl:3500, li:1500, xhs:4000, yt:1000, off:5000 }, a:{ meta:0,    ggl:0,    li:0,    xhs:0,    yt:0,    off:0 },    pos:{ rev:0, ord:0, units:0, rep:0, gbpr:0, gbpd:0, wa:0 }, op:{ q1:'', q2:'', q3:'' } },
+      { id:'M10',ym:'2027-09', phase:{ tc:'M10高峰｜中秋送禮做節', sc:'M10高峰｜中秋送礼做节', en:'M10 Peak | Mid-Autumn' }, cap:26000, retainer:15000, p:{ meta:8000, ggl:4000, li:1500, xhs:5000, yt:1500, off:6000 }, a:{ meta:0,    ggl:0,    li:0,    xhs:0,    yt:0,    off:0 },    pos:{ rev:0, ord:0, units:0, rep:0, gbpr:0, gbpd:0, wa:0 }, op:{ q1:'', q2:'', q3:'' } },
+      { id:'M11',ym:'2027-10', phase:{ tc:'M11擴量｜國慶重陽老火湯', sc:'M11扩量｜国庆重阳老火汤', en:'M11 Scale | Autumn Soup' }, cap:15500, retainer:12000, p:{ meta:5000, ggl:3000, li:0,    xhs:3000, yt:1000, off:3500 }, a:{ meta:0,    ggl:0,    li:0,    xhs:0,    yt:0,    off:0 },    pos:{ rev:0, ord:0, units:0, rep:0, gbpr:0, gbpd:0, wa:0 }, op:{ q1:'', q2:'', q3:'' } },
+      { id:'M12',ym:'2027-11', phase:{ tc:'M12高峰｜雙11+開業一週年', sc:'M12高峰｜双11+开业一周年', en:'M12 Peak | 11.11 + 1st Anniv' }, cap:28000, retainer:15000, p:{ meta:8500, ggl:4500, li:1000, xhs:5000, yt:1500, off:7500 }, a:{ meta:0,    ggl:0,    li:0,    xhs:0,    yt:0,    off:0 },    pos:{ rev:0, ord:0, units:0, rep:0, gbpr:0, gbpd:0, wa:0 }, op:{ q1:'', q2:'', q3:'' } }
+    ],
+    posts: [
+      { id:'SM-01', mo:'M2', date:'2027-01-04', plat:'FB/IG Reels/YT', pillar:'選品優勢', sku:'M-02 無激素雞中翼', hook:'大角咀街坊實測：點解 $42 無激素雞翼平過超市四成？', sla:'Live', views:12400, r5:62, rf:28, likes:340, saves:290, cs:95, flw:68 },
+      { id:'SM-02', mo:'M2', date:'2027-01-06', plat:'FB/IG/YT Shorts', pillar:'快手食譜', sku:'B1 二人快煮餐', hook:'放工 15 分鐘開飯！利奧坊二人快煮餐 $128', sla:'Live', views:18600, r5:58, rf:25, likes:510, saves:620, cs:140, flw:112 },
+      { id:'SM-03', mo:'M2', date:'2027-01-08', plat:'FB/IG', pillar:'門店活動', sku:'R1 見面禮', hook:'【福全街見面禮】首次進店買滿 $150 送無硫湯包！', sla:'Live', views:8200,  r5:0,  rf:0,  likes:195, saves:160, cs:88,  flw:35 },
+      { id:'SM-04', mo:'M2', date:'2027-01-11', plat:'FB/IG Reels/YT', pillar:'選品優勢', sku:'D-06 100g花膠筒', hook:'唔使買成千蚊！新手 $218 試煮 100g 無硫花膠筒', sla:'Live', views:15800, r5:65, rf:31, likes:480, saves:740, cs:125, flw:96 },
+      { id:'SM-05', mo:'M2', date:'2027-01-13', plat:'FB/IG', pillar:'街坊口碑', sku:'門店開箱', hook:'星期三補貨直擊！北海道帶子＋鎌田醬油返貨', sla:'Live', views:6400,  r5:36, rf:14, likes:115, saves:62,  cs:28,  flw:12 },
+      { id:'SM-06', mo:'M2', date:'2027-01-15', plat:'FB/IG Reels/YT', pillar:'門店活動', sku:'B4 圍爐二人鍋', hook:'轉涼打邊爐唔想排隊？$205 買齊豚肉肥牛蝦滑湯底', sla:'Live', views:21500, r5:61, rf:27, likes:620, saves:580, cs:210, flw:134 },
+      { id:'SM-07', mo:'M2', date:'2027-01-18', plat:'FB/IG Reels/YT', pillar:'選品優勢', sku:'D-04 北海道元貝', hook:'辦年貨 3 秒分辨真假北海道元貝教精你', sla:'Sched', views:0, r5:0, rf:0, likes:0, saves:0, cs:0, flw:0 },
+      { id:'SM-08', mo:'M2', date:'2027-01-20', plat:'FB/IG/YT Shorts', pillar:'快手食譜', sku:'B2 老火靚湯組', hook:'1 包無硫料＋保濕豬展煲出酒樓級響螺花膠湯', sla:'48h Review', views:0, r5:0, rf:0, likes:0, saves:0, cs:0, flw:0 },
+      { id:'SM-09', mo:'M3', date:'2027-02-08', plat:'FB/IG Reels/YT', pillar:'門店活動', sku:'R2 滿$220加購', hook:'【第2輪提單】滿 $220 加 $19 換日本名店火鍋湯底', sla:'Plan', views:0, r5:0, rf:0, likes:0, saves:0, cs:0, flw:0 },
+      { id:'SM-10', mo:'M3', date:'2027-02-10', plat:'FB/IG Reels/YT', pillar:'快手食譜', sku:'B3 情人節海陸餐', hook:'情人節唔使出街食貴餐！$258 在家煎牛扒帶子', sla:'Plan', views:0, r5:0, rf:0, likes:0, saves:0, cs:0, flw:0 }
+    ],
+    channelKpis: [
+      { mo:'M1', ch:'ggl',  spend:0,    imp:14200, clk:680,  eng:11,   conv:185, rev:31000 },
+      { mo:'M1', ch:'meta', spend:0,    imp:9800,  clk:310,  eng:420,  conv:28,  rev:4800 },
+      { mo:'M1', ch:'off',  spend:2800, imp:3500,  clk:210,  eng:85,   conv:96,  rev:19800 },
+      { mo:'M1', ch:'seo',  spend:0,    imp:2100,  clk:165,  eng:0,    conv:14,  rev:2600 },
+      { mo:'M2', ch:'meta', spend:1200, imp:58400, clk:1890, eng:2650, conv:84,  rev:17600 },
+      { mo:'M2', ch:'yt',   spend:0,    imp:24500, clk:420,  eng:980,  conv:19,  rev:3900 },
+      { mo:'M2', ch:'ggl',  spend:0,    imp:26800, clk:1290, eng:18,   conv:340, rev:69000 },
+      { mo:'M2', ch:'off',  spend:6200, imp:5200,  clk:480,  eng:190,  conv:165, rev:33800 },
+      { mo:'M2', ch:'xhs',  spend:0,    imp:3100,  clk:145,  eng:92,   conv:6,   rev:1150 },
+      { mo:'M2', ch:'li',   spend:0,    imp:0,     clk:0,    eng:0,    conv:0,   rev:0 }
+    ],
+    handover: [
+      { code:'MR-01', done:true,  name:{ tc:'POS 數據與大角咀商圈競品診斷報告', sc:'POS 数据与大角咀商圈竞品诊断报告', en:'POS & Catchment Diagnostic Report' }, acct:'Shared Cloud 04-Deliverables', dt:'2026-12-18' },
+      { code:'BS-01', done:true,  name:{ tc:'品牌定位與四層商品提單價格階梯', sc:'品牌定位与四层商品提单价格阶梯', en:'Positioning & 4-Tier Pricing Ladder' }, acct:'Shared Cloud 04-Deliverables', dt:'2026-12-28' },
+      { code:'MC-01', done:true,  name:{ tc:'官網 SEO、GA4、GSC 與 Meta Pixel 預埋', sc:'官网 SEO、GA4、GSC 与 Meta Pixel 预埋', en:'Website SEO, GA4, GSC & Meta Pixel' }, acct:'Client Google & Meta BM', dt:'2026-12-28' },
+      { code:'MC-02', done:false, name:{ tc:'Google 商家檔案 (GBP) 優化與 90 天追蹤', sc:'Google 商家档案 (GBP) 优化与 90 天追踪', en:'GBP Optimization & 90-Day Tracking' }, acct:'Client Google Account (GBP)', dt:'2027-02-27' },
+      { code:'MC-03', done:false, name:{ tc:'2 輪門店提單與留客主題活動策劃', sc:'2 轮门店提单与留客主题活动策划', en:'2-Round In-Store Upsell Campaigns' }, acct:'Shared Cloud + Store Ops', dt:'2027-02-20' },
+      { code:'SM-01', done:false, name:{ tc:'三平台社媒營運 (FB/IG Reels/YT Shorts)', sc:'三平台社媒运营 (FB/IG Reels/YT Shorts)', en:'3-Platform Social Ops (24-26 Posts)' }, acct:'Client FB/IG/YouTube Accts', dt:'2027-02-27' },
+      { code:'OP-01', done:false, name:{ tc:'第 90 天數據對數與帳戶降權交接', sc:'第 90 天数据对数与账户降权交接', en:'Day-90 Review & Admin Handover' }, acct:'Shared Cloud 06-Handover', dt:'2027-02-27' }
+    ]
+  };
+}
+
+function getBlankState() {
+  const s = getDemoState();
+  s.isBlank = true;
+  s.profile = {
+    brand: '[請輸入客戶品牌名稱 / Client Brand]',
+    address: '[目標市場與門店或網店範圍]',
+    contract: 'XH-2027-NEW',
+    fixedCost: 100000, gmPct: 40.0, varPct: 3.0,
+    baseAov: 150, targetAov: 200, baseUpt: 1.5, targetUpt: 2.5,
+    maxCpa: 50, targetRev: 300000
+  };
+  s.gates.forEach(g => g.done = false);
+  s.months.forEach((m, i) => {
+    m.phase = { tc:`M${i+1} 營運主題`, sc:`M${i+1} 运营主题`, en:`M${i+1} Campaign Focus` };
+    m.cap = 15000; m.retainer = 0;
+    m.p = { meta:4000, ggl:3000, li:0, xhs:2000, yt:2000, off:4000 };
+    m.a = { meta:0, ggl:0, li:0, xhs:0, yt:0, off:0 };
+    m.pos = { rev:0, ord:0, units:0, rep:0, gbpr:0, gbpd:0, wa:0 };
+    m.op = { q1:'', q2:'', q3:'' };
+  });
+  s.posts = [
+    { id:'POST-01', mo:'M1', date:'2027-01-05', plat:'IG/FB Reels', pillar:'產品種草', sku:'[Hero SKU 1]', hook:'[請填寫前 3 秒吸睛 Hook]', sla:'Plan', views:0, r5:0, rf:0, likes:0, saves:0, cs:0, flw:0 }
+  ];
+  s.channelKpis = [
+    { mo:'M1', ch:'meta', spend:0, imp:0, clk:0, eng:0, conv:0, rev:0 },
+    { mo:'M1', ch:'ggl',  spend:0, imp:0, clk:0, eng:0, conv:0, rev:0 },
+    { mo:'M1', ch:'off',  spend:0, imp:0, clk:0, eng:0, conv:0, rev:0 }
+  ];
+  s.handover.forEach(h => h.done = false);
+  return s;
+}
+
+// ======================== 3. APP RUNTIME STATE ========================
+const STORAGE_KEY = 'xh_5step_trilingual_v1';
+let lang = 'tc';
+let currency = 'HKD';
+let activeTab = 0;
+let budgetMode = 'planned'; // 'planned' or 'actual'
+let calViewMode = 'table';  // 'table' or 'grid'
+let calGridMonth = '2027-01';
+let state = loadState();
+
+function loadState() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (raw) return JSON.parse(raw);
+  } catch (e) {}
+  return getDemoState();
+}
+function saveState() {
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+}
+function toast(msg) {
+  const el = document.getElementById('toast');
+  el.textContent = msg; el.classList.add('show');
+  setTimeout(() => el.classList.remove('show'), 2400);
+}
+function t(k) { return I18N[lang][k] || k; }
+function loc(obj) { return typeof obj === 'string' ? obj : (obj[lang] || obj.tc || ''); }
+function fmtMoney(hkd, decimals = 0) {
+  const fx = FX[currency];
+  const v = (Number(hkd) || 0) * fx.rate;
+  const sign = v < 0 ? '-' : '';
+  return sign + fx.sym + Math.abs(v).toLocaleString('en-US', { minimumFractionDigits: decimals, maximumFractionDigits: decimals });
+}
+function esc(s) { return String(s ?? '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+
+// ======================== 4. CORE CALCULATIONS ========================
+function calcMetrics() {
+  const p = state.profile;
+  const netMargin = Math.max(0.01, (p.gmPct - p.varPct) / 100);
+  const breakevenRev = p.fixedCost / netMargin;
+  const breakevenOrders = p.targetAov > 0 ? breakevenRev / 30 / p.targetAov : 0;
+  const gmRoas = p.gmPct > 0 ? 100 / p.gmPct : 0;
+  const safeRoas = 1 / netMargin;
+  const scaleRoas = safeRoas * 1.3;
+  const aovLift = p.baseAov > 0 ? ((p.targetAov - p.baseAov) / p.baseAov) * 100 : 0;
+
+  const chKeys = ['meta','ggl','li','xhs','yt','off'];
+  let totalPlanned = 0, totalActual = 0, totalRetainer = 0;
+  const chPlanned = { meta:0, ggl:0, li:0, xhs:0, yt:0, off:0 };
+  const chActual  = { meta:0, ggl:0, li:0, xhs:0, yt:0, off:0 };
+
+  let ytdPosRev = 0, ytdOrders = 0, ytdUnits = 0;
+  const scores = [];
+
+  const monthStats = state.months.map(m => {
+    let mp = 0, ma = 0;
+    chKeys.forEach(k => {
+      const pv = Number(m.p[k]) || 0;
+      const av = Number(m.a[k]) || 0;
+      mp += pv; ma += av;
+      chPlanned[k] += pv; chActual[k] += av;
+    });
+    totalPlanned += mp; totalActual += ma; totalRetainer += (Number(m.retainer) || 0);
+
+    const rev = Number(m.pos.rev) || 0;
+    const ord = Number(m.pos.ord) || 0;
+    const uni = Number(m.pos.units) || 0;
+    const gbpr = Number(m.pos.gbpr) || 0;
+    ytdPosRev += rev; ytdOrders += ord; ytdUnits += uni;
+
+    const aov = ord > 0 ? rev / ord : 0;
+    const upt = ord > 0 ? uni / ord : 0;
+    const bePct = breakevenRev > 0 && rev > 0 ? (rev / breakevenRev) * 100 : 0;
+    const netProfit = rev > 0 ? (rev * netMargin - p.fixedCost - ma) : null;
+
+    let score = null;
+    if (rev > 0) {
+      const s1 = Math.min(40, 40 * (rev / breakevenRev));
+      const s2 = Math.min(30, 30 * (aov / Math.max(1, p.targetAov)));
+      const s3 = Math.min(20, 20 * (upt / Math.max(0.1, p.targetUpt)));
+      const s4 = Math.min(10, 10 * (gbpr / 10));
+      score = Math.round(s1 + s2 + s3 + s4);
+      scores.push(score);
+    }
+    const attrRev = state.channelKpis.filter(x => x.mo === m.id).reduce((acc, x) => acc + (Number(x.rev)||0), 0);
+    return { id:m.id, ym:m.ym, mp, ma, rev, ord, uni, aov, upt, bePct, netProfit, score, attrRev };
+  });
+
+  const avgScore = scores.length ? Math.round(scores.reduce((a,b)=>a+b,0) / scores.length) : 0;
+  const ytdAov = ytdOrders > 0 ? ytdPosRev / ytdOrders : 0;
+  const ytdUpt = ytdOrders > 0 ? ytdUnits / ytdOrders : 0;
+
+  let ckSpend = 0, ckRev = 0, ckConv = 0;
+  state.channelKpis.forEach(r => {
+    ckSpend += Number(r.spend)||0; ckRev += Number(r.rev)||0; ckConv += Number(r.conv)||0;
+  });
+  const blendedRoas = ckSpend > 0 ? ckRev / ckSpend : 0;
+  const gatesDone = state.gates.filter(g => g.done).length;
+  const budRatio = p.targetRev > 0 ? (totalPlanned / (p.targetRev * 12)) * 100 : 0;
+
+  return {
+    netMargin, breakevenRev, breakevenOrders, gmRoas, safeRoas, scaleRoas, aovLift, budRatio,
+    totalPlanned, totalActual, totalRetainer, chPlanned, chActual, monthStats,
+    ytdPosRev, ytdOrders, ytdUnits, ytdAov, ytdUpt, avgScore, ckSpend, ckRev, ckConv, blendedRoas, gatesDone
+  };
+}
+
+function getGradeBadge(score) {
+  if (score === null || score === 0) return `<span class="tag tag-n">${t('grWait')}</span>`;
+  if (score >= 85) return `<span class="tag tag-g">${t('grA')}</span>`;
+  if (score >= 70) return `<span class="tag tag-b">${t('grB')}</span>`;
+  if (score >= 55) return `<span class="tag tag-y">${t('grC')}</span>`;
+  return `<span class="tag tag-r">${t('grD')}</span>`;
+}
+
+// ======================== 5. SVG CHARTS ========================
+function buildBudgetBarSVG(mStats) {
+  const W = 680, H = 225, padL = 56, padR = 16, padT = 20, padB = 34;
+  const maxVal = Math.max(10000, ...mStats.map(m => Math.max(m.mp, m.ma))) * 1.15;
+  const plotW = W - padL - padR, plotH = H - padT - padB;
+  const step = plotW / mStats.length;
+  let bars = '', grids = '';
+  for (let i = 0; i <= 4; i++) {
+    const y = padT + plotH - (plotH * i / 4);
+    const v = Math.round(maxVal * i / 4);
+    grids += `<line x1="${padL}" y1="${y}" x2="${W-padR}" y2="${y}" stroke="#E2E8F0" stroke-dasharray="3,3"/>`;
+    grids += `<text x="${padL-6}" y="${y+3}" text-anchor="end" font-size="9.5" fill="#64748B">${fmtMoney(v)}</text>`;
+  }
+  mStats.forEach((m, i) => {
+    const x0 = padL + i * step + step * 0.14;
+    const bw = step * 0.34;
+    const hp = (m.mp / maxVal) * plotH;
+    const ha = (m.ma / maxVal) * plotH;
+    bars += `<rect x="${x0}" y="${padT+plotH-hp}" width="${bw}" height="${hp}" rx="3" fill="#0F3A6B"><title>${m.ym} Planned: ${fmtMoney(m.mp)}</title></rect>`;
+    bars += `<rect x="${x0+bw+2}" y="${padT+plotH-ha}" width="${bw}" height="${ha}" rx="3" fill="#189CCC"><title>${m.ym} Actual: ${fmtMoney(m.ma)}</title></rect>`;
+    bars += `<text x="${x0+bw}" y="${H-12}" text-anchor="middle" font-size="9.5" fill="#334155" font-weight="600">${m.id}</text>`;
+  });
+  return `<svg viewBox="0 0 ${W} ${H}" class="chart-svg">${grids}${bars}
+    <rect x="${W-195}" y="4" width="10" height="10" rx="2" fill="#0F3A6B"/><text x="${W-180}" y="13" font-size="10" fill="#1E293B">${t('s2Planned')}</text>
+    <rect x="${W-95}" y="4" width="10" height="10" rx="2" fill="#189CCC"/><text x="${W-80}" y="13" font-size="10" fill="#1E293B">${t('s2Actual')}</text>
+  </svg>`;
+}
+
+function buildDonutSVG(chPlanned, totalPlanned) {
+  const cols = { meta:'#0F3A6B', ggl:'#189CCC', li:'#64748B', xhs:'#B85D3B', yt:'#7C3AED', off:'#1E4D3B' };
+  const keys = ['meta','ggl','li','xhs','yt','off'];
+  const cx = 105, cy = 105, r = 74, circ = 2 * Math.PI * r;
+  let offset = 0, segs = '', leg = '';
+  keys.forEach((k, idx) => {
+    const val = chPlanned[k] || 0;
+    const pct = totalPlanned > 0 ? val / totalPlanned : 0;
+    const len = pct * circ;
+    if (len > 0.5) {
+      segs += `<circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="${cols[k]}" stroke-width="26" stroke-dasharray="${len} ${circ-len}" stroke-dashoffset="${-offset}" transform="rotate(-90 ${cx} ${cy})"><title>${I18N[lang].channels[k]}: ${(pct*100).toFixed(1)}%</title></circle>`;
+      offset += len;
+    }
+    const ly = 26 + idx * 28;
+    leg += `<rect x="215" y="${ly}" width="11" height="11" rx="3" fill="${cols[k]}"/>`;
+    leg += `<text x="232" y="${ly+9}" font-size="10.5" fill="#1E293B" font-weight="600">${I18N[lang].channels[k]}</text>`;
+    leg += `<text x="415" y="${ly+9}" text-anchor="end" font-size="10.5" fill="#64748B" font-weight="700">${(pct*100).toFixed(1)}% (${fmtMoney(val)})</text>`;
+  });
+  return `<svg viewBox="0 0 430 212" class="chart-svg">
+    <circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="#E2E8F0" stroke-width="26"/>
+    ${segs}
+    <text x="${cx}" y="${cy-4}" text-anchor="middle" font-size="10" fill="#64748B">${t('s2Total')}</text>
+    <text x="${cx}" y="${cy+14}" text-anchor="middle" font-size="13" font-weight="800" fill="#0F3A6B">${fmtMoney(totalPlanned)}</text>
+    ${leg}
+  </svg>`;
+}
+
+function buildPosChartSVG(mStats, breakevenRev) {
+  const W = 680, H = 200, padL = 62, padR = 16, padT = 18, padB = 32;
+  const maxVal = Math.max(breakevenRev * 1.25, ...mStats.map(m => m.rev), 100000);
+  const plotW = W - padL - padR, plotH = H - padT - padB;
+  const step = plotW / mStats.length;
+  let bars = '', grids = '';
+  for (let i = 0; i <= 3; i++) {
+    const y = padT + plotH - (plotH * i / 3);
+    grids += `<line x1="${padL}" y1="${y}" x2="${W-padR}" y2="${y}" stroke="#E2E8F0" stroke-dasharray="3,3"/>`;
+    grids += `<text x="${padL-6}" y="${y+3}" text-anchor="end" font-size="9.5" fill="#64748B">${fmtMoney(maxVal*i/3)}</text>`;
+  }
+  mStats.forEach((m, i) => {
+    const x0 = padL + i * step + step * 0.2;
+    const bw = step * 0.6;
+    const hr = (m.rev / maxVal) * plotH;
+    const col = m.rev >= breakevenRev ? '#1E4D3B' : (m.rev > 0 ? '#B85D3B' : '#E2E8F0');
+    bars += `<rect x="${x0}" y="${padT+plotH-hr}" width="${bw}" height="${Math.max(2, hr)}" rx="4" fill="${col}"><title>${m.ym}: ${fmtMoney(m.rev)}</title></rect>`;
+    bars += `<text x="${x0+bw/2}" y="${H-10}" text-anchor="middle" font-size="9.5" fill="#334155" font-weight="600">${m.id}</text>`;
+  });
+  const beY = padT + plotH - (breakevenRev / maxVal) * plotH;
+  const beLine = `<line x1="${padL}" y1="${beY}" x2="${W-padR}" y2="${beY}" stroke="#DC2626" stroke-width="2" stroke-dasharray="6,4"/>
+    <text x="${W-padR}" y="${beY-5}" text-anchor="end" font-size="10" font-weight="700" fill="#DC2626">Breakeven: ${fmtMoney(breakevenRev)}</text>`;
+  return `<svg viewBox="0 0 ${W} ${H}" class="chart-svg">${grids}${bars}${beLine}</svg>`;
+}
+
+// ======================== 6. RENDERERS ========================
+function renderChrome() {
+  document.getElementById('hdr-title').textContent = t('hdrTitle');
+  document.getElementById('hdr-badge').textContent = t('hdrBadge');
+  document.getElementById('hdr-sub').textContent = t('hdrSub');
+  document.getElementById('btn-mode').textContent = t('btnBlank');
+  document.getElementById('btn-reset').textContent = t('btnDemo');
+  ['tc','sc','en'].forEach(l => document.getElementById('lang-'+l).classList.toggle('active', lang === l));
+  document.getElementById('nav-tabs').innerHTML = I18N[lang].tabs.map((lbl, idx) =>
+    `<button class="nav-tab ${activeTab===idx?'active':''}" onclick="switchTab(${idx})">${lbl}</button>`
+  ).join('');
+}
+
+function renderTab0(M) {
+  const execPct = M.totalPlanned > 0 ? ((M.totalActual / M.totalPlanned) * 100).toFixed(1) : '0.0';
+  document.getElementById('tab-0').innerHTML = `
+    <div class="health-banner">
+      <div style="display:flex;align-items:center;gap:16px;">
+        <div class="score-ring">
+          <span class="num">${M.avgScore || '--'}</span>
+          <span class="lbl">/ 100</span>
+        </div>
+        <div>
+          <div style="font-size:1.05rem;font-weight:800;">${esc(state.profile.brand)} — ${t('healthTitle')}</div>
+          <div style="font-size:0.8rem;opacity:0.88;margin-top:2px;">${t('healthSub')}</div>
+        </div>
+      </div>
+      <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+        ${getGradeBadge(M.avgScore)}
+        <button class="btn-top" onclick="switchTab(4)">${I18N[lang].tabs[4]} →</button>
+      </div>
+    </div>
+
+    <div class="grid-6" style="margin-bottom:18px;">
+      <div class="kpi-card">
+        <div class="kpi-label">${t('kpiPlan')}</div>
+        <div class="kpi-val">${fmtMoney(M.totalPlanned)}</div>
+        <div class="kpi-sub">${M.budRatio.toFixed(1)}% of Target Annual Rev</div>
+      </div>
+      <div class="kpi-card cyan">
+        <div class="kpi-label">${t('kpiAct')}</div>
+        <div class="kpi-val">${fmtMoney(M.totalActual)}</div>
+        <div class="kpi-sub">Exec: ${execPct}%</div>
+      </div>
+      <div class="kpi-card sage">
+        <div class="kpi-label">${t('kpiPos')}</div>
+        <div class="kpi-val">${fmtMoney(M.ytdPosRev)}</div>
+        <div class="kpi-sub">${M.ytdOrders.toLocaleString()} orders</div>
+      </div>
+      <div class="kpi-card sage">
+        <div class="kpi-label">${t('kpiRoas')}</div>
+        <div class="kpi-val">${M.blendedRoas ? M.blendedRoas.toFixed(2)+'x' : '--'}</div>
+        <div class="kpi-sub">Safe Floor: ${M.safeRoas.toFixed(2)}x</div>
+      </div>
+      <div class="kpi-card terra">
+        <div class="kpi-label">${t('kpiAov')}</div>
+        <div class="kpi-val">${M.ytdAov ? fmtMoney(M.ytdAov,1) : '--'}</div>
+        <div class="kpi-sub">Target: ${fmtMoney(state.profile.targetAov)} | UPT ${M.ytdUpt.toFixed(2)}</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">${t('kpiGate')}</div>
+        <div class="kpi-val">${M.gatesDone} / ${state.gates.length}</div>
+        <div class="kpi-sub">${M.gatesDone===state.gates.length ? '🟢 Ready' : '🟡 Setup in progress'}</div>
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <div class="card">
+        <div class="card-header"><div class="card-title">📊 ${t('chartBudTitle')}</div></div>
+        <div class="chart-box">${buildBudgetBarSVG(M.monthStats)}</div>
+      </div>
+      <div class="card">
+        <div class="card-header"><div class="card-title">🍩 ${t('chartChTitle')}</div></div>
+        <div class="chart-box">${buildDonutSVG(M.chPlanned, M.totalPlanned)}</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header"><div class="card-title">📈 ${t('chartPosTitle')}</div></div>
+      <div class="chart-box">${buildPosChartSVG(M.monthStats, M.breakevenRev)}</div>
+    </div>
+
+    <div class="card">
+      <div class="card-header"><div class="card-title">🗂️ ${t('dashTblTitle')}</div></div>
+      <div class="table-wrap">
+        <table class="dt">
+          <thead><tr>
+            <th>${t('colMonth')}</th><th>${t('colPhase')}</th><th class="num-cell">${t('s2Planned')}</th>
+            <th class="num-cell">${t('s2Actual')}</th><th class="num-cell">${t('colRev')}</th>
+            <th class="num-cell">${t('colAov')}</th><th class="num-cell">${t('colUpt')}</th>
+            <th class="num-cell">${t('colAttr')}</th><th class="num-cell">${t('colBe')}</th>
+            <th class="ctr">${t('colScore')}</th><th class="ctr">${t('colVerdict')}</th>
+          </tr></thead>
+          <tbody>
+            ${M.monthStats.map((ms, i) => `
+              <tr>
+                <td><strong>${ms.id}</strong> <span style="color:var(--muted)">${ms.ym}</span></td>
+                <td>${esc(loc(state.months[i].phase))}</td>
+                <td class="num-cell">${fmtMoney(ms.mp)}</td>
+                <td class="num-cell">${fmtMoney(ms.ma)}</td>
+                <td class="num-cell"><strong>${ms.rev ? fmtMoney(ms.rev) : '-'}</strong></td>
+                <td class="num-cell">${ms.aov ? fmtMoney(ms.aov,1) : '-'}</td>
+                <td class="num-cell">${ms.upt ? ms.upt.toFixed(2) : '-'}</td>
+                <td class="num-cell">${ms.attrRev ? fmtMoney(ms.attrRev) : '-'}</td>
+                <td class="num-cell">${ms.bePct ? ms.bePct.toFixed(1)+'%' : '-'}</td>
+                <td class="ctr"><strong>${ms.score ?? '-'}</strong></td>
+                <td class="ctr">${getGradeBadge(ms.score)}</td>
+              </tr>
+            `).join('')}
+            <tr class="tot-row">
+              <td colspan="2">${t('s2Total')}</td>
+              <td class="num-cell">${fmtMoney(M.totalPlanned)}</td>
+              <td class="num-cell">${fmtMoney(M.totalActual)}</td>
+              <td class="num-cell">${fmtMoney(M.ytdPosRev)}</td>
+              <td class="num-cell">${M.ytdAov ? fmtMoney(M.ytdAov,1) : '-'}</td>
+              <td class="num-cell">${M.ytdUpt ? M.ytdUpt.toFixed(2) : '-'}</td>
+              <td class="num-cell">${fmtMoney(M.ckRev)}</td>
+              <td class="num-cell">-</td>
+              <td class="ctr">${M.avgScore || '-'}</td>
+              <td class="ctr">${getGradeBadge(M.avgScore)}</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  `;
+}
+
+function renderTab1(M) {
+  const p = state.profile;
+  document.getElementById('tab-1').innerHTML = `
+    <div class="grid-2">
+      <div class="card">
+        <div class="card-header"><div class="card-title">🏢 ${t('s1TitleA')}</div></div>
+        <div class="grid-2" style="gap:10px;">
+          <div class="field-box"><label class="field-lbl">${t('brandName')}</label><input class="cell-in" value="${esc(p.brand)}" onchange="updProf('brand',this.value)"></div>
+          <div class="field-box"><label class="field-lbl">${t('contract')}</label><input class="cell-in" value="${esc(p.contract)}" onchange="updProf('contract',this.value)"></div>
+          <div class="field-box" style="grid-column:span 2;"><label class="field-lbl">${t('address')}</label><input class="cell-in" value="${esc(p.address)}" onchange="updProf('address',this.value)"></div>
+          <div class="field-box"><label class="field-lbl">${t('fixedCost')} (HKD)</label><input type="number" class="cell-in num" value="${p.fixedCost}" onchange="updProf('fixedCost',+this.value)"></div>
+          <div class="field-box"><label class="field-lbl">${t('targetRev')} (HKD)</label><input type="number" class="cell-in num" value="${p.targetRev}" onchange="updProf('targetRev',+this.value)"></div>
+          <div class="field-box"><label class="field-lbl">${t('gmPct')}</label><input type="number" step="0.1" class="cell-in num" value="${p.gmPct}" onchange="updProf('gmPct',+this.value)"></div>
+          <div class="field-box"><label class="field-lbl">${t('varPct')}</label><input type="number" step="0.1" class="cell-in num" value="${p.varPct}" onchange="updProf('varPct',+this.value)"></div>
+          <div class="field-box"><label class="field-lbl">${t('baseAov')} (HKD)</label><input type="number" class="cell-in num" value="${p.baseAov}" onchange="updProf('baseAov',+this.value)"></div>
+          <div class="field-box"><label class="field-lbl">${t('targetAov')} (HKD)</label><input type="number" class="cell-in num" value="${p.targetAov}" onchange="updProf('targetAov',+this.value)"></div>
+          <div class="field-box"><label class="field-lbl">${t('baseUpt')}</label><input type="number" step="0.1" class="cell-in num" value="${p.baseUpt}" onchange="updProf('baseUpt',+this.value)"></div>
+          <div class="field-box"><label class="field-lbl">${t('targetUpt')}</label><input type="number" step="0.1" class="cell-in num" value="${p.targetUpt}" onchange="updProf('targetUpt',+this.value)"></div>
+          <div class="field-box" style="grid-column:span 2;"><label class="field-lbl">${t('maxCpa')} (HKD)</label><input type="number" class="cell-in num" value="${p.maxCpa}" onchange="updProf('maxCpa',+this.value)"></div>
+        </div>
+      </div>
+
+      <div class="card" style="border-top:4px solid var(--terra);">
+        <div class="card-header"><div class="card-title">🛡️ ${t('s1TitleB')}</div></div>
+        <div class="guard-row"><span>${t('gNetMargin')}</span><span class="guard-val">${(M.netMargin*100).toFixed(2)}%</span></div>
+        <div class="guard-row"><span>${t('gBreakeven')}</span><span class="guard-val">${fmtMoney(M.breakevenRev)}</span></div>
+        <div class="guard-row"><span>${t('gOrders')}</span><span class="guard-val">${M.breakevenOrders.toFixed(1)}</span></div>
+        <div class="guard-row"><span>${t('gGmRoas')}</span><span class="guard-val">${M.gmRoas.toFixed(2)}x</span></div>
+        <div class="guard-row"><span>${t('gSafeRoas')}</span><span class="guard-val red">${M.safeRoas.toFixed(2)}x</span></div>
+        <div class="guard-row"><span>${t('gScaleRoas')}</span><span class="guard-val">${M.scaleRoas.toFixed(2)}x</span></div>
+        <div class="guard-row"><span>${t('gAovLift')}</span><span class="guard-val">+${M.aovLift.toFixed(1)}%</span></div>
+        <div class="guard-row"><span>${t('gBudRatio')}</span><span class="guard-val">${M.budRatio.toFixed(1)}%</span></div>
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <div class="card">
+        <div class="card-header"><div class="card-title">🚫 ${t('s1TitleC')}</div></div>
+        <div class="table-wrap">
+          <table class="dt">
+            <thead><tr><th>${t('colCh')}</th><th class="ctr">90D</th><th class="ctr">M4–M12</th><th>Rationale</th></tr></thead>
+            <tbody>
+              ${state.channelModes.map((cm, idx) => `
+                <tr>
+                  <td><strong>${I18N[lang].channels[cm.key]}</strong></td>
+                  <td class="ctr">
+                    <select class="cell-in" style="width:92px;" onchange="state.channelModes[${idx}].m90=this.value;saveAndRender()">
+                      <option value="DO" ${cm.m90==='DO'?'selected':''}>🟢 DO</option>
+                      <option value="LATER" ${cm.m90==='LATER'?'selected':''}>🟡 LATER</option>
+                      <option value="NOTDO" ${cm.m90==='NOTDO'?'selected':''}>🔴 NOT-DO</option>
+                    </select>
+                  </td>
+                  <td class="ctr">
+                    <select class="cell-in" style="width:92px;" onchange="state.channelModes[${idx}].m12=this.value;saveAndRender()">
+                      <option value="DO" ${cm.m12==='DO'?'selected':''}>🟢 DO</option>
+                      <option value="LATER" ${cm.m12==='LATER'?'selected':''}>🟡 LATER</option>
+                      <option value="NOTDO" ${cm.m12==='NOTDO'?'selected':''}>🔴 NOT-DO</option>
+                    </select>
+                  </td>
+                  <td style="font-size:0.78rem;color:var(--muted);">${esc(loc(cm.note))}</td>
+                </tr>
+              `).join('')}
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">✅ ${t('s1TitleD')}</div>
+          <span class="tag ${M.gatesDone===state.gates.length?'tag-g':'tag-y'}">${M.gatesDone} / ${state.gates.length}</span>
+        </div>
+        ${state.gates.map((g, i) => `
+          <label style="display:flex;align-items:center;gap:10px;padding:8px 10px;border-bottom:1px solid #F1F5F9;cursor:pointer;font-size:0.82rem;">
+            <input type="checkbox" ${g.done?'checked':''} onchange="state.gates[${i}].done=this.checked;saveAndRender()" style="width:16px;height:16px;">
+            <span class="tag tag-n">${g.code}</span>
+            <span style="flex:1;${g.done?'text-decoration:line-through;color:var(--muted);':''}">${esc(loc(g.name))}</span>
+            <span class="tag tag-b">${g.owner}</span>
+          </label>
+        `).join('')}
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header"><div class="card-title">🍱 ${t('s1TitleE')}</div></div>
+      <div class="table-wrap">
+        <table class="dt">
+          <thead><tr><th>Code</th><th>Bundle Name</th><th class="num-cell">Orig (HKD)</th><th class="num-cell">Bundle (HKD)</th><th class="num-cell">Cost Cap</th><th class="num-cell">Net GM%</th></tr></thead>
+          <tbody>
+            ${state.bundles.map((b, i) => {
+              const gm = b.price > 0 ? ((b.price - b.cost)/b.price)*100 : 0;
+              return `<tr>
+                <td><strong>${b.code}</strong></td>
+                <td>${esc(loc(b.name))}</td>
+                <td class="num-cell"><input type="number" class="cell-in num" value="${b.orig}" onchange="state.bundles[${i}].orig=+this.value;saveAndRender()"></td>
+                <td class="num-cell"><input type="number" class="cell-in num" value="${b.price}" onchange="state.bundles[${i}].price=+this.value;saveAndRender()"></td>
+                <td class="num-cell"><input type="number" step="0.1" class="cell-in num" value="${b.cost}" onchange="state.bundles[${i}].cost=+this.value;saveAndRender()"></td>
+                <td class="num-cell"><span class="tag ${gm>=26?'tag-g':'tag-r'}">${gm.toFixed(1)}%</span></td>
+              </tr>`;
+            }).join('')}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  `;
+}
+
+function renderTab2(M) {
+  const chs = ['meta','ggl','li','xhs','yt','off'];
+  const isP = budgetMode === 'planned';
+  document.getElementById('tab-2').innerHTML = `
+    <div class="card">
+      <div class="card-header">
+        <div class="card-title">💰 ${t('s2Title')}</div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+          <div class="seg-group" style="background:#E2E8F0;border-color:#CBD5E1;">
+            <button style="color:${isP?'#FFF':'#1E293B'}" class="${isP?'active':''}" onclick="budgetMode='planned';renderAll()">${t('s2Planned')}</button>
+            <button style="color:${!isP?'#FFF':'#1E293B'}" class="${!isP?'active':''}" onclick="budgetMode='actual';renderAll()">${t('s2Actual')}</button>
+          </div>
+          <button class="btn btn-sage btn-sm" onclick="exportBudgetCSV()">${t('s2Export')}</button>
+        </div>
+      </div>
+
+      <div class="callout" style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;">
+        <strong>${t('s2Quick')}</strong>
+        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+          <input type="number" id="quick-annual" class="cell-in num" style="width:120px;background:#FFF;" value="${M.totalPlanned || 185000}" step="5000">
+          <button class="btn btn-navy btn-sm" onclick="applyQuickBudget()">${t('s2Apply')}</button>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table class="dt">
+          <thead><tr>
+            <th>${t('colMonth')}</th><th>${t('colPhase')}</th>
+            ${chs.map(c => `<th class="num-cell">${I18N[lang].channels[c]}</th>`).join('')}
+            <th class="num-cell">${t('s2Total')}</th>
+            <th class="num-cell">${isP ? t('s2Cap') : t('s2Planned')}</th>
+            <th class="num-cell">${t('s2Rem')}</th>
+            <th class="num-cell">${t('s2Retainer')}</th>
+            <th class="ctr">${t('s2TotalCash')}</th>
+          </tr></thead>
+          <tbody>
+            ${state.months.map((m, idx) => {
+              const ms = M.monthStats[idx];
+              const rowSum = isP ? ms.mp : ms.ma;
+              const cmpVal = isP ? m.cap : ms.mp;
+              const diff = cmpVal - rowSum;
+              const statusTag = diff < 0 ? `<span class="tag tag-r">${t('s2Over')}</span>` : (diff === 0 && rowSum > 0 ? `<span class="tag tag-g">${t('s2Exact')}</span>` : `<span class="tag tag-b">${t('s2Under')}</span>`);
+              return `<tr>
+                <td><strong>${m.id}</strong><div style="font-size:0.7rem;color:var(--muted)">${m.ym}</div></td>
+                <td>${esc(loc(m.phase))}</td>
+                ${chs.map(c => `
+                  <td class="num-cell">
+                    <input type="number" step="500" class="cell-in num" value="${isP ? m.p[c] : m.a[c]}"
+                      onchange="state.months[${idx}].${isP?'p':'a'}.${c}=+this.value;saveAndRender()">
+                  </td>
+                `).join('')}
+                <td class="num-cell"><strong>${fmtMoney(rowSum)}</strong></td>
+                <td class="num-cell">
+                  ${isP ? `<input type="number" step="500" class="cell-in num" value="${m.cap}" onchange="state.months[${idx}].cap=+this.value;saveAndRender()">` : fmtMoney(ms.mp)}
+                </td>
+                <td class="num-cell" style="color:${diff<0?'var(--red-txt)':'var(--sage)'};font-weight:700;">${fmtMoney(diff)} ${isP?statusTag:''}</td>
+                <td class="num-cell"><input type="number" step="1000" class="cell-in num" value="${m.retainer}" onchange="state.months[${idx}].retainer=+this.value;saveAndRender()"></td>
+                <td class="num-cell"><strong>${fmtMoney(rowSum + (Number(m.retainer)||0))}</strong></td>
+              </tr>`;
+            }).join('')}
+            <tr class="tot-row">
+              <td colspan="2">${t('s2Total')}</td>
+              ${chs.map(c => `<td class="num-cell">${fmtMoney(isP ? M.chPlanned[c] : M.chActual[c])}</td>`).join('')}
+              <td class="num-cell">${fmtMoney(isP ? M.totalPlanned : M.totalActual)}</td>
+              <td class="num-cell">${fmtMoney(isP ? state.months.reduce((a,m)=>a+(+m.cap||0),0) : M.totalPlanned)}</td>
+              <td class="num-cell">-</td>
+              <td class="num-cell">${fmtMoney(M.totalRetainer)}</td>
+              <td class="num-cell">${fmtMoney((isP ? M.totalPlanned : M.totalActual) + M.totalRetainer)}</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  `;
+}
+
+function buildCalendarGridHTML(ymStr) {
+  const [yy, mm] = ymStr.split('-').map(Number);
+  const firstDay = new Date(Date.UTC(yy, mm - 1, 1));
+  const daysInMonth = new Date(Date.UTC(yy, mm, 0)).getUTCDate();
+  const startDow = (firstDay.getUTCDay() + 6) % 7; // Mon=0..Sun=6
+  const dows = lang === 'en' ? ['Mon','Tue','Wed','Thu','Fri','Sat','Sun'] : ['週一','週二','週三','週四','週五','週六','週日'];
+
+  let cells = dows.map(d => `<div class="cal-dow">${d}</div>`).join('');
+  for (let i = 0; i < startDow; i++) cells += `<div class="cal-cell empty"></div>`;
+  for (let d = 1; d <= daysInMonth; d++) {
+    const ds = `${yy}-${String(mm).padStart(2,'0')}-${String(d).padStart(2,'0')}`;
+    const dayPosts = state.posts.filter(p => p.date === ds);
+    cells += `
+      <div class="cal-cell">
+        <div class="cal-date"><span>${d}</span><button class="btn-outline" style="border:none;font-size:0.7rem;cursor:pointer;color:var(--cyan);" onclick="addPostOnDate('${ds}')">+</button></div>
+        ${dayPosts.map(p => `<div class="cal-chip ${p.sla==='Live'?'live':(p.pillar.includes('活動')?'promo':'')}" title="${esc(p.hook)}"><strong>${p.id}</strong> ${esc(p.sku)}</div>`).join('')}
+      </div>`;
+  }
+  return `<div class="cal-grid">${cells}</div>`;
+}
+
+function renderTab3(M) {
+  document.getElementById('tab-3').innerHTML = `
+    <div class="card">
+      <div class="card-header">
+        <div class="card-title">📅 ${t('s3CalTitle')}</div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+          <button class="btn btn-sm ${calViewMode==='table'?'btn-navy':'btn-outline'}" onclick="calViewMode='table';renderAll()">${t('s3ViewTbl')}</button>
+          <button class="btn btn-sm ${calViewMode==='grid'?'btn-navy':'btn-outline'}" onclick="calViewMode='grid';renderAll()">${t('s3ViewGrid')}</button>
+          ${calViewMode==='grid' ? `
+            <select class="cell-in" style="width:120px;" onchange="calGridMonth=this.value;renderAll()">
+              ${state.months.map(m => `<option value="${m.ym}" ${calGridMonth===m.ym?'selected':''}>${m.ym} (${m.id})</option>`).join('')}
+            </select>
+          ` : ''}
+        </div>
+      </div>
+      ${calViewMode === 'grid' ? buildCalendarGridHTML(calGridMonth) : `
+        <div class="table-wrap">
+          <table class="dt">
+            <thead><tr><th>${t('colMonth')}</th><th>${t('colPhase')}</th><th class="num-cell">${t('s2Planned')}</th><th class="num-cell">${t('colRev')}</th><th class="ctr">${t('colVerdict')}</th></tr></thead>
+            <tbody>
+              ${state.months.map((m, i) => `
+                <tr>
+                  <td><strong>${m.id}</strong> (${m.ym})</td>
+                  <td><input class="cell-in" value="${esc(loc(m.phase))}" onchange="state.months[${i}].phase[lang]=this.value;saveState()"></td>
+                  <td class="num-cell">${fmtMoney(M.monthStats[i].mp)}</td>
+                  <td class="num-cell">${M.monthStats[i].rev ? fmtMoney(M.monthStats[i].rev) : '-'}</td>
+                  <td class="ctr">${getGradeBadge(M.monthStats[i].score)}</td>
+                </tr>
+              `).join('')}
+            </tbody>
+          </table>
+        </div>
+      `}
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <div class="card-title">🎬 ${t('s3PostTitle')}</div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button class="btn btn-navy btn-sm" onclick="addPostOnDate('${calGridMonth}-15')">${t('s3AddPost')}</button>
+          <button class="btn btn-sage btn-sm" onclick="exportPostsCSV()">${t('s3Export')}</button>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table class="dt">
+          <thead><tr>
+            <th>ID</th><th>Date</th><th>Platform</th><th>SKU</th><th>Hook</th><th>48h SLA</th>
+            <th class="num-cell">Views</th><th class="num-cell">5s Hold%</th><th class="num-cell">Likes</th>
+            <th class="num-cell">Saves</th><th class="num-cell">C+S</th><th class="num-cell">ER%</th><th class="ctr">Video Judge</th>
+          </tr></thead>
+          <tbody>
+            ${state.posts.map((p, i) => {
+              const er = p.views > 0 ? ((p.likes + p.saves + p.cs) / p.views) * 100 : 0;
+              const saveRate = p.views > 0 ? (p.saves / p.views) * 100 : 0;
+              let judge = '-';
+              if (p.views > 0) {
+                if (p.r5 > 0 && p.r5 < 40) judge = `<span class="tag tag-r">${t('vBad')}</span>`;
+                else if (er >= 5 || saveRate >= 3.5) judge = `<span class="tag tag-g">${t('vHot')}</span>`;
+                else judge = `<span class="tag tag-y">${t('vMid')}</span>`;
+              }
+              return `<tr>
+                <td><strong>${esc(p.id)}</strong></td>
+                <td><input type="date" class="cell-in" style="width:120px;" value="${p.date}" onchange="state.posts[${i}].date=this.value;saveAndRender()"></td>
+                <td><input class="cell-in" style="width:105px;" value="${esc(p.plat)}" onchange="state.posts[${i}].plat=this.value;saveState()"></td>
+                <td><input class="cell-in" style="width:110px;" value="${esc(p.sku)}" onchange="state.posts[${i}].sku=this.value;saveState()"></td>
+                <td><input class="cell-in" style="min-width:190px;" value="${esc(p.hook)}" onchange="state.posts[${i}].hook=this.value;saveState()"></td>
+                <td>
+                  <select class="cell-in" style="width:92px;" onchange="state.posts[${i}].sla=this.value;saveAndRender()">
+                    ${['Plan','Shoot','Edit','48h Review','Sched','Live'].map(s => `<option ${p.sla===s?'selected':''}>${s}</option>`).join('')}
+                  </select>
+                </td>
+                <td class="num-cell"><input type="number" class="cell-in num" value="${p.views}" onchange="state.posts[${i}].views=+this.value;saveAndRender()"></td>
+                <td class="num-cell"><input type="number" class="cell-in num" style="min-width:58px;" value="${p.r5}" onchange="state.posts[${i}].r5=+this.value;saveAndRender()"></td>
+                <td class="num-cell"><input type="number" class="cell-in num" style="min-width:58px;" value="${p.likes}" onchange="state.posts[${i}].likes=+this.value;saveAndRender()"></td>
+                <td class="num-cell"><input type="number" class="cell-in num" style="min-width:58px;" value="${p.saves}" onchange="state.posts[${i}].saves=+this.value;saveAndRender()"></td>
+                <td class="num-cell"><input type="number" class="cell-in num" style="min-width:56px;" value="${p.cs}" onchange="state.posts[${i}].cs=+this.value;saveAndRender()"></td>
+                <td class="num-cell"><strong>${p.views>0?er.toFixed(2)+'%':'-'}</strong></td>
+                <td class="ctr">${judge}</td>
+              </tr>`;
+            }).join('')}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  `;
+}
+
+function renderTab4(M) {
+  document.getElementById('tab-4').innerHTML = `
+    <div class="card">
+      <div class="card-header">
+        <div class="card-title">🏪 ${t('s4PosTitle')}</div>
+        <button class="btn btn-sage btn-sm" onclick="exportKpiCSV()">${t('s4Export')}</button>
+      </div>
+      <div class="table-wrap">
+        <table class="dt">
+          <thead><tr>
+            <th>${t('colMonth')}</th><th class="num-cell">${t('colRev')}</th><th class="num-cell">${t('colOrders')}</th>
+            <th class="num-cell">${t('colUnits')}</th><th class="num-cell">${t('colAov')}</th><th class="num-cell">${t('colUpt')}</th>
+            <th class="num-cell">${t('colGbpr')}</th><th class="num-cell">${t('colGbpd')}</th><th class="num-cell">${t('colMkt')}</th>
+            <th class="num-cell">${t('colBe')}</th><th class="num-cell">${t('colNp')}</th><th class="ctr">${t('colScore')}</th><th class="ctr">${t('colVerdict')}</th>
+          </tr></thead>
+          <tbody>
+            ${state.months.map((m, i) => {
+              const ms = M.monthStats[i];
+              return `<tr>
+                <td><strong>${m.id}</strong> <span style="color:var(--muted)">${m.ym}</span></td>
+                <td class="num-cell"><input type="number" step="1000" class="cell-in num" value="${m.pos.rev}" onchange="state.months[${i}].pos.rev=+this.value;saveAndRender()"></td>
+                <td class="num-cell"><input type="number" class="cell-in num" style="min-width:65px;" value="${m.pos.ord}" onchange="state.months[${i}].pos.ord=+this.value;saveAndRender()"></td>
+                <td class="num-cell"><input type="number" class="cell-in num" style="min-width:65px;" value="${m.pos.units}" onchange="state.months[${i}].pos.units=+this.value;saveAndRender()"></td>
+                <td class="num-cell"><strong>${ms.aov ? fmtMoney(ms.aov,1) : '-'}</strong></td>
+                <td class="num-cell">${ms.upt ? ms.upt.toFixed(2) : '-'}</td>
+                <td class="num-cell"><input type="number" class="cell-in num" style="min-width:52px;" value="${m.pos.gbpr}" onchange="state.months[${i}].pos.gbpr=+this.value;saveAndRender()"></td>
+                <td class="num-cell"><input type="number" class="cell-in num" style="min-width:58px;" value="${m.pos.gbpd}" onchange="state.months[${i}].pos.gbpd=+this.value;saveAndRender()"></td>
+                <td class="num-cell">${fmtMoney(ms.ma)}</td>
+                <td class="num-cell">${ms.bePct ? ms.bePct.toFixed(1)+'%' : '-'}</td>
+                <td class="num-cell" style="font-weight:700;color:${ms.netProfit===null?'var(--muted)':(ms.netProfit>=0?'var(--green-txt)':'var(--red-txt)')};">${ms.netProfit===null?'-':fmtMoney(ms.netProfit)}</td>
+                <td class="ctr"><strong>${ms.score ?? '-'}</strong></td>
+                <td class="ctr">${getGradeBadge(ms.score)}</td>
+              </tr>`;
+            }).join('')}
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <div class="card-title">🎯 ${t('s4ChTitle')}</div>
+        <button class="btn btn-navy btn-sm" onclick="addChannelKpiRow()">${t('s4AddRow')}</button>
+      </div>
+      <div class="table-wrap">
+        <table class="dt">
+          <thead><tr>
+            <th>Mo</th><th>${t('colCh')}</th><th class="num-cell">${t('colSpend')}</th><th class="num-cell">${t('colImp')}</th>
+            <th class="num-cell">${t('colClk')}</th><th class="num-cell">${t('colEng')}</th><th class="num-cell">${t('colConv')}</th>
+            <th class="num-cell">${t('colAttr')}</th><th class="num-cell">CPA</th><th class="num-cell">ROAS</th>
+            <th class="ctr">${t('colVerdict')}</th><th>${t('colRx')}</th>
+          </tr></thead>
+          <tbody>
+            ${state.channelKpis.map((r, i) => {
+              const cpa = r.spend > 0 && r.conv > 0 ? r.spend / r.conv : null;
+              const roas = r.spend > 0 ? r.rev / r.spend : null;
+              let vTag = '', rx = '';
+              if (r.spend === 0 && r.imp === 0) { vTag = `<span class="tag tag-n">${t('cOff')}</span>`; rx = t('pOff'); }
+              else if (r.spend === 0) {
+                vTag = r.conv >= 15 ? `<span class="tag tag-g">${t('cOrg1')}</span>` : `<span class="tag tag-y">${t('cOrg2')}</span>`;
+                rx = r.conv >= 15 ? t('pOrg') : t('pMid');
+              } else if (roas >= M.scaleRoas) { vTag = `<span class="tag tag-g">${t('cScale')}</span>`; rx = t('pScale'); }
+              else if (roas >= M.safeRoas) { vTag = `<span class="tag tag-y">${t('cWatch')}</span>`; rx = t('pMid'); }
+              else { vTag = `<span class="tag tag-r">${t('cKill')}</span>`; rx = t('pKill'); }
+
+              return `<tr>
+                <td><select class="cell-in" style="width:62px;" onchange="state.channelKpis[${i}].mo=this.value;saveAndRender()">${state.months.map(m=>`<option ${r.mo===m.id?'selected':''}>${m.id}</option>`).join('')}</select></td>
+                <td><select class="cell-in" style="width:140px;" onchange="state.channelKpis[${i}].ch=this.value;saveAndRender()">${Object.keys(I18N[lang].channels).map(k=>`<option value="${k}" ${r.ch===k?'selected':''}>${I18N[lang].channels[k]}</option>`).join('')}</select></td>
+                <td class="num-cell"><input type="number" class="cell-in num" value="${r.spend}" onchange="state.channelKpis[${i}].spend=+this.value;saveAndRender()"></td>
+                <td class="num-cell"><input type="number" class="cell-in num" value="${r.imp}" onchange="state.channelKpis[${i}].imp=+this.value;saveAndRender()"></td>
+                <td class="num-cell"><input type="number" class="cell-in num" style="min-width:60px;" value="${r.clk}" onchange="state.channelKpis[${i}].clk=+this.value;saveAndRender()"></td>
+                <td class="num-cell"><input type="number" class="cell-in num" style="min-width:60px;" value="${r.eng}" onchange="state.channelKpis[${i}].eng=+this.value;saveAndRender()"></td>
+                <td class="num-cell"><input type="number" class="cell-in num" style="min-width:60px;" value="${r.conv}" onchange="state.channelKpis[${i}].conv=+this.value;saveAndRender()"></td>
+                <td class="num-cell"><input type="number" class="cell-in num" value="${r.rev}" onchange="state.channelKpis[${i}].rev=+this.value;saveAndRender()"></td>
+                <td class="num-cell">${cpa!==null ? fmtMoney(cpa,1) : '-'}</td>
+                <td class="num-cell"><strong>${roas!==null ? roas.toFixed(2)+'x' : (r.rev>0?t('orgPure'):'-')}</strong></td>
+                <td class="ctr">${vTag}</td>
+                <td style="font-size:0.75rem;color:var(--muted);min-width:180px;">${rx}</td>
+              </tr>`;
+            }).join('')}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  `;
+}
+
+function renderTab5(M) {
+  const hoDone = state.handover.filter(h => h.done).length;
+  document.getElementById('tab-5').innerHTML = `
+    <div class="card">
+      <div class="card-header">
+        <div class="card-title">📝 ${t('s5OpTitle')}</div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button class="btn btn-sage btn-sm" onclick="exportOp01CSV()">${t('s5ExportAll')}</button>
+          <button class="btn btn-outline btn-sm" onclick="exportJSON()">${t('s5JsonOut')}</button>
+          <label class="btn btn-outline btn-sm" style="cursor:pointer;">${t('s5JsonIn')}<input type="file" accept=".json" style="display:none;" onchange="importJSON(this)"></label>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table class="dt">
+          <thead><tr><th>${t('colMonth')}</th><th class="ctr">${t('colScore')}</th><th>${t('q1')}</th><th>${t('q2')}</th><th>${t('q3')}</th></tr></thead>
+          <tbody>
+            ${state.months.map((m, i) => `
+              <tr>
+                <td><strong>${m.id}</strong><div style="font-size:0.72rem;color:var(--muted)">${m.ym}</div></td>
+                <td class="ctr"><strong>${M.monthStats[i].score ?? '-'}</strong></td>
+                <td><textarea rows="2" class="cell-in" onchange="state.months[${i}].op.q1=this.value;saveState()">${esc(m.op.q1)}</textarea></td>
+                <td><textarea rows="2" class="cell-in" onchange="state.months[${i}].op.q2=this.value;saveState()">${esc(m.op.q2)}</textarea></td>
+                <td><textarea rows="2" class="cell-in" onchange="state.months[${i}].op.q3=this.value;saveState()">${esc(m.op.q3)}</textarea></td>
+              </tr>
+            `).join('')}
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <div class="card-title">🔑 ${t('s5HoTitle')}</div>
+        <span class="tag ${hoDone===state.handover.length?'tag-g':'tag-b'}">${hoDone} / ${state.handover.length}</span>
+      </div>
+      ${state.handover.map((h, i) => `
+        <label style="display:flex;align-items:center;gap:12px;padding:9px 10px;border-bottom:1px solid #F1F5F9;cursor:pointer;font-size:0.83rem;">
+          <input type="checkbox" ${h.done?'checked':''} onchange="state.handover[${i}].done=this.checked;saveAndRender()" style="width:16px;height:16px;">
+          <span class="tag tag-n">${h.code}</span>
+          <span style="flex:1;font-weight:600;${h.done?'text-decoration:line-through;color:var(--muted);':''}">${esc(loc(h.name))}</span>
+          <span style="font-size:0.76rem;color:var(--sage);">🔑 ${esc(h.acct)}</span>
+          <span class="tag tag-b">${h.dt}</span>
+        </label>
+      `).join('')}
+    </div>
+  `;
+}
+
+// ======================== 7. INTERACTIONS & EXPORTS ========================
+function setLang(l) { lang = l; renderAll(); }
+function setCurrency(c) { currency = c; renderAll(); }
+function switchTab(idx) {
+  activeTab = idx;
+  document.querySelectorAll('.tab-panel').forEach((p, i) => p.classList.toggle('active', i === idx));
+  renderChrome();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+function updProf(k, v) { state.profile[k] = v; saveAndRender(); }
+function saveAndRender() { saveState(); renderAll(); toast(t('toastSaved')); }
+
+function toggleBlankTemplate() { state = getBlankState(); saveState(); renderAll(); toast(t('toastBlank')); }
+function resetDemoData() { state = getDemoState(); saveState(); renderAll(); toast(t('toastDemo')); }
+
+function applyQuickBudget() {
+  const total = Math.max(12000, Number(document.getElementById('quick-annual').value) || 180000);
+  const perMo = Math.round(total / 12 / 100) * 100;
+  // Standard supermarket mix: Meta 30%, Google 18%, LinkedIn 2%, XHS 16%, YT 6%, Offline 28%
+  state.months.forEach(m => {
+    m.cap = perMo;
+    m.p.meta = Math.round(perMo * 0.30 / 100) * 100;
+    m.p.ggl  = Math.round(perMo * 0.18 / 100) * 100;
+    m.p.li   = Math.round(perMo * 0.02 / 100) * 100;
+    m.p.xhs  = Math.round(perMo * 0.16 / 100) * 100;
+    m.p.yt   = Math.round(perMo * 0.06 / 100) * 100;
+    m.p.off  = Math.max(0, perMo - m.p.meta - m.p.ggl - m.p.li - m.p.xhs - m.p.yt);
+  });
+  saveAndRender();
+}
+
+function addPostOnDate(ds) {
+  const n = state.posts.length + 1;
+  state.posts.push({ id:`SM-${String(n).padStart(2,'0')}`, mo:'M2', date:ds, plat:'FB/IG Reels', pillar:'選品優勢', sku:'[Hero SKU]', hook:'[New Hook]', sla:'Plan', views:0, r5:0, rf:0, likes:0, saves:0, cs:0, flw:0 });
+  saveAndRender();
+}
+function addChannelKpiRow() {
+  state.channelKpis.push({ mo:'M3', ch:'meta', spend:0, imp:0, clk:0, eng:0, conv:0, rev:0 });
+  saveAndRender();
+}
+
+function downloadCSV(filename, rows) {
+  const csv = '\uFEFF' + rows.map(r => r.map(c => `"${String(c??'').replace(/"/g,'""')}"`).join(',')).join('\n');
+  const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = filename; a.click();
+  toast('CSV Exported: ' + filename);
+}
+function exportBudgetCSV() {
+  const chs = ['meta','ggl','li','xhs','yt','off'];
+  const hdr = [t('colMonth'), 'YYYY-MM', t('colPhase'), 'Type', ...chs.map(c=>I18N[lang].channels[c]), t('s2Total'), t('s2Cap'), t('s2Retainer')];
+  const rows = [hdr];
+  state.months.forEach(m => {
+    const ps = chs.reduce((a,c)=>a+(+m.p[c]||0),0);
+    const as = chs.reduce((a,c)=>a+(+m.a[c]||0),0);
+    rows.push([m.id, m.ym, loc(m.phase), 'Planned', ...chs.map(c=>m.p[c]), ps, m.cap, m.retainer]);
+    rows.push([m.id, m.ym, loc(m.phase), 'Actual',  ...chs.map(c=>m.a[c]), as, m.cap, m.retainer]);
+  });
+  downloadCSV(`XH_Channel_Budget_${lang}.csv`, rows);
+}
+function exportPostsCSV() {
+  const rows = [['ID','Month','Date','Platform','SKU','Hook','SLA','Views','5s Hold%','Likes','Saves','C+S','ER%']];
+  state.posts.forEach(p => {
+    const er = p.views > 0 ? (((p.likes+p.saves+p.cs)/p.views)*100).toFixed(2)+'%' : '';
+    rows.push([p.id, p.mo, p.date, p.plat, p.sku, p.hook, p.sla, p.views, p.r5, p.likes, p.saves, p.cs, er]);
+  });
+  downloadCSV(`XH_Content_Schedule_${lang}.csv`, rows);
+}
+function exportKpiCSV() {
+  const M = calcMetrics();
+  const rows = [[t('colMonth'), t('colCh'), t('colSpend'), t('colImp'), t('colClk'), t('colEng'), t('colConv'), t('colAttr'), 'CPA', 'ROAS']];
+  state.channelKpis.forEach(r => {
+    const cpa = r.spend>0&&r.conv>0 ? (r.spend/r.conv).toFixed(1) : '';
+    const roas = r.spend>0 ? (r.rev/r.spend).toFixed(2)+'x' : (r.rev>0?t('orgPure'):'');
+    rows.push([r.mo, I18N[lang].channels[r.ch], r.spend, r.imp, r.clk, r.eng, r.conv, r.rev, cpa, roas]);
+  });
+  downloadCSV(`XH_KPI_Result_MasterList_${lang}.csv`, rows);
+}
+function exportOp01CSV() {
+  const M = calcMetrics();
+  const rows = [[t('colMonth'), 'YYYY-MM', t('colScore'), t('q1'), t('q2'), t('q3')]];
+  state.months.forEach((m,i) => rows.push([m.id, m.ym, M.monthStats[i].score ?? '', m.op.q1, m.op.q2, m.op.q3]));
+  downloadCSV(`XH_OP01_Review_${lang}.csv`, rows);
+}
+function exportJSON() {
+  const blob = new Blob([JSON.stringify(state, null, 2)], { type:'application/json' });
+  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'XH_5Step_MasterList_Backup.json'; a.click();
+  toast('JSON Backup Exported');
+}
+function importJSON(input) {
+  const f = input.files[0]; if (!f) return;
+  const rd = new FileReader();
+  rd.onload = () => { try { state = JSON.parse(rd.result); saveAndRender(); } catch(e) { toast('Invalid JSON'); } };
+  rd.readAsText(f);
+}
+
+function renderAll() {
+  const M = calcMetrics();
+  renderChrome();
+  renderTab0(M);
+  renderTab1(M);
+  renderTab2(M);
+  renderTab3(M);
+  renderTab4(M);
+  renderTab5(M);
+}
+
+renderAll();
+</script>
+</body>
+</html>
